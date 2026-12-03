@@ -252,13 +252,15 @@ function main() {
     if (projects) {
       const incoming = projects.filter((r) => r['Title']).map((r) => ({
         name: r['Title'],
+        linkedinTitle: r['Title'],
         description: same(r['Description'] ?? ''),
         url: r['Url'] || null,
         period: period(r['Started On'], r['Finished On']),
         startedOn: isoMonth(r['Started On']),
         finishedOn: isoMonth(r['Finished On']) || null,
       }));
-      const { list, added } = merge(existing.projects, incoming, (e) => norm(e.name), ['url', 'period', 'startedOn', 'finishedOn']);
+      // Curated entries may use a short name; linkedinTitle keeps the link to the LinkedIn project.
+      const { list, added } = merge(existing.projects, incoming, (e) => norm(e.linkedinTitle ?? e.name), ['period', 'startedOn', 'finishedOn']);
       profile.projects = list.sort(byStartDesc);
       report.push(`projetos: ${incoming.length} no LinkedIn, ${added} novo(s)`);
     }
@@ -274,7 +276,7 @@ function main() {
         startedOn: isoMonth(r['Start Date']),
         finishedOn: isoMonth(r['End Date']) || null,
       }));
-      const { list, added } = merge(existing.education, incoming, (e) => `${norm(e.school)}|${norm(e.degree?.pt)}`, ['period', 'startedOn', 'finishedOn']);
+      const { list, added } = merge(existing.education, incoming, (e) => norm(e.school), ['period', 'startedOn', 'finishedOn']);
       profile.education = list.sort(byStartDesc);
       report.push(`formação: ${incoming.length} no LinkedIn, ${added} nova(s)`);
     }

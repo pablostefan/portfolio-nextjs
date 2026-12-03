@@ -1,7 +1,7 @@
 {
   "about": {
-    "pt": "Sou Software Architect na XP Inc. e trabalho no SOMA, o Design System da empresa. Participo das decisões de arquitetura, defino padrões, registro decisões em RFCs e ADRs e atuo no desenvolvimento, manutenção e evolução dos componentes. Também apoio os times que utilizam o sistema, ajudando na adoção, esclarecendo dúvidas e oferecendo suporte técnico.\n\nNo SOMA, trabalhei na implementação de acessibilidade em mais de 250 componentes e na criação de um padrão de testes de widgets que ajudou a reduzir em 40% os chamados de suporte por sprint. Também planejei e implementei uma biblioteca de gráficos para o Design System, criando uma base reutilizável para manter as visualizações consistentes e facilitar sua evolução.\n\nIdealizei, planejei e desenvolvi o Morphix, uma ferramenta que compara versões de componentes em cada PR e mostra os nós de semântica do Flutter. Ela ajuda engenharia, design e produto a encontrar problemas visuais e de acessibilidade antes do merge, com economia anual estimada de US$ 6.240. Também planejei a arquitetura de animações utilizada em mais de 650 pontos do aplicativo.\n\nMinha experiência combina arquitetura mobile, desenvolvimento de produtos e liderança técnica. Na Krykto, liderei uma equipe de três desenvolvedores. Na nav9, atuei como Feature Lead no aplicativo da Caju. Na Fiibo, trabalhei com soluções offline-first, white-label, CI/CD, testes automatizados, observabilidade e performance.",
-    "en": "I am a Software Architect at XP Inc., working on SOMA, the company's Design System. I contribute to architecture decisions, define standards, document decisions in RFCs and ADRs, and work on the development, maintenance, and evolution of its components. I also support the teams that use the system by helping with adoption, answering questions, and providing technical guidance.\n\nAt SOMA, I contributed to implementing accessibility across more than 250 components and created a widget testing standard that helped reduce support requests by 40% per sprint. I also planned and implemented a charting library for the Design System, creating a reusable foundation for consistent, evolvable visualizations.\n\nI conceived, planned, and developed Morphix, a tool that compares component versions in each pull request and exposes Flutter semantics nodes. It helps engineering, design, and product identify visual and accessibility issues before merge, with estimated annual licensing savings of US$6,240. I also planned the animation architecture used across more than 650 points in the application.\n\nMy experience combines mobile architecture, product development, and technical leadership. At Krykto, I led a team of three developers. At nav9, I worked as Feature Lead on the Caju app. At Fiibo, I worked with offline-first solutions, white-label apps, CI/CD, automated testing, observability, and performance."
+    "pt": "Arquiteto de Software e desenvolvedor mobile, com mais de 5 anos em Flutter e Dart e certificação Apple em desenvolvimento iOS com Swift. Na XP Inc., cuido da arquitetura do SOMA, o Design System dos apps XP Investimentos, Rico e Clear, que atendem mais de 4,7 milhões de clientes. Defino padrões, documento decisões em RFCs e ADRs e desenvolvo os componentes que os times usam no dia a dia.\n\nEntre minhas entregas:\n• Implementei acessibilidade em mais de 250 componentes. Esse trabalho, junto com um padrão de testes de widgets, ajudou a reduzir em 40% os chamados de suporte por sprint.\n• Criei o Morphix, uma ferramenta de comparação visual de componentes que permite a revisão por engenharia, design e produto antes do merge, com economia de cerca de US$ 6 mil por ano em licenças.\n• Planejei a arquitetura de animações utilizada em mais de 650 pontos dos apps e desenvolvi uma biblioteca de gráficos animados para o Design System.\n\nAntes da XP, fui Feature Lead no app da Caju pela nav9, trabalhei com aplicações offline-first e white-label na Fiibo e liderei uma equipe de três desenvolvedores na Krykto, com orientação técnica e revisão de código.\n\nMinha experiência inclui Flutter, Dart, BLoC, Riverpod, Firebase, integrações REST e GraphQL, Clean Architecture, testes automatizados, CI/CD, monitoramento com Crashlytics e Datadog e publicação na App Store e no Google Play. No iOS uso Swift e Xcode. No Android, Kotlin e Platform Channels. Também já trabalhei com testes A/B e Amplitude, bancos SQL e NoSQL, em times com Scrum e Kanban.",
+    "en": "Software architect and mobile developer with 5+ years in Flutter and Dart and an Apple certification in iOS development with Swift. At XP Inc. I own the architecture of SOMA, the Design System behind the XP Investimentos, Rico and Clear apps, used by more than 4.7 million clients. I set standards, document decisions in RFCs and ADRs, and build the components teams use every day.\n\nSome of my work:\n• Brought accessibility to 250+ components. Together with a widget-testing standard, this cut support tickets per sprint by 40%.\n• Created Morphix, a visual component comparison tool that lets engineering, design and product review changes before merge, saving about US$ 6k a year in licenses.\n• Designed the motion architecture used in 650+ places across the apps and built an animated charts library for the Design System.\n\nBefore XP I was Feature Lead on the Caju app at nav9, built offline-first and white-label apps at Fiibo, and led a team of three developers at Krykto, mentoring and reviewing code.\n\nI work with Flutter, Dart, BLoC, Riverpod, Firebase, REST and GraphQL, Clean Architecture, automated testing, CI/CD, Crashlytics and Datadog monitoring, and App Store and Google Play releases. On iOS I use Swift and Xcode; on Android, Kotlin and Platform Channels. I have also worked with A/B testing and Amplitude, SQL and NoSQL databases, in Scrum and Kanban teams."
   },
   "experience": [
     {
@@ -169,7 +169,707 @@
     "Fastlane",
     "Git",
     "BLoC",
+    "Swift",
+    "SwiftUI",
+    "Kotlin",
+    "Riverpod",
+    "Crashlytics",
+    "Datadog",
+    "Accessibility (WCAG)",
+    "A/B Testing",
+    "Amplitude",
+    "SQL",
+    "NoSQL",
+    "Monkey C"
+  ],
+  "medium": "https://medium.com/@pablo.stefan",
+  "headline": {
+    "pt": "Software Architect - Mobile/Flutter - @ XP Inc",
+    "en": "Software Architect - Mobile/Flutter - @ XP Inc"
+  },
+  "location": {
+    "pt": "São Paulo, Brasil",
+    "en": "São Paulo, Brazil"
+  },
+  "facts": [
+    {
+      "value": "4,7 mi",
+      "valueEn": "4.7M",
+      "label": {
+        "pt": "clientes nos apps XP, Rico e Clear",
+        "en": "clients across the XP, Rico and Clear apps"
+      }
+    },
+    {
+      "value": "250+",
+      "label": {
+        "pt": "componentes com acessibilidade",
+        "en": "accessible components"
+      }
+    },
+    {
+      "value": "−40%",
+      "label": {
+        "pt": "chamados de suporte por sprint",
+        "en": "support tickets per sprint"
+      }
+    },
+    {
+      "value": "650+",
+      "label": {
+        "pt": "pontos com animação nos apps",
+        "en": "animated moments across the apps"
+      }
+    },
+    {
+      "value": "US$ 6.240",
+      "valueEn": "US$ 6,240",
+      "label": {
+        "pt": "economizados por ano com o Morphix",
+        "en": "saved per year with Morphix"
+      }
+    },
+    {
+      "value": "5+",
+      "label": {
+        "pt": "anos com Flutter e Dart",
+        "en": "years with Flutter and Dart"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "slug": "morphix",
+      "name": "Morphix",
+      "kind": "tool",
+      "description": {
+        "pt": "Ferramenta para visualizar e comparar componentes de Design System pelo navegador, inspirada no Widgetbook. Gera previews por branch e componente no GitHub Pages, compara lado a lado a versão base e a da pull request e se integra ao fluxo de PRs para apontar o que mudou antes do merge. No SOMA, a versão evoluída também revisa os nós de semântica para acessibilidade e permite que design e produto aprovem ou peçam ajustes na PR.",
+        "en": "A browser tool to preview and compare Design System components, inspired by Widgetbook. It publishes previews per branch and component to GitHub Pages, shows the base and pull request versions side by side, and plugs into the PR flow to flag what changed before merge. Inside SOMA, the evolved version also reviews semantics nodes for accessibility and lets design and product approve or request changes on the PR."
+      },
+      "category": {
+        "pt": "Ferramenta interna",
+        "en": "Internal tool"
+      },
+      "period": {
+        "pt": "junho de 2026 — setembro de 2026",
+        "en": "June 2026 — September 2026"
+      },
+      "startedOn": "2026-06",
+      "finishedOn": "2026-09",
+      "company": "XP Inc.",
+      "url": "https://github.com/pablostefan/morphix",
+      "links": {
+        "github": "https://github.com/pablostefan/morphix"
+      },
+      "tags": [
+        "Flutter",
+        "Dart",
+        "GitHub Actions",
+        "GitHub Pages",
+        "Acessibilidade"
+      ],
+      "featured": true,
+      "linkedinTitle": "Morphix — Preview e comparação visual de componentes"
+    },
+    {
+      "slug": "gta-vi-hud",
+      "name": "GTA VI HUD",
+      "kind": "side",
+      "description": {
+        "pt": "Mostrador animado para relógios Garmin, uma homenagem ao GTA 6: cidade neon no fim de tarde, passos viram dinheiro, a bateria vira NOS e, quando o estresse sobe, as estrelas de procurado ficam vermelhas e uma viatura ronda o mapa. Tem cenas sazonais e fica dourado nas horas iguais, como 11:11. Feito em Monkey C com o Connect IQ SDK, com micro-camadas, dirty-check e lazy loading de temas para rodar fluido com pouca memória e bateria.",
+        "en": "An animated Garmin watch face that pays tribute to GTA 6: a neon city at sunset, steps shown as cash, battery as NOS, and when stress rises the wanted stars turn red and a police car patrols the map. It has seasonal scenes and turns gold on repeating times like 11:11. Built in Monkey C with the Connect IQ SDK, using micro-layers, dirty checks and lazy-loaded themes to stay smooth on little memory and battery."
+      },
+      "category": {
+        "pt": "Projeto pessoal",
+        "en": "Side project"
+      },
+      "period": {
+        "pt": "2026",
+        "en": "2026"
+      },
+      "startedOn": "2026",
+      "finishedOn": null,
+      "url": "https://github.com/pablostefan/gta-vi-hud",
+      "links": {
+        "github": "https://github.com/pablostefan/gta-vi-hud"
+      },
+      "tags": [
+        "Monkey C",
+        "Connect IQ",
+        "Garmin"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "portfolio-nextjs",
+      "name": "Portfólio em Next.js com agentes de IA",
+      "kind": "open-source",
+      "description": {
+        "pt": "Este site. Refeito em Next.js usando IA como motor do desenvolvimento: um agente orquestrador no GitHub Copilot delega tarefas para agentes especializados (componentes, estrutura e deploy). O repositório é aberto, com as configurações de MCP servers, agents e instructions.",
+        "en": "This site. Rebuilt in Next.js with AI as the main development engine: an orchestrator agent in GitHub Copilot delegates to specialized agents (components, structure and deploy). The repository is open, including the MCP servers, agents and instructions setup."
+      },
+      "period": {
+        "pt": "abril de 2026 — maio de 2026",
+        "en": "April 2026 — May 2026"
+      },
+      "startedOn": "2026-04",
+      "finishedOn": "2026-05",
+      "url": "https://github.com/pablostefan/portfolio-nextjs",
+      "links": {
+        "github": "https://github.com/pablostefan/portfolio-nextjs",
+        "web": "https://pablostefan.com.br"
+      },
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "GitHub Copilot"
+      ],
+      "featured": false,
+      "linkedinTitle": "Portfólio pessoal em Next.js desenvolvido com agentes de IA"
+    },
+    {
+      "slug": "treineaqui",
+      "name": "Treineaqui",
+      "kind": "app",
+      "description": {
+        "pt": "Plataforma para academias de musculação: planejamento, organização e entrega de treinos personalizados. Os alunos acessam os treinos com orientações claras e mais autonomia, e os profissionais de educação física acompanham tudo pelo app.",
+        "en": "A platform for gyms to plan, organize and deliver personalized workouts. Members get their routines with clear guidance and more autonomy, and trainers follow their progress through the app."
+      },
+      "category": {
+        "pt": "Treinos",
+        "en": "Fitness"
+      },
+      "period": {
+        "pt": "maio de 2024 — agosto de 2024",
+        "en": "May 2024 — August 2024"
+      },
+      "startedOn": "2024-05",
+      "finishedOn": "2024-08",
+      "url": "https://www.treineaqui.com",
+      "links": {
+        "web": "https://www.treineaqui.com",
+        "appStore": "https://apps.apple.com/br/app/treineaqui/id6737910491",
+        "playStore": "https://play.google.com/store/apps/details?id=com.treineaqui"
+      },
+      "tags": [
+        "Flutter",
+        "Firebase"
+      ],
+      "image": "/projects/treineaqui.jpg",
+      "featured": true,
+      "linkedinTitle": "Treineaqui"
+    },
+    {
+      "slug": "alpha-conds",
+      "name": "Alpha Conds",
+      "kind": "app",
+      "description": {
+        "pt": "App de gestão de condomínios: moradores e visitantes, reservas de áreas comuns, boletos, assembleia virtual e relatórios financeiros. Arquitetura modular com Clean Architecture e Triple Pattern para estado.",
+        "en": "A condominium management app: residents and visitors, common-area bookings, bills, virtual assemblies and financial reports. Modular architecture with Clean Architecture and the Triple pattern for state."
+      },
+      "category": {
+        "pt": "Gestão",
+        "en": "Management"
+      },
+      "period": {
+        "pt": "janeiro de 2024 — julho de 2024",
+        "en": "January 2024 — July 2024"
+      },
+      "startedOn": "2024-01",
+      "finishedOn": "2024-07",
+      "url": "https://alphacondominios.com.br",
+      "links": {
+        "web": "https://alphacondominios.com.br",
+        "appStore": "https://apps.apple.com/br/app/alpha-conds/id6477987022",
+        "playStore": "https://play.google.com/store/apps/details?id=com.alphacondominium"
+      },
+      "tags": [
+        "Flutter",
+        "Clean Architecture",
+        "Triple"
+      ],
+      "image": "/projects/alphaconds.jpg",
+      "featured": false,
+      "linkedinTitle": "Alpha Conds"
+    },
+    {
+      "slug": "fiibo",
+      "name": "Fiibo",
+      "kind": "app",
+      "description": {
+        "pt": "O primeiro marketplace de benefícios de saúde e bem-estar do Brasil. Trabalhei no app principal com white labels, flavors, offline-first, CI/CD e publicação nas lojas.",
+        "en": "Brazil's first health and wellness benefits marketplace. I worked on the main app: white labels, flavors, offline-first, CI/CD and store releases."
+      },
+      "category": {
+        "pt": "Saúde",
+        "en": "Health"
+      },
+      "period": {
+        "pt": "",
+        "en": ""
+      },
+      "company": "Fiibo",
+      "url": "https://fiibo.com.br",
+      "links": {
+        "web": "https://fiibo.com.br",
+        "appStore": "https://apps.apple.com/br/app/fiibo/id1624101922",
+        "playStore": "https://play.google.com/store/apps/details?id=br.com.inter_brasil_app"
+      },
+      "tags": [
+        "Flutter",
+        "CI/CD",
+        "White label"
+      ],
+      "image": "/projects/fiibo.jpg",
+      "featured": true
+    },
+    {
+      "slug": "krykto",
+      "name": "Krykto",
+      "kind": "app",
+      "description": {
+        "pt": "Rede social para investidores de criptomoedas.",
+        "en": "A social network for crypto investors."
+      },
+      "category": {
+        "pt": "Criptomoedas",
+        "en": "Crypto"
+      },
+      "period": {
+        "pt": "",
+        "en": ""
+      },
+      "company": "Krykto",
+      "url": "https://www.krykto.com",
+      "links": {
+        "web": "https://www.krykto.com"
+      },
+      "tags": [
+        "Flutter"
+      ],
+      "image": "/projects/krykto.jpg",
+      "featured": false
+    },
+    {
+      "slug": "forbes-plus",
+      "name": "Forbes+",
+      "kind": "app",
+      "description": {
+        "pt": "Plataforma de aprendizagem com curadoria da Forbes.",
+        "en": "A learning platform curated by Forbes."
+      },
+      "category": {
+        "pt": "Aprendizagem",
+        "en": "Learning"
+      },
+      "period": {
+        "pt": "",
+        "en": ""
+      },
+      "url": "https://www.forbesplus.com.br",
+      "links": {
+        "web": "https://www.forbesplus.com.br",
+        "appStore": "https://apps.apple.com/br/app/forbes-plus/id1603118493",
+        "playStore": "https://play.google.com/store/apps/details?id=br.com.forbesplus"
+      },
+      "tags": [
+        "Flutter"
+      ],
+      "image": "/projects/forbes.jpg",
+      "featured": false
+    },
+    {
+      "slug": "foxbit-pay",
+      "name": "Foxbit Pay",
+      "kind": "app",
+      "description": {
+        "pt": "Solução para pessoas físicas e jurídicas aceitarem criptomoedas como pagamento.",
+        "en": "Lets individuals and businesses accept cryptocurrency as payment."
+      },
+      "category": {
+        "pt": "Pagamentos",
+        "en": "Payments"
+      },
+      "period": {
+        "pt": "",
+        "en": ""
+      },
+      "url": "https://foxbitbusiness.com.br/foxbit-pay/",
+      "links": {
+        "web": "https://foxbitbusiness.com.br/foxbit-pay/",
+        "appStore": "https://apps.apple.com/br/app/foxbit-pay/id1667357279",
+        "playStore": "https://play.google.com/store/apps/details?id=br.com.foxbit.pay"
+      },
+      "tags": [
+        "Flutter"
+      ],
+      "image": "/projects/foxbit.jpg",
+      "featured": false
+    },
+    {
+      "slug": "regex-pattern-text-field",
+      "name": "Regex Pattern Text Field",
+      "kind": "open-source",
+      "description": {
+        "pt": "Widget Flutter que encontra padrões por regex num campo de texto e aplica estilos a eles, útil para destacar menções, hashtags ou extrair informações da digitação.",
+        "en": "A Flutter widget that matches regex patterns inside a text field and styles them, handy for highlighting mentions or hashtags or extracting data as the user types."
+      },
+      "period": {
+        "pt": "maio de 2023 — julho de 2023",
+        "en": "May 2023 — July 2023"
+      },
+      "startedOn": "2023-05",
+      "finishedOn": "2023-07",
+      "company": "Krykto",
+      "url": "https://github.com/pablostefan/regex_pattern_text_field",
+      "links": {
+        "github": "https://github.com/pablostefan/regex_pattern_text_field"
+      },
+      "tags": [
+        "Flutter",
+        "Dart"
+      ],
+      "featured": false,
+      "linkedinTitle": "Regex Pattern Text Field"
+    },
+    {
+      "slug": "movie-app",
+      "name": "Movie App",
+      "kind": "open-source",
+      "description": {
+        "pt": "App de filmes em Flutter.",
+        "en": "A Flutter movie app."
+      },
+      "period": {
+        "pt": "",
+        "en": ""
+      },
+      "url": "https://github.com/pablostefan/movie_app",
+      "links": {
+        "github": "https://github.com/pablostefan/movie_app"
+      },
+      "tags": [
+        "Flutter"
+      ],
+      "featured": false
+    },
+    {
+      "slug": "parallax-effect",
+      "name": "Parallax Effect",
+      "kind": "open-source",
+      "description": {
+        "pt": "Estudo de efeito parallax em Flutter.",
+        "en": "A parallax effect study in Flutter."
+      },
+      "period": {
+        "pt": "",
+        "en": ""
+      },
+      "url": "https://github.com/pablostefan/parallax_effect",
+      "links": {
+        "github": "https://github.com/pablostefan/parallax_effect"
+      },
+      "tags": [
+        "Flutter"
+      ],
+      "featured": false
+    },
+    {
+      "slug": "empiricus",
+      "name": "Empiricus",
+      "kind": "open-source",
+      "description": {
+        "pt": "Desafio técnico em Flutter.",
+        "en": "A Flutter technical challenge."
+      },
+      "period": {
+        "pt": "",
+        "en": ""
+      },
+      "url": "https://github.com/pablostefan/empiricus",
+      "links": {
+        "github": "https://github.com/pablostefan/empiricus"
+      },
+      "tags": [
+        "Flutter"
+      ],
+      "featured": false
+    }
+  ],
+  "education": [
+    {
+      "school": "Universidade Federal do Rio Grande do Norte",
+      "degree": {
+        "pt": "Bacharelado em Ciências e Tecnologia",
+        "en": "B.Sc. in Science and Technology"
+      },
+      "notes": {
+        "pt": "Curso não concluído.",
+        "en": "Not completed."
+      },
+      "period": {
+        "pt": "",
+        "en": ""
+      },
+      "completed": false
+    }
+  ],
+  "recommendations": [
+    {
+      "author": "Lucas Reis",
+      "role": "Lead Product Designer · AI Product Engineer · Former XP Inc., BTG Pactual & Santander",
+      "relation": {
+        "pt": "trabalhou na mesma equipe",
+        "en": "worked on the same team"
+      },
+      "date": "2026-05-29",
+      "text": "Pablo é um dos profissionais mais completos do time. Ele se destaca pela velocidade e qualidade das entregas, sempre demonstrando muita dedicação, responsabilidade e vontade de fazer acontecer. É aquele tipo de pessoa em quem dá para confiar que vai encontrar um caminho e entregar um ótimo resultado.\n\nAlém disso, o que mais chama atenção é a forma como ele trabalha com as pessoas. Pablo tem uma comunicação muito boa, é sempre prestativo, colaborativo e sabe lidar muito bem com diferentes situações e perfis. Sua combinação de eficiência, comprometimento e excelentes habilidades interpessoais faz dele uma peça fundamental para o time e alguém que contribui muito para o crescimento de todos ao seu redor.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": true
+    },
+    {
+      "author": "Guilherme Muller Costa",
+      "role": "Software Architect - Mobile/Flutter - @ XP Inc",
+      "relation": {
+        "pt": "trabalhou na mesma equipe",
+        "en": "worked on the same team"
+      },
+      "date": "2026-04-04",
+      "text": "Pablo é um excelente companheiro de equipe, sempre comunicativo e colaborativo. Possui um domínio técnico impressionante em Flutter, sendo uma referência.\n\nQualquer time que conte com o Pablo certamente estará em ótimas mãos.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": true
+    },
+    {
+      "author": "Iago Lima",
+      "role": "Flutter Developer | BLoC · Clean Architecture · Firebase | CI/CD · Automated Tests | Remote",
+      "relation": {
+        "pt": "trabalhou na mesma equipe",
+        "en": "worked on the same team"
+      },
+      "date": "2025-07-14",
+      "text": "Pablo é o cara ! um baita profissional. Uma excelente opção para se ter em uma equipe. tá sempre se reinventando e melhorando, é bom com softs e hards skills. é um prazer trabalhar ao lado desse cara 🤝",
+      "lang": "pt",
+      "featured": true,
+      "highlight": false
+    },
+    {
+      "author": "Sérgio Tessaro",
+      "role": "Desenvolvedor Mobile | Flutter | Kotlin | Swift | React Native",
+      "relation": {
+        "pt": "trabalhou na mesma equipe",
+        "en": "worked on the same team"
+      },
+      "date": "2025-07-14",
+      "text": "Tive o privilégio de trabalhar com o Pablo em projetos desafiadores de desenvolvimento mobile utilizando Flutter, e posso afirmar com confiança que ele é um dos profissionais mais comprometidos e competentes com quem já colaborei.\n\nAlém da sólida bagagem técnica, dominando desde arquitetura limpa até integrações complexas com APIs e o uso avançado de bibliotecas do ecossistema Flutter, o que realmente diferencia o Pablo é sua postura colaborativa, atenção aos detalhes e a capacidade de traduzir requisitos complexos em soluções elegantes e funcionais. Ele tem um senso de responsabilidade admirável, sempre preocupado em entregar não apenas código, mas valor real para o produto e para as pessoas que o utilizam.\n\nMais do que um excelente desenvolvedor, o Pablo é uma pessoa íntegra, acessível e sempre disposto a compartilhar conhecimento. Em um time, ele soma não só tecnicamente, mas também humanamente.\n\nRecomendo com entusiasmo para qualquer empresa que valorize excelência, proatividade e um olhar genuíno para a qualidade.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": true
+    },
+    {
+      "author": "George Oliveira",
+      "role": "Partner and Product Owner - Fiibo",
+      "relation": {
+        "pt": "supervisionava Pablo diretamente",
+        "en": "managed Pablo directly"
+      },
+      "date": "2024-12-09",
+      "text": "O Pablo é um profissional excepcional, que contribui de forma significativa para o crescimento do time. Sua busca constante por conhecimento permite que ele desenvolva soluções inovadoras e de alto impacto, agregando ainda mais valor à equipe e aos projetos.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": false
+    },
+    {
+      "author": "Paulo Maciel",
+      "role": "Senior Digital Products Analyst | Product Owner | Agile Delivery & Process Specialist",
+      "relation": {
+        "pt": "supervisionava Pablo diretamente",
+        "en": "managed Pablo directly"
+      },
+      "date": "2024-11-17",
+      "text": "Atualmente trabalho com Pablo Pereira na Fiibo, onde ele se destaca como desenvolvedor mobile, com sólida experiência em Flutter. Pablo desempenha um papel essencial na evolução do nosso aplicativo principal, assumindo responsabilidades como a implementação de White Labels, configuração de Flavors e publicação de apps nas lojas Google Play e App Store. Sua expertise na criação e manutenção de pipelines de CI/CD tem sido fundamental para otimizar a eficiência e automatizar o processo de entrega contínua.\n\nAlém de suas habilidades técnicas, Pablo demonstra excelente capacidade de colaboração em equipe e criatividade na resolução de desafios, contribuindo de forma significativa com time.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": true
+    },
+    {
+      "author": "Alex Flávio",
+      "role": "Desenvolvedor Back-end Node",
+      "relation": {
+        "pt": "trabalhou com Pablo em equipes diferentes",
+        "en": "worked with Pablo on different teams"
+      },
+      "date": "2024-09-21",
+      "text": "Recomendo fortemente Pablo como Desenvolvedor Mobile especializado em Flutter. Com habilidades técnicas avançadas e uma capacidade impressionante de resolver problemas, ele entrega projetos com eficiência e qualidade. Sua dedicação ao código limpo e à experiência do usuário faz dele uma excelente escolha para qualquer equipe de desenvolvimento mobile.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": false
+    },
+    {
+      "author": "Lais Barbosa",
+      "role": "AI Solution Analyst da empresa Movecta",
+      "relation": {
+        "pt": "trabalhou na mesma equipe",
+        "en": "worked on the same team"
+      },
+      "date": "2024-09-12",
+      "text": "Tive o prazer de trabalhar com o Pablo, um desenvolvedor mobile extremamente competente.\nSua capacidade de entregar soluções eficazes e bem-estruturadas, aliada a uma forte habilidade em resolver problemas complexos, faz dele um profissional diferenciado. Pablo sempre demonstrou comprometimento com a qualidade e prazos dos projetos, além de ser um colaborador ativo em equipe, sempre disposto a compartilhar conhecimento e buscar melhorias contínuas.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": false
+    },
+    {
+      "author": "Alisson Oliveira",
+      "role": "Senior Software Engineer | Back-end Developer | Node.js | Nest.js | TypeScript | JavaScript | GCP | AWS",
+      "relation": {
+        "pt": "trabalhou na mesma equipe",
+        "en": "worked on the same team"
+      },
+      "date": "2024-09-06",
+      "text": "Pablo é um desenvolvedor de destaque. Trabalhei com ele em muitas features e em todas elas pude prestigiar não só suas habilidades técnicas como também sua comunicação clara, seu bom humor e atitude pra lidar com os diversos desafios que enfrentamos. Tê-lo ao lado, trouxe confiança e a sinergia que precisávamos pra cumprir todas as nossas metas.\n\nFui um imenso prazer e honra trabalhar com ele. Espero um dia ter essa oportunidade novamente.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": false
+    },
+    {
+      "author": "Alex Maciel",
+      "role": "Full Stack Sênior e Product Owner técnico | Flutter, Node.js e IA aplicada (RAG e agentes) | 17 anos em ERP, WMS e apps",
+      "relation": {
+        "pt": "trabalhou na mesma equipe",
+        "en": "worked on the same team"
+      },
+      "date": "2024-09-06",
+      "text": "Pablo é um profissional excepcional e um desenvolvedor Flutter altamente competente. Ele possui um conhecimento técnico profundo e uma excelente capacidade de colaborar com a equipe, o que o torna um membro valioso no dia a dia do trabalho. Suas ideias inovadoras e sua disposição para ajudar sempre elevam o nível dos projetos em que participa. Pablo está constantemente empenhado em entregar resultados de alta qualidade, demonstrando um compromisso notável com a excelência em cada tarefa que assume.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": false
+    },
+    {
+      "author": "Guilherme Nunes Bento Peres",
+      "role": "Product Owner | Product Manager | Project Manager | Product Builder",
+      "relation": {
+        "pt": "trabalhou com Pablo em empresas diferentes",
+        "en": "worked with Pablo at different companies"
+      },
+      "date": "2024-03-27",
+      "text": "Pablo é um profissional extremamente dedicado e focado no aprendizado e melhoria contínua, que gosta de desafios em busca de uma constante evolução. Exemplar em todos os aspectos.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": false
+    },
+    {
+      "author": "Breno Soares",
+      "role": "Software Engineer | Node.js & Ruby on Rails | AWS Ecosystem & CDK | AI-Driven (Cursor, Claude, MCP) | High-Volume Systems",
+      "relation": {
+        "pt": "trabalhou com Pablo em equipes diferentes",
+        "en": "worked with Pablo on different teams"
+      },
+      "date": "2023-07-06",
+      "text": "Tive a oportunidade de trabalhar com o Pablo e de todo o tempo que trabalhei com ele sempre me chamou a atenção a paciência e mente aberta para aprender e fazer oque fosse necessário para concluir os objetivos da sua empresa.\nAlém disso sempre vejo ele buscando aprimorar ainda mais as suas habilidades.\nPablo e um profissional excelente e fácil de se relacionar e trabalhar com.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": false
+    },
+    {
+      "author": "Guilherme Redi",
+      "role": "Solutions Architect",
+      "relation": {
+        "pt": "supervisionava Pablo diretamente",
+        "en": "managed Pablo directly"
+      },
+      "date": "2023-06-22",
+      "text": "Pablo é um profissional exemplar, altamente dedicado e persistente em suas tarefas. Além de lidar bem com a pressão do cotidiano, ele também mantém relacionamentos interpessoais excelentes. Sua busca constante por evolução permite que ele alcance os objetivos estipulados com muita facilidade.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": false
+    },
+    {
+      "author": "Victor Rafael",
+      "role": "Full Stack Developer | React, TypeScript, JavaScript, Next.js | Flutter & Dart | Node.js, Nest.js, API rest",
+      "relation": {
+        "pt": "trabalhou na mesma equipe",
+        "en": "worked on the same team"
+      },
+      "date": "2023-06-22",
+      "text": "Pablo Stefan é um desenvolvedor de aplicativos móveis altamente qualificado, especializado em Dart, Flutter e AWS. Sua experiência e habilidades impressionantes o tornam uma escolha excepcional para equipes de desenvolvimento. Com amplo conhecimento em Dart e Flutter, Pablo cria interfaces elegantes e responsivas, proporcionando uma experiência incrível aos usuários. Sua expertise em AWS permite a implementação de serviços em nuvem escaláveis, garantindo desempenho excepcional. Pablo é um profissional diligente, orientado a resultados e colaborativo, sempre trazendo ideias e soluções inovadoras. Sua paixão pela tecnologia e busca contínua por aprendizado o mantêm atualizado com as tendências do setor. Em resumo, Pablo Stefan é um desenvolvedor móvel talentoso e criativo, capaz de fazer contribuições significativas em equipes de desenvolvimento de aplicativos móveis.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": false
+    },
+    {
+      "author": "Maria Eduarda Watanabe Silva",
+      "role": "Processos | Automação, Dados e IA Aplicada | Transformação Digital • Projetos • Soluções Corporativas",
+      "relation": {
+        "pt": "supervisionava Pablo diretamente",
+        "en": "managed Pablo directly"
+      },
+      "date": "2023-06-20",
+      "text": "Pablo Stefan é um talentoso Mobile Developer com sólida experiência em Flutter, Dart e AWS. Pablo possui uma capacidade notável de transformar conceitos em soluções práticas e eficientes.\n\nUma característica que realmente se destaca em Pablo é seu interesse genuíno em conhecer o produto. Ele se dedica a entender completamente os objetivos e necessidades do projeto, o que o capacita a realizar seu trabalho com intensidade e entregar soluções móveis altamente funcionais.\n\nCom base na minha experiência de trabalho com Pablo Stefan, recomendo-o entusiasticamente para qualquer projeto ou oportunidade relacionada ao desenvolvimento mobile. Ele é um profissional talentoso, focado e que agrega grande valor em qualquer contexto.",
+      "lang": "pt",
+      "featured": true,
+      "highlight": false
+    }
+  ],
+  "highlights": [
+    {
+      "kind": "talk",
+      "title": {
+        "pt": "Acessibilidade como qualidade de engenharia, no GitHub Day da XP",
+        "en": "Accessibility as engineering quality, at XP's GitHub Day"
+      },
+      "description": {
+        "pt": "Apresentei ao time do GitHub uma análise automática de acessibilidade integrada às PRs com GitHub Copilot e um agente de acessibilidade: ele revisa os componentes pela WCAG e já abre uma issue com os ajustes e os testes.",
+        "en": "Presented to the GitHub team an automated accessibility review built into PRs with GitHub Copilot and an accessibility agent: it checks components against WCAG and opens an issue with the fixes and tests."
+      }
+    },
+    {
+      "kind": "award",
+      "title": {
+        "pt": "Reconhecimento por mérito na XP Inc.",
+        "en": "Merit recognition at XP Inc."
+      },
+      "description": {
+        "pt": "Com oito meses de casa.",
+        "en": "Eight months after joining."
+      }
+    },
+    {
+      "kind": "certification",
+      "title": {
+        "pt": "Certificação Apple: App Development with Swift",
+        "en": "Apple certification: App Development with Swift"
+      },
+      "description": {
+        "pt": "Certified User, pela Certiport.",
+        "en": "Certified User, via Certiport."
+      }
+    },
+    {
+      "kind": "press",
+      "title": {
+        "pt": "Comentário que virou artigo",
+        "en": "A comment that became an article"
+      },
+      "description": {
+        "pt": "Um comentário meu sobre Design System como gargalo de dependências virou artigo do Lineker Souza sobre modularização Android.",
+        "en": "A comment of mine about the Design System as a dependency bottleneck became an article by Lineker Souza on Android modularization."
+      }
+    }
+  ],
+  "skillsHidden": [
     "Workplace Safety Practices"
   ],
-  "medium": "https://medium.com/@pablo.stefan"
+  "sources": {
+    "linkedinProfile": {
+      "readAt": "2026-12-03",
+      "sections": [
+        "about",
+        "projects",
+        "education",
+        "recommendations",
+        "featured"
+      ]
+    }
+  }
 }
