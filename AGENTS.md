@@ -265,6 +265,12 @@ Atualizado manualmente 1-2x por ano ou via GitHub Action com LinkedIn export.
 }
 ```
 
+### 6.4 content/site.json + lib/content.ts — camada de conteúdo
+
+- `content/site.json`: textos PT/EN dos capítulos, links, temas claro/escuro (tokens e materiais 3D) e fontes de dados. Nenhum texto de UI novo deve ficar hardcoded em componente.
+- `lib/content.ts` → `getSiteContent(locale)`: junta site.json + profile.json + GitHub + Credly + Medium (`lib/medium.ts`, RSS). Falhas remotas viram listas vazias.
+- Export do LinkedIn (.zip): `npm run update-profile:linkedin -- <zip>` preenche `headline`, `projects`, `education`, `recommendations`, `languages` sem sobrescrever texto editado. **Nunca commitar o .zip** (repo público). Ver `docs/COMO-ATUALIZAR-PERFIL.md`.
+
 ---
 
 ## 7. Interfaces TypeScript (types/index.ts)

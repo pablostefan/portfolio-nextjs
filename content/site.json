@@ -1,0 +1,132 @@
+{
+  "$comment": "Textos e configurações do site (direção Cromo). Edite aqui, não nos componentes. Em títulos, *palavra* vira itálico e cada item da lista é uma linha. Dados de carreira (experiência, projetos, formação, recomendações) ficam em data/profile.json, alimentado pelo export do LinkedIn.",
+  "meta": {
+    "title": {
+      "pt": "Pablo Stefan · Arquiteto de software mobile",
+      "en": "Pablo Stefan · Mobile software architect"
+    },
+    "description": {
+      "pt": "Arquiteto de software mobile na XP Inc. Design systems, animação e ferramentas que deixam interfaces fluidas.",
+      "en": "Mobile software architect at XP Inc. Design systems, motion and tooling for fluid interfaces."
+    }
+  },
+  "brand": {
+    "name": "Pablo Stefan",
+    "edition": { "pt": "Edição 2026", "en": "2026 edition" }
+  },
+  "links": {
+    "github": "https://github.com/pablostefan",
+    "linkedin": "https://linkedin.com/in/pablosgpereira",
+    "medium": "https://medium.com/@pablo.stefan",
+    "email": "mailto:pablo.stefan.dev@gmail.com",
+    "whatsapp": "https://wa.me/5516991373324"
+  },
+  "sources": {
+    "githubUser": "pablostefan",
+    "githubTopic": "portfolio",
+    "githubFeatured": ["morphix"],
+    "mediumUser": "pablo.stefan",
+    "mediumLimit": 3,
+    "revalidateSeconds": 3600
+  },
+  "theme": {
+    "default": "system",
+    "storageKey": "cromo-theme",
+    "light": {
+      "bg": "#EFEAE2",
+      "ink": "#161412",
+      "muted": "#6E665C",
+      "line": "#CFC7BB",
+      "drop": { "color": "#FFFFFF", "roughness": 0.06, "iridescence": 0.35 },
+      "twin": "#161412",
+      "shadow": 0.14,
+      "envIntensity": 1
+    },
+    "dark": {
+      "bg": "#0E0D0C",
+      "ink": "#EFE6D8",
+      "muted": "#9C9284",
+      "line": "#2E2A26",
+      "accent": "#E9D3A5",
+      "drop": { "color": "#E9D3A5", "roughness": 0.1, "iridescence": 0.15 },
+      "twin": "#6A6E75",
+      "shadow": 0.55,
+      "envIntensity": 0.75,
+      "rimLights": [
+        { "color": "#FFB46B", "position": [-6, 3, -3], "intensity": 80 },
+        { "color": "#7AA2FF", "position": [6, -2, -4], "intensity": 50 }
+      ]
+    }
+  },
+  "chapters": [
+    {
+      "id": "fluir",
+      "scene": "drop",
+      "index": { "pt": "Caos", "en": "Chaos" },
+      "eyebrow": { "pt": "Arquiteto mobile", "en": "Mobile architect" },
+      "title": { "pt": ["Feito", "para *fluir*."], "en": ["Made", "to *flow*."] },
+      "body": {
+        "pt": "**Pablo Stefan**, arquiteto de software mobile na XP Inc. Interfaces que parecem líquidas porque a estrutura por baixo é sólida.",
+        "en": "**Pablo Stefan**, mobile software architect at XP Inc. Interfaces that feel liquid because the structure underneath is solid."
+      }
+    },
+    {
+      "id": "sistema",
+      "scene": "phone",
+      "index": { "pt": "Sistema", "en": "System" },
+      "eyebrow": { "pt": "SOMA", "en": "SOMA" },
+      "title": { "pt": ["A forma", "segue o *sistema*."], "en": ["Form", "follows the *system*."] },
+      "body": {
+        "pt": "O **SOMA** dá forma aos apps da XP, Rico e Clear. 250+ componentes acessíveis e −40% de chamados por sprint.",
+        "en": "**SOMA** shapes the XP, Rico and Clear apps. 250+ accessible components and 40% fewer support tickets per sprint."
+      },
+      "stats": [
+        { "value": "250+", "label": { "pt": "componentes acessíveis", "en": "accessible components" } },
+        { "value": "−40%", "label": { "pt": "chamados por sprint", "en": "tickets per sprint" } }
+      ]
+    },
+    {
+      "id": "ondas",
+      "scene": "wave",
+      "index": { "pt": "Movimento", "en": "Motion" },
+      "eyebrow": { "pt": "Animações", "en": "Motion" },
+      "title": { "pt": ["650+", "*ondas*."], "en": ["650+", "*waves*."] },
+      "body": {
+        "pt": "A arquitetura de animações que move 650+ pontos do app da XP, sempre com a mesma curva.",
+        "en": "The motion architecture behind 650+ moments in the XP app, all on the same curve."
+      }
+    },
+    {
+      "id": "verdade",
+      "scene": "split",
+      "index": { "pt": "Diferença", "en": "Difference" },
+      "eyebrow": { "pt": "Morphix", "en": "Morphix" },
+      "title": { "pt": ["Duas versões,", "uma *verdade*."], "en": ["Two versions,", "one *truth*."] },
+      "body": {
+        "pt": "O **Morphix** separa o que mudou em cada PR, na tela e no código. US$ 6.240 economizados por ano.",
+        "en": "**Morphix** shows what changed in every PR, on screen and in code. US$ 6,240 saved per year."
+      },
+      "project": "morphix"
+    },
+    {
+      "id": "conversar",
+      "scene": "drop",
+      "index": { "pt": "Contato", "en": "Contact" },
+      "eyebrow": { "pt": "Contato", "en": "Contact" },
+      "title": { "pt": ["Vamos", "*conversar*."], "en": ["Let's", "*talk*."] },
+      "body": {
+        "pt": "Antes: Caju, Fiibo, Krykto, Treineaqui.",
+        "en": "Before: Caju, Fiibo, Krykto, Treineaqui."
+      },
+      "links": ["email", "linkedin", "github", "medium"]
+    }
+  ],
+  "easterEggs": {
+    "consoleMessage": {
+      "pt": "Oi, dev. Este site é Next.js + Three.js. O código está em github.com/pablostefan/portfolio-nextjs.",
+      "en": "Hi, dev. This site is Next.js + Three.js. Source at github.com/pablostefan/portfolio-nextjs."
+    },
+    "konami": true,
+    "dropRipplesOnClick": true
+  }
+}
