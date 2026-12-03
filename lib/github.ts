@@ -1,8 +1,10 @@
 import type { Project } from '@/types';
+import site from '@/content/site.json';
 
 const GITHUB_API = 'https://api.github.com';
-const USERNAME   = 'pablostefan';
-const FEATURED_REPOSITORIES = new Set(['morphix']);
+const USERNAME   = site.sources.githubUser;
+const TOPIC      = site.sources.githubTopic;
+const FEATURED_REPOSITORIES = new Set(site.sources.githubFeatured);
 
 /** Raw shape returned by the GitHub REST API */
 interface GitHubRepo {
@@ -59,7 +61,7 @@ export async function fetchPortfolioProjects(): Promise<Project[]> {
         !r.fork &&
         !r.private &&
         !r.archived &&
-        (r.topics.includes('portfolio') || FEATURED_REPOSITORIES.has(r.name)),
+        (r.topics.includes(TOPIC) || FEATURED_REPOSITORIES.has(r.name)),
     )
     .sort((a, b) => {
       const aFeatured = FEATURED_REPOSITORIES.has(a.name);

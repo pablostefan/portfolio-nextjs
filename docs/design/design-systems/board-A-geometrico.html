@@ -1,0 +1,60 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DS A · Geométrico</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EDEDED;--frame:#fff;--ink:#000;--muted:#6F6F6F;--rule:#8F8F8F;--yellow:#FFFF02;--orange:#FF6100;--red:rgb(244,40,0);--blue:rgb(5,111,247);--green:rgb(0,175,63);--neon:rgb(209,255,0)}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--paper);color:var(--ink);font-family:'Inter Tight',sans-serif;padding:48px}
+.mono{font:400 12px 'JetBrains Mono',monospace;color:var(--muted)}
+.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.head h1{font-weight:500;font-size:56px;letter-spacing:-.04em;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.f{background:var(--frame);padding:28px;position:relative;overflow:hidden}
+.lbl{display:block;margin-bottom:8px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw div{width:84px}.sw i{display:block;height:84px;border-radius:50%;margin-bottom:6px;border:1px solid #ddd}
+.sw div:nth-child(1) i{border-radius:0}.sw div:nth-child(2) i{border-radius:0}
+.t1{font-size:85px;letter-spacing:-.05em;line-height:.95}.t2{font-size:32px;letter-spacing:-.03em}.t3{font-size:16px;line-height:1.5}
+.ticks{display:flex;gap:6px;align-items:center;margin:14px 0}.ticks i{width:2px;height:16px;background:var(--rule);transition:all .35s ease-in-out}.ticks i.on{width:30px;background:none;border:1.5px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--rule);border-radius:9999px;font-size:15px;transition:background .2s ease-in-out .2s,border-color .2s ease-in-out .2s}
+.btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.demo{height:200px;position:relative;background:var(--paper)}
+.orb{position:absolute;width:120px;height:120px;border-radius:50%;background:var(--yellow);top:40px;offset-path:path('M20 60 C 120 -40, 260 160, 380 60');animation:path 4s ease-in-out infinite alternate}
+@keyframes path{from{offset-distance:0%}to{offset-distance:100%}}
+.sq{position:absolute;width:90px;height:90px;background:var(--blue);right:40px;top:55px;animation:rot 6s ease-in-out infinite}
+@keyframes rot{50%{transform:rotate(90deg) translateX(-40px)}}
+.fade div{height:12px;background:#ddd;margin:10px 0;opacity:0;animation:fade .35s ease-in-out forwards}
+.fade div:nth-child(2){animation-delay:.3s}.fade div:nth-child(3){animation-delay:.6s;width:60%}
+@keyframes fade{to{opacity:1}}
+.applied{height:330px}
+.applied p{position:absolute;left:36px;top:40px;font-size:44px;font-weight:400;letter-spacing:-.045em;line-height:1.05;z-index:1}
+.applied p span{padding-left:1.1em;display:block}
+.applied .c{position:absolute;width:340px;height:340px;border-radius:50%;background:var(--yellow);right:-40px;top:-30px;animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-60px,20px)}}
+.big{position:absolute;font-size:420px;font-weight:500;line-height:.75;letter-spacing:-.06em;left:10px;top:10px}
+</style></head><body>
+<div class="head"><div><span class="mono">DESIGN SYSTEM A · BASE RAUNO.ME</span><h1>Geométrico</h1></div><span class="mono">cartazes · formas primárias · scroll horizontal</span></div>
+<div class="grid">
+ <div class="f" style="grid-column:span 7"><span class="mono lbl">CORES</span>
+  <div class="sw">
+   <div><i style="background:#EDEDED"></i><span class="mono">paper<br>#EDEDED</span></div>
+   <div><i style="background:#000"></i><span class="mono">ink<br>#000</span></div>
+   <div><i style="background:var(--yellow)"></i><span class="mono">yellow<br>#FFFF02</span></div>
+   <div><i style="background:var(--orange)"></i><span class="mono">orange<br>#FF6100</span></div>
+   <div><i style="background:var(--blue)"></i><span class="mono">blue<br>#056FF7</span></div>
+   <div><i style="background:var(--red)"></i><span class="mono">red<br>#F42800</span></div>
+   <div><i style="background:var(--green)"></i><span class="mono">green<br>#00AF3F</span></div>
+  </div></div>
+ <div class="f" style="grid-column:span 5"><span class="mono lbl">TIPOGRAFIA · INTER TIGHT 400/500 + JETBRAINS MONO</span>
+  <div class="t1">Aa 85</div><div class="t2">Título de quadro 32</div><div class="t3">Corpo 16px. Pesos só 400 e 500, nada de negrito.</div></div>
+ <div class="f" style="grid-column:span 5"><span class="mono lbl">COMPONENTES</span>
+  <div class="ticks" id="tk"></div>
+  <div style="display:flex;gap:10px;margin:18px 0"><span class="btn p">Ver projetos</span><span class="btn">Contato ↗</span></div>
+  <span class="mono">01 / 06 &nbsp;·&nbsp; SOMA &nbsp;·&nbsp; quadro 854×512, raio 0, sem sombra</span></div>
+ <div class="f" style="grid-column:span 7"><span class="mono lbl">MOVIMENTO · offset-path · rotação no scroll · fade 0.35s ease-in-out</span>
+  <div class="demo"><div class="orb"></div><div class="sq"></div></div></div>
+ <div class="f applied" style="grid-column:span 7"><span class="mono lbl" style="position:relative;z-index:2">APLICADO · HERO</span><div class="c"></div>
+  <p>Pablo Stefan<span>é arquiteto</span>de software mobile<span>na XP Inc.</span></p></div>
+ <div class="f applied" style="grid-column:span 5"><span class="mono lbl" style="position:absolute;z-index:2;left:200px;bottom:16px">APLICADO · SOMA</span><div class="big">S</div>
+  <div style="position:absolute;width:170px;height:170px;background:var(--blue);right:-20px;top:70px;animation:rot 6s ease-in-out infinite"></div>
+  <span style="position:absolute;right:20px;bottom:20px;font-size:16px;text-align:right">250+ componentes acessíveis</span></div>
+</div>
+<script>const tk=document.getElementById('tk');for(let i=0;i<18;i++)tk.appendChild(document.createElement('i'));let k=0;setInterval(()=>{[...tk.children].forEach((t,i)=>t.classList.toggle('on',i===k));k=(k+1)%18},500);tk.children[0].classList.add('on')</script>
+</body></html>

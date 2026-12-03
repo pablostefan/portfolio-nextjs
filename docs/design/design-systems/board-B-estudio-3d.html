@@ -1,0 +1,60 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DS B · Estúdio 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F0F1FA;--surface:#fff;--surface2:#E4E6EF;--ink:#000;--night:#121416;--slate:#2B2E3A;--blue:#1A2FFB;--deep:#0016EC;--soft:#5A5CFF;--e:cubic-bezier(.4,0,.1,1);--e2:cubic-bezier(.35,0,0,1)}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--ink);font-family:Geist,Aeonik,sans-serif;padding:48px 72px;position:relative;overflow-x:hidden}
+.cap{font-size:14.4px;text-transform:uppercase;letter-spacing:.02em}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.pills{display:flex;gap:10px}.pill{height:44px;padding:0 20px;border-radius:100px;display:inline-flex;align-items:center;gap:12px;background:var(--surface2);font-size:14.4px;text-transform:uppercase;transition:transform .4s var(--e)}
+.pill.d{background:var(--slate);color:#fff}.pill.c{width:44px;padding:0;justify-content:center}
+.pill:hover{transform:scale(1.05)}
+h1{font-weight:400;font-size:115.2px;letter-spacing:-.02em;line-height:1;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;position:relative;z-index:1}
+.card{background:var(--surface);border-radius:15px;padding:26px;overflow:hidden;position:relative}
+.sw{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.sw div i{display:block;width:76px;height:76px;border-radius:15px;margin-bottom:6px;border:1px solid #e2e3ec}
+.sw span{font-size:12px;color:#555}
+.scene{background:var(--night);height:300px;perspective:900px}
+.cube{position:absolute;width:70px;height:70px;transform-style:preserve-3d;animation:spin 7s var(--e) infinite}
+.cube i{position:absolute;inset:0;border-radius:8px}
+.cross{position:absolute;width:120px;height:120px;animation:float 6s ease-in-out infinite}
+.cross::before,.cross::after{content:'';position:absolute;border-radius:14px;background:linear-gradient(135deg,#3b4dff,#0016EC 60%,#000c8a);box-shadow:inset 6px 6px 12px rgba(255,255,255,.25)}
+.cross::before{left:38px;top:0;width:44px;height:120px}.cross::after{left:0;top:38px;width:120px;height:44px}
+.cross.w::before,.cross.w::after{background:linear-gradient(135deg,#fff,#b9bcc8 70%)}
+.cross.k::before,.cross.k::after{background:linear-gradient(135deg,#444,#000 60%)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(25deg)}}
+.reveal{overflow:hidden;font-size:72px;letter-spacing:-.02em;line-height:1.05}
+.reveal span{display:block;transform:translateY(100%) rotate(4deg);animation:up 3.2s var(--e2) infinite}
+.reveal span:nth-child(2){animation-delay:.12s}
+@keyframes up{0%{transform:translateY(105%) rotate(4deg)}25%,80%{transform:none}100%{transform:translateY(-105%)}}
+.ribbon{position:absolute;inset:0;pointer-events:none;z-index:0}
+.ribbon path{stroke:var(--blue);stroke-width:28;fill:none;stroke-linecap:round;stroke-dasharray:3200;stroke-dashoffset:3200;animation:draw 6s var(--e2) infinite}
+@keyframes draw{70%,100%{stroke-dashoffset:0}}
+.dot{display:inline-flex;align-items:center;gap:12px;background:#fff;border-radius:100px;padding:14px 22px;font-size:14.4px;text-transform:uppercase;box-shadow:0 6px 20px rgba(20,20,60,.08)}
+.dot::before{content:'';width:7px;height:7px;border-radius:50%;background:#000}
+.duo{background:var(--soft);height:200px;display:flex;gap:14px;align-items:center;justify-content:center}
+.duo i{width:66px;height:140px;border-radius:10px;background:linear-gradient(#c8caff,#7b7dff);mix-blend-mode:screen;animation:float 5s ease-in-out infinite}
+.duo i:nth-child(2){animation-delay:.4s}.duo i:nth-child(3){animation-delay:.8s}
+.plus{display:flex;justify-content:space-between;margin:16px 0 0;font-size:20px}
+.split{display:flex;align-items:center;gap:24px;font-size:96px;letter-spacing:-.02em;color:#fff}
+.split b{width:110px;height:64px;border-radius:100px;background:#fff;display:grid;place-items:center}
+.split b::after{content:'';border-left:18px solid #000;border-top:11px solid transparent;border-bottom:11px solid transparent}
+</style></head><body>
+<svg class="ribbon" viewBox="0 0 1440 1500" preserveAspectRatio="none"><path d="M-40 520 C 300 420, 520 640, 420 860 S 120 1180, 600 1150 S 1200 900, 1380 1220"/></svg>
+<div class="head"><span style="font-size:30px;letter-spacing:.06em">DESIGN SYSTEM B</span><div class="pills"><span class="pill c">—</span><span class="pill d">Vamos conversar ●</span><span class="pill">Menu ••</span></div></div>
+<h1>Estúdio 3D</h1>
+<div class="grid">
+ <div class="card" style="grid-column:span 6"><span class="cap">Cores</span><div class="sw">
+  <div><i style="background:#F0F1FA"></i><span>bg #F0F1FA</span></div><div><i style="background:#000"></i><span>ink #000</span></div>
+  <div><i style="background:#121416"></i><span>night #121416</span></div><div><i style="background:#2B2E3A"></i><span>slate #2B2E3A</span></div>
+  <div><i style="background:#1A2FFB"></i><span>blue #1A2FFB</span></div><div><i style="background:#5A5CFF"></i><span>soft #5A5CFF</span></div></div></div>
+ <div class="card" style="grid-column:span 6"><span class="cap">Tipografia · Aeonik → Geist 400</span>
+  <div style="font-size:108px;letter-spacing:-.02em;line-height:1">Aa</div><div style="font-size:43.2px;letter-spacing:-.02em">Título 43.2</div><div style="font-size:18px;margin-top:6px">Corpo 18 · escala 14.4 / 21.6 / 43.2 / 108 / 144 · −0.02em</div></div>
+ <div class="card scene" style="grid-column:span 8"><span class="cap" style="color:#fff;position:relative;z-index:2">Cena 3D · reage ao cursor</span>
+  <div class="cross" style="left:60px;top:90px"></div><div class="cross w" style="left:230px;top:140px;animation-delay:.5s"></div><div class="cross k" style="left:380px;top:60px;animation-delay:1s"></div><div class="cross" style="left:520px;top:150px;animation-delay:1.4s"></div><div class="cross w" style="left:660px;top:70px;animation-delay:.8s"></div></div>
+ <div class="card" style="grid-column:span 4"><span class="cap">Componentes</span><div style="display:flex;flex-direction:column;gap:14px;margin-top:18px;align-items:flex-start"><span class="dot">Ver projetos</span><span class="pill d">Vamos conversar ●</span><span class="pill">Menu ••</span><span style="font-size:13px;color:#555">raio 15 cartões · 100 pílulas · easing (.4,0,.1,1) 0.4s</span></div></div>
+ <div class="card" style="grid-column:span 7;background:transparent;padding:26px 0"><span class="cap">Movimento · títulos revelam linha a linha</span><div class="reveal" style="margin-top:12px"><span>Componentes que</span><span>ganham vida.</span></div><div class="plus"><span>+</span><span>+</span><span>+</span><span>+</span></div></div>
+ <div class="card duo" style="grid-column:span 5"><i></i><i></i><i></i></div>
+ <div class="card" style="grid-column:span 12;background:var(--night);height:170px;display:flex;align-items:center;justify-content:center"><div class="split">VER <b></b> REEL</div></div>
+</div>
+</body></html>

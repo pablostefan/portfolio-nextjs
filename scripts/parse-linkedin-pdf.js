@@ -470,6 +470,7 @@ async function main() {
     : existing.experience;
 
   const updated = {
+    ...existing, // keep fields this parser does not own (projects, education, ...)
     about: summaryText
       ? {
           pt: summaryText,

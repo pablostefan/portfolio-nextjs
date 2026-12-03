@@ -9,6 +9,8 @@
     "update-profile": "node scripts/parse-linkedin-pdf.js && node scripts/enhance-profile-ai.js",
     "update-profile:pdf": "node scripts/parse-linkedin-pdf.js",
     "update-profile:ai": "node scripts/enhance-profile-ai.js",
+    "update-profile:linkedin": "node scripts/parse-linkedin.js",
+    "update-profile:linkedin:ai": "node scripts/enhance-profile-ai.js --only-new",
     "update-certs": "node scripts/parse-cert-pdfs.js"
   },
   "dependencies": {

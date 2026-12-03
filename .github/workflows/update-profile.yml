@@ -1,18 +1,30 @@
 name: Update Profile from LinkedIn Export
 
+# The full LinkedIn export holds private data (emails, phone, messages, connections).
+# This repository is public, so the .zip must never be committed: anything pushed stays in git history.
+# Preferred: run locally → `npm run update-profile:linkedin -- ~/Downloads/<export>.zip`, then commit data/profile.json.
+# This workflow is the remote option: Actions → Run workflow with a short-lived direct download URL.
+# The .zip only exists inside the runner and is never committed.
+
 on:
   workflow_dispatch:
     inputs:
       linkedin_zip_url:
-        description: 'URL do arquivo LinkedIn Export (.zip) — ex: link do Google Drive ou Dropbox'
+        description: 'URL direta e temporária do .zip do LinkedIn'
         required: true
         type: string
+      skip_ai:
+        description: 'Pular tradução com IA dos itens novos'
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      models: read   # GitHub Models, used to translate new entries to EN
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
@@ -29,34 +41,34 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Download LinkedIn Export
+      - name: Download LinkedIn export
+        env:
+          ZIP_URL: ${{ inputs.linkedin_zip_url }}
         run: |
-          curl -L "${{ github.event.inputs.linkedin_zip_url }}" \
-               -o linkedin.zip \
-               --fail \
-               --silent \
-               --show-error
-          echo "✅ Downloaded linkedin.zip"
+          echo "::add-mask::$ZIP_URL"
+          curl -L "$ZIP_URL" -o "$RUNNER_TEMP/linkedin-export.zip" --fail --silent --show-error
+          echo "✅ Downloaded export"
 
-      - name: Unzip LinkedIn Export
-        run: |
-          unzip linkedin.zip -d linkedin_data
-          echo "📂 Contents:"
-          ls linkedin_data/
+      - name: Import export into profile.json
+        run: node scripts/parse-linkedin.js "$RUNNER_TEMP/linkedin-export.zip"
 
-      - name: Parse and update profile.json
-        run: node scripts/parse-linkedin.js
+      - name: Translate new entries with AI
+        if: ${{ !inputs.skip_ai }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/enhance-profile-ai.js --only-new
 
       - name: Show diff
-        run: git diff data/profile.json || echo "(no changes)"
+        run: git diff --stat data/profile.json || echo "(sem alterações)"
 
-      - name: Commit updated profile
+      - name: Commit profile.json
         run: |
+          rm -f "$RUNNER_TEMP/linkedin-export.zip"
           git config user.name  "GitHub Actions"
           git config user.email "actions@github.com"
           git add data/profile.json
           git diff --staged --quiet \
-            && echo "No changes to commit" \
+            && echo "Nenhuma alteração para commitar" \
             || git commit -m "chore: update profile from LinkedIn export [skip ci]"
 
       - name: Push changes

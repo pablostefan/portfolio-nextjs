@@ -26,6 +26,9 @@ const path = require('path');
 const https = require('https');
 
 const ROOT         = path.resolve(__dirname, '..');
+// --only-new: touch only entries still untranslated (en === pt), e.g. freshly imported from the LinkedIn export.
+const ONLY_NEW     = process.argv.includes('--only-new');
+const untranslated = (v) => !v?.en || v.en === v.pt;
 const PROFILE_PATH = path.join(ROOT, 'data', 'profile.json');
 const ENV_PATH     = path.join(ROOT, '.env.local');
 
@@ -134,6 +137,11 @@ Your tasks for EACH experience entry:
 For the about section:
   aboutPt / aboutEn — Professional summary (3–5 sentences). Keep concision.
 
+Optional sections (only when present in the input):
+  headlineEn — English version of the LinkedIn headline.
+  projects   — for each project: descPt (polished, keep facts) and descEn.
+  education  — for each entry: degreeEn (English name of the degree).
+
 Rules:
   - Return ONLY a JSON object matching the schema below. No markdown, no code fences.
   - Company names are NEVER translated (XP Inc., nav9, Fiibo, Krykto stay as-is).
@@ -152,28 +160,50 @@ JSON schema to return:
       "descPt": "string",
       "descEn": "string"
     }
-  ]
+  ],
+  "headlineEn": "string",
+  "projects":  [{ "i": 0, "descPt": "string", "descEn": "string" }],
+  "education": [{ "i": 0, "degreeEn": "string" }]
 }
+Omit any section whose input is empty. Only return entries whose index "i" appears in the input.
 `.trim();
 
 function buildUserPrompt(profile) {
-  const expPayload = profile.experience.map((e, i) => ({
+  const pick = (v) => !ONLY_NEW || untranslated(v);
+  const expPayload = (profile.experience ?? []).map((e, i) => ({
     i,
     company:    e.company,
     titlePt:    e.title?.pt ?? '',
     periodPt:   e.period?.pt ?? '',
     isCurrent:  e.current,
     descPt:     e.description?.pt ?? '',
-  }));
+    _pick:      pick(e.description) || pick(e.title),
+  })).filter((e) => e._pick).map(({ _pick, ...e }) => e);
+
+  const projPayload = (profile.projects ?? [])
+    .map((p, i) => ({ i, name: p.name, descPt: p.description?.pt ?? '', _pick: pick(p.description) }))
+    .filter((p) => p._pick && p.descPt).map(({ _pick, ...p }) => p);
+  const eduPayload = (profile.education ?? [])
+    .map((e, i) => ({ i, school: e.school, degreePt: e.degree?.pt ?? '', _pick: pick(e.degree) }))
+    .filter((e) => e._pick && e.degreePt).map(({ _pick, ...e }) => e);
 
   return [
     'Here is the current profile data. Enhance and translate it.',
     '',
     '=== ABOUT (PT) ===',
-    profile.about?.pt || '(empty)',
+    pick(profile.about) ? (profile.about?.pt || '(empty)') : '(empty, skip)',
+    '',
+    '=== HEADLINE ===',
+    profile.headline && pick(profile.headline) ? profile.headline.pt : '(empty, skip)',
     '',
     '=== EXPERIENCES (PT) ===',
     JSON.stringify(expPayload, null, 2),
+    '',
+    '=== PROJECTS (PT) ===',
+    JSON.stringify(projPayload, null, 2),
+    '',
+    '=== EDUCATION (PT) ===',
+    JSON.stringify(eduPayload, null, 2),
   ].join('\n');
 }
 
@@ -182,7 +212,7 @@ function buildUserPrompt(profile) {
 function applyAIResult(profile, result) {
   const updated = structuredClone ? structuredClone(profile) : JSON.parse(JSON.stringify(profile));
 
-  if (result.aboutPt || result.aboutEn) {
+  if ((result.aboutPt || result.aboutEn) && (!ONLY_NEW || untranslated(updated.about))) {
     updated.about = {
       pt: result.aboutPt || updated.about?.pt || '',
       en: result.aboutEn || updated.about?.en || '',
@@ -203,6 +233,19 @@ function applyAIResult(profile, result) {
         en: descEn?.trim() || e.description.en || e.description.pt,
       },
     };
+  });
+
+  if (result.headlineEn && updated.headline) updated.headline = { ...updated.headline, en: result.headlineEn.trim() };
+
+  (result.projects ?? []).forEach(({ i, descPt, descEn }) => {
+    const p = updated.projects?.[i];
+    if (!p) return;
+    p.description = { pt: descPt?.trim() || p.description.pt, en: descEn?.trim() || p.description.en };
+  });
+
+  (result.education ?? []).forEach(({ i, degreeEn }) => {
+    const e = updated.education?.[i];
+    if (e && degreeEn) e.degree = { ...e.degree, en: degreeEn.trim() };
   });
 
   return updated;
@@ -238,7 +281,7 @@ async function main() {
   }
 
   // ── Validate AI returned required fields ─────────────────────────────────────
-  if (!result.experiences || !Array.isArray(result.experiences)) {
+  if (result.experiences && !Array.isArray(result.experiences)) {
     console.error('❌  AI returned unexpected schema:', JSON.stringify(result).slice(0, 200));
     console.warn('⚠   Skipping AI enhancement.');
     process.exit(0);

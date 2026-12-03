@@ -5,6 +5,10 @@
 linkedin.pdf
 linkedin-export.pdf
 
+# LinkedIn data export (.zip) has private data; never commit it (public repo)
+*.zip
+linkedin_data/
+
 # dependencies
 /node_modules
 /.pnp

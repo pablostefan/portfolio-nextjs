@@ -142,20 +142,67 @@ npm run update-certs
 
 ---
 
-## 3. Fluxo Legacy (CSV do LinkedIn)
+## 3. Export completo do LinkedIn (.zip): projetos, formação, recomendações
 
-Existe um workflow mais antigo para processar o **export CSV completo** do LinkedIn:
+O PDF do perfil não traz projetos, formação nem recomendações. O export de dados traz.
 
-1. Solicite seus dados em **LinkedIn** → **Settings** → **Get a copy of your data**
-2. Faça upload do `.zip` para algum lugar acessível (Google Drive, Dropbox)
-3. Vá em **Actions** → **Update Profile from LinkedIn Export** → **Run workflow**
-4. Cole a URL direta do `.zip`
+1. No LinkedIn: **Configurações** → **Privacidade de dados** → **Obter uma cópia dos seus dados**. Escolha os itens que quiser (Perfil, Cargos, Projetos, Formação, Recomendações, Competências, Idiomas) ou o arquivo completo. O link chega por e-mail.
+2. Rode localmente, apontando para o `.zip` baixado:
+   ```bash
+   npm run update-profile:linkedin -- ~/Downloads/Basic_LinkedInDataExport.zip
+   GITHUB_TOKEN=ghp_xxx npm run update-profile:linkedin:ai   # traduz para EN só o que é novo
+   ```
+3. Confira o diff de `data/profile.json` e faça commit **só desse arquivo**.
 
-> Este fluxo é mais antigo e **não inclui IA**. Prefira o fluxo PDF (seção 1).
+> ⚠️ **Nunca faça commit do `.zip`.** Ele tem e-mails, telefone, mensagens e conexões, e este repositório é público: o que entra no histórico do git fica lá para sempre. O `.gitignore` já ignora `*.zip` e `linkedin_data/`.
+
+**Alternativa remota:** **Actions** → **Update Profile from LinkedIn Export** → **Run workflow**, colando uma URL direta e temporária do `.zip`. O arquivo só existe dentro do runner e não é commitado. Apague o link depois.
+
+### O que o import lê
+
+| Arquivo do export | Vai para |
+|---|---|
+| `Profile.csv` | `headline`; `about` só quando o resumo mudou no LinkedIn desde o último import |
+| `Positions.csv` | `experience` |
+| `Projects.csv` | `projects` |
+| `Education.csv` | `education` |
+| `Recommendations_Received.csv` | `recommendations` (só as visíveis no perfil) |
+| `Skills.csv` | `skills` (acrescenta as novas no fim) |
+| `Languages.csv` | `languages` |
+
+Nenhum outro arquivo do export é aberto (e-mails, telefones, mensagens e conexões ficam de fora).
+
+### Regras de merge
+
+- Texto que você já editou ou traduziu **nunca é sobrescrito**. Itens existentes só têm datas e "atual" atualizados.
+- Itens novos entram com o texto do LinkedIn em PT e EN iguais; `--only-new` da IA traduz só esses.
+- Nada é apagado. Para refazer tudo a partir do LinkedIn: `npm run update-profile:linkedin -- export.zip --replace`.
+- Para esconder uma recomendação, mude `"featured": false`. Para esconder uma skill, adicione o nome em `"skillsHidden"`.
 
 ---
 
-## 4. Variáveis de Ambiente Necessárias
+## 4. Textos e configurações do site (`content/site.json`)
+
+Tudo que não é dado de carreira fica em `content/site.json`: títulos e textos de cada capítulo (PT/EN), links de contato, cores e materiais dos temas claro e escuro, e as fontes de dados (usuário do GitHub, topic `portfolio`, repositórios em destaque, usuário do Medium).
+
+- Em títulos, cada item da lista é uma linha e `*palavra*` vira itálico.
+- Mudou um texto? Edite o JSON e faça commit. Não precisa mexer em componente.
+
+As páginas leem tudo por uma função só, `getSiteContent(locale)` em `lib/content.ts`, que junta:
+
+| Fonte | Como atualiza |
+|---|---|
+| `content/site.json` | manual (textos, links, tema) |
+| `data/profile.json` | export do LinkedIn (seção 3) ou PDF (seção 1) |
+| GitHub | automático, repositórios com o topic `portfolio` |
+| Credly | automático, a partir de `data/certifications.json` |
+| Medium | automático, RSS `medium.com/feed/@pablo.stefan` (últimos 3 posts) |
+
+Se GitHub, Credly ou Medium estiverem fora do ar, a página continua funcionando com listas vazias.
+
+---
+
+## 5. Variáveis de Ambiente Necessárias
 
 ### No GitHub (Secrets do repositório)
 
@@ -175,7 +222,7 @@ Existe um workflow mais antigo para processar o **export CSV completo** do Linke
 
 ---
 
-## 5. Estrutura dos Arquivos de Dados
+## 6. Estrutura dos Arquivos de Dados
 
 ### `data/profile.json`
 
@@ -219,7 +266,7 @@ Existe um workflow mais antigo para processar o **export CSV completo** do Linke
 
 ---
 
-## 6. Troubleshooting
+## 7. Troubleshooting
 
 | Problema | Causa | Solução |
 |----------|-------|---------|
