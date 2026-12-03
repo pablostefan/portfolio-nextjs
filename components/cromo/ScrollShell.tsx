@@ -1,0 +1,68 @@
+'use client';
+
+import { useEffect } from 'react';
+import { scrollState } from './scroll';
+
+/**
+ * Turns page scroll into the chapter position read by the 3D engine,
+ * reveals chapter text, drives the side index and the progress rule,
+ * and tells the engine when a solid section hides the stage.
+ */
+export function ScrollShell() {
+  useEffect(() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    scrollState.reduced = motion.matches;
+    const onMotion = () => { scrollState.reduced = motion.matches; };
+    motion.addEventListener('change', onMotion);
+
+    const chapters = [...document.querySelectorAll<HTMLElement>('[data-chapter]')];
+    const solids = [...document.querySelectorAll<HTMLElement>('[data-solid]')];
+    const index = [...document.querySelectorAll<HTMLElement>('[data-index-item]')];
+    const bar = document.querySelector<HTMLElement>('[data-progress]');
+    const last = chapters.length - 1;
+
+    const update = () => {
+      const mid = innerHeight * 0.5;
+      let s = 0;
+      chapters.forEach((el, i) => {
+        const r = el.getBoundingClientRect();
+        if (r.top <= mid) s = i + Math.min(1, (mid - r.top) / r.height) - 0.5;
+      });
+      // Ease into the last chapter as the page bottoms out, so it always reaches it.
+      const maxY = document.documentElement.scrollHeight - innerHeight;
+      const tail = clamp((scrollY - (maxY - innerHeight * 0.6)) / (innerHeight * 0.6));
+      s += (last - s) * tail * tail;
+      scrollState.s = clamp(s, 0, last);
+      scrollState.covered = solids.some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= 0 && r.bottom >= innerHeight;
+      });
+      const active = Math.round(scrollState.s);
+      index.forEach((li, i) => li.classList.toggle('on', !scrollState.covered && i === active));
+      if (bar) bar.style.transform = `scaleY(${maxY > 0 ? scrollY / maxY : 0})`;
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle('in', e.isIntersecting)),
+      { threshold: 0.3 },
+    );
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    document.documentElement.classList.add('js');
+
+    return () => {
+      removeEventListener('scroll', update);
+      removeEventListener('resize', update);
+      motion.removeEventListener('change', onMotion);
+      io.disconnect();
+    };
+  }, []);
+
+  return null;
+}
+
+function clamp(v: number, a = 0, b = 1) {
+  return Math.min(b, Math.max(a, v));
+}

@@ -1,69 +1,66 @@
 {
   "nav": {
-    "about": "Sobre",
-    "experience": "Experiência",
-    "projects": "Projetos",
-    "certifications": "Certificações",
-    "contact": "Contato"
+    "work": "Trabalho",
+    "words": "Recomendações",
+    "contact": "Contato",
+    "skip": "Pular para o conteúdo",
+    "switch_lang": "English",
+    "switch_lang_label": "Ver o site em inglês",
+    "label": "Principal"
   },
-  "hero": {
-    "greeting": "Olá, eu sou",
-    "role": "Software Architect",
-    "typewriter": ["Software Architect", "Mobile Architect", "Flutter Engineer"],
-    "subtitle": "Arquitetando experiências móveis de alto impacto na XP Inc.",
-    "cta_projects": "Ver Projetos",
-    "cta_contact": "Entrar em Contato"
+  "theme": {
+    "toggle": "Trocar entre tema claro e escuro",
+    "light": "Claro",
+    "dark": "Escuro"
   },
-  "about": {
-    "title": "Sobre Mim",
-    "skills_title": "Tecnologias",
-    "years_label": "anos de experiência",
-    "companies_label": "empresas",
-    "apps_label": "apps entregues",
-    "location_city": "São Paulo",
-    "location_state": "SP",
-    "location_country": "Brasil",
-    "availability": "Aberto a novas oportunidades",
-    "highlight_1": "Arquitetura mobile",
-    "highlight_2": "Governança de componentes",
-    "highlight_3": "Design acessível",
-    "expand_text": "Ler mais",
-    "collapse_text": "Ler menos"
+  "chapter": {
+    "index_label": "Capítulos",
+    "scroll_hint": "Role para montar"
   },
-  "experience": {
-    "title": "Experiência",
+  "work": {
+    "eyebrow": "Trabalho",
+    "lead": "Apps nas lojas, ferramentas internas e projetos pessoais.",
+    "app_store": "App Store",
+    "play_store": "Google Play",
+    "site": "Site",
+    "github": "Código"
+  },
+  "career": {
+    "eyebrow": "Trajetória",
+    "title": "Onde eu *trabalhei*.",
     "current": "Atual",
-    "show_details": "Ver atividades",
-    "hide_details": "Ocultar atividades"
+    "more": "Ver detalhes"
   },
-  "projects": {
-    "title": "Projetos",
-    "view_github": "Ver no GitHub",
-    "view_demo": "Demo",
-    "view_all": "Ver todos no GitHub",
-    "updated": "Atualizado"
+  "open_source": {
+    "eyebrow": "Código aberto",
+    "stars": "estrelas",
+    "view_all": "Ver tudo no GitHub"
   },
-  "certifications": {
-    "title": "Certificações",
-    "subtitle": "Aprendizado contínuo",
-    "issued": "Emitido em",
-    "verify": "Verificar",
-    "empty": "Nenhuma certificação adicionada ainda.",
-    "view_credly": "Ver no Credly",
-    "credential_id": "ID"
+  "words": {
+    "eyebrow": "Recomendações",
+    "more": "Ver as outras {count}",
+    "linkedin": "Todas no LinkedIn"
+  },
+  "highlights": {
+    "eyebrow": "Destaques",
+    "talk": "Palestra",
+    "award": "Reconhecimento",
+    "certification": "Certificação",
+    "press": "Na mídia"
+  },
+  "writing": {
+    "eyebrow": "Escritos",
+    "read": "Ler no Medium"
   },
   "contact": {
-    "title": "Contato",
-    "subtitle": "Vamos conversar",
-    "availability_note": "Canal preferencial",
-    "email_label": "Email",
-    "whatsapp_label": "WhatsApp",
-    "github_label": "GitHub",
-    "linkedin_label": "LinkedIn",
-    "medium_label": "Medium"
+    "email": "E-mail",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "medium": "Medium",
+    "whatsapp": "WhatsApp"
   },
   "footer": {
-    "made_with": "Feito com",
-    "using": "usando"
+    "top": "Voltar ao topo",
+    "built": "Feito com Next.js e Three.js"
   }
 }

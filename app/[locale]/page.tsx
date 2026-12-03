@@ -1,47 +1,50 @@
-import { Hero } from '@/components/sections/Hero';
-import { About } from '@/components/sections/About';
-import { Experience } from '@/components/sections/Experience';
-import { ProjectsClient } from '@/components/sections/Projects';
-import { CertificationsClient } from '@/components/sections/Certifications';
-import { Contact } from '@/components/sections/Contact';
-import { fetchEnrichedCertifications } from '@/lib/credly';
-import { fetchPortfolioProjects } from '@/lib/github';
-import type { Locale } from '@/i18n';
-
-function SectionDivider() {
-  return (
-    <div aria-hidden="true" className="relative mx-auto h-[1px] w-full max-w-5xl">
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
-    </div>
-  );
-}
+import { setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { Career, Chapter, Footer, Header, OpenSource, Words, Work, Writing } from '@/components/cromo/Sections';
+import { Stage } from '@/components/cromo/Stage';
+import { ScrollShell } from '@/components/cromo/ScrollShell';
+import { EasterEggs } from '@/components/cromo/EasterEggs';
+import { getSiteContent, t } from '@/lib/content';
+import { locales, type Locale } from '@/i18n';
 
 interface HomePageProps {
   params: Promise<{ locale: string }>;
 }
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
-  const [certs, projects] = await Promise.all([
-    fetchEnrichedCertifications().catch(() => []),
-    fetchPortfolioProjects().catch(() => []),
-  ]);
+  if (!locales.includes(locale as Locale)) notFound();
+  setRequestLocale(locale);
+  const content = await getSiteContent(locale as Locale);
+  const { site } = content;
+  const last = content.chapters.length - 1;
 
   return (
     <>
-      <Hero />
-      <SectionDivider />
-      <About locale={locale as Locale} />
-      <SectionDivider />
-      <Experience />
-      <SectionDivider />
-      <ProjectsClient projects={projects} />
-      <SectionDivider />
-      <CertificationsClient certs={certs} />
-      <SectionDivider />
-      <Contact />
+      <Stage config={{ light: site.theme.light, dark: site.theme.dark }} />
+      <div className="grain" aria-hidden="true" />
+      <ScrollShell />
+      <EasterEggs
+        consoleMessage={t(site.easterEggs.consoleMessage, locale as Locale)}
+        konami={site.easterEggs.konami}
+        splash={site.easterEggs.dropRipplesOnClick}
+        goldenHour={site.easterEggs.goldenHour.enabled}
+      />
+      <Header content={content} />
+      <main id="content">
+        {content.chapters.slice(0, last).map((c, i) => <Chapter key={c.id} content={content} i={i} />)}
+        <div className="solid" data-solid>
+          <Work content={content} />
+          <Career content={content} />
+          <OpenSource content={content} />
+          <Words content={content} />
+          <Writing content={content} />
+        </div>
+        <Chapter content={content} i={last} />
+      </main>
+      <Footer content={content} />
     </>
   );
 }

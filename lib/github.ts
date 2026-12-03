@@ -38,14 +38,14 @@ export async function fetchPortfolioProjects(): Promise<Project[]> {
 
   let res = await fetch(url, {
     headers: buildHeaders(),
-    cache: 'no-store',
+    next: { revalidate: site.sources.revalidateSeconds },
   });
 
   // Fallback without token if credentials are invalid
   if (res.status === 401 && process.env.GITHUB_TOKEN) {
     res = await fetch(url, {
       headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
-      cache: 'no-store',
+      next: { revalidate: site.sources.revalidateSeconds },
     });
   }
 
