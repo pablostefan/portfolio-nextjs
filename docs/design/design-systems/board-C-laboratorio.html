@@ -1,0 +1,56 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DS C · Laboratório</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Geist+Mono&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#0d0d0d;--line:#262626;--ink:#d4d4d4;--muted:#737373;--muted2:#525252;--accent:#F43F5E;
+--spring:linear(0,0.01,0.03,0.14,0.28 7%,0.72,0.94 17%,1.02,1.08,1.12,1.15,1.16 26% 28%,1.15,1.13 33%,1.05 40%,1.02,0.99,0.98,0.97 54% 57%,1 70% 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif;padding:40px 56px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E")}
+.mono{font:400 12px 'Geist Mono',monospace;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.logo{font:700 22px Unbounded,sans-serif;color:var(--accent);text-shadow:0 0 40px rgba(244,63,94,.6)}
+h1{font-size:64px;font-weight:600;line-height:1.08;letter-spacing:-.02em;max-width:900px;margin-bottom:36px}h1 span{color:#525252}h1 b{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.fr{border:1px solid var(--line);background:var(--panel)}
+.bar{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bar b{color:var(--ink);font-weight:400}
+.in{padding:22px;min-height:200px;position:relative;display:grid;place-items:center}
+.sw{display:flex;gap:10px;flex-wrap:wrap;place-self:start}.sw div i{display:block;width:70px;height:70px;border:1px solid var(--line);margin-bottom:6px}
+.scan{height:18px;background:repeating-linear-gradient(#1a1a1a 0 1px,transparent 1px 4px);grid-column:span 12}
+.tg{width:64px;height:36px;border-radius:99px;background:#262626;position:relative}
+.tg::after{content:'';position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;animation:tog 2.4s infinite}
+.tg{animation:tbg 2.4s infinite}
+@keyframes tog{0%,45%{transform:none;animation-timing-function:var(--spring)}50%,95%{transform:translateX(28px);animation-timing-function:var(--spring)}}
+@keyframes tbg{0%,45%{background:#262626}50%,95%{background:var(--accent)}}
+.player{width:340px;border-radius:14px;background:#1c1c1c;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.player .art{width:46px;height:46px;border-radius:8px;background:linear-gradient(135deg,#f43f5e,#7c3aed)}
+.player .tr{flex:1}.player .tr i{display:block;height:4px;border-radius:4px;background:#333;margin-top:10px;position:relative;overflow:hidden}
+.player .tr i::after{content:'';position:absolute;inset:0;background:var(--accent);transform-origin:left;animation:prog 4s linear infinite}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tabs{display:flex;background:#171717;border-radius:12px;padding:4px;position:relative}
+.tabs span{position:relative;padding:9px 18px;font-size:14px;z-index:1;color:#a3a3a3;mix-blend-mode:difference}
+.tabs .pl{z-index:0!important;position:absolute;top:4px;bottom:4px;width:84px;border-radius:9px;background:#fff;animation:tab 3.6s infinite}
+@keyframes tab{0%,30%{left:4px;width:66px;animation-timing-function:var(--spring)}33%,63%{left:72px;width:96px;animation-timing-function:var(--spring)}66%,97%{left:170px;width:64px;animation-timing-function:var(--spring)}}
+.blur{animation:focus 3s ease-out infinite}
+@keyframes focus{0%{filter:blur(8px);opacity:.3;transform:translateY(10px)}30%,100%{filter:none;opacity:1;transform:none}}
+</style></head><body>
+<div class="head"><span class="logo">PSTF</span><span class="mono">Design System C · base bakemono.space &nbsp; / &nbsp; GitHub / LinkedIn / Email</span></div>
+<h1>Laboratório<span> — componentes vivos em molduras, molas de verdade e um acento</span><b>.</b></h1>
+<div class="grid">
+ <div class="fr" style="grid-column:span 6"><div class="bar mono"><b>Cores</b><span>↗ tokens</span></div><div class="in"><div class="sw">
+  <div><i style="background:#000"></i><span class="mono">#000</span></div><div><i style="background:#0d0d0d"></i><span class="mono">#0D0D0D</span></div><div><i style="background:#262626"></i><span class="mono">#262626</span></div>
+  <div><i style="background:#737373"></i><span class="mono">#737373</span></div><div><i style="background:#d4d4d4"></i><span class="mono">#D4D4D4</span></div><div><i style="background:#F43F5E"></i><span class="mono">#F43F5E</span></div></div></div></div>
+ <div class="fr" style="grid-column:span 6"><div class="bar mono"><b>Tipografia</b><span>↗ Manrope · Geist Mono · Unbounded</span></div><div class="in" style="place-items:start"><div>
+  <div style="font-size:64px;font-weight:600;letter-spacing:-.02em;line-height:1">Aa 64</div><div style="font-size:18px;margin:8px 0">Corpo Manrope 16–18, cinza para o resto da frase.</div><div class="mono">Rótulo Geist Mono 12 · caixa alta · +0.6px</div></div></div></div>
+ <div class="scan"></div>
+ <div class="fr" style="grid-column:span 4"><div class="bar mono"><b>Switch</b><span>↗ mola</span></div><div class="in"><div class="tg"></div></div></div>
+ <div class="fr" style="grid-column:span 4"><div class="bar mono"><b>Abas fluidas</b><span>↗ mola</span></div><div class="in"><div class="tabs"><span class="pl"></span><span>Dia</span><span>Semana</span><span>Mês</span></div></div></div>
+ <div class="fr" style="grid-column:span 4"><div class="bar mono"><b>Entrada</b><span>↗ blur → foco</span></div><div class="in"><div class="blur" style="font-size:28px;font-weight:600">SOMA · 250+</div></div></div>
+ <div class="fr" style="grid-column:span 7"><div class="bar mono"><b>Player</b><span>↗ componente vivo</span></div><div class="in"><div class="player"><div class="art"></div><div class="tr"><div style="font-size:14px">Morphix · diff visual</div><div class="mono" style="font-size:10px">PR #482</div><i></i></div></div></div></div>
+ <div class="fr" style="grid-column:span 5"><div class="bar mono"><b>Mola oficial</b><span>↗ css linear()</span></div><div class="in" style="place-items:start"><pre class="mono" style="white-space:pre-wrap;text-transform:none;line-height:1.6;color:#a3a3a3">--spring-easing: linear(0, 0.01, 0.03, 0.14, 0.28 7%, 0.72, 0.94 17%, 1.02 … 1.16 26% 28% … 1 70% 100%)
+durações: 0.5s · 0.7s · 1s · 1.5s</pre></div></div>
+ <div class="scan"></div>
+ <div style="grid-column:span 12;display:flex;justify-content:space-between" class="mono"><span>Flutter desde 2022</span><span>Construindo…</span></div>
+</div>
+</body></html>
