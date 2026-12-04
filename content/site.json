@@ -35,62 +35,86 @@
     "revalidateSeconds": 3600
   },
   "theme": {
-    "default": "system",
-    "storageKey": "cromo-theme",
-    "light": {
-      "bg": "#EFEAE2",
-      "ink": "#161412",
-      "muted": "#6E665C",
-      "line": "#CFC7BB",
-      "drop": {
-        "color": "#FFFFFF",
-        "roughness": 0.06,
-        "iridescence": 0.35
-      },
-      "twin": "#161412",
-      "shadow": 0.14,
-      "envIntensity": 1
-    },
-    "dark": {
-      "bg": "#0E0D0C",
-      "ink": "#EFE6D8",
-      "muted": "#9C9284",
-      "line": "#2E2A26",
-      "accent": "#E9D3A5",
-      "drop": {
-        "color": "#E9D3A5",
-        "roughness": 0.1,
-        "iridescence": 0.15
-      },
-      "twin": "#6A6E75",
-      "shadow": 0.55,
-      "envIntensity": 0.75,
-      "rimLights": [
+    "$comment": "Núcleo: escuro, vidro preto e cromo, um laranja de acento. Cores do site e materiais 3D.",
+    "bg": "#0A0C10",
+    "ink": "#ECEBE6",
+    "muted": "#8A93A1",
+    "line": "#2A2F38",
+    "accent": "#FF5A1F",
+    "onaccent": "#0A0C10",
+    "scene": {
+      "exposure": 1.05,
+      "envIntensity": 0.9,
+      "hemi": 0.25,
+      "key": 2.2,
+      "rim": "#FF5A1F",
+      "gold": "#E7B54A",
+      "tiles": [
         {
-          "color": "#FFB46B",
-          "position": [
-            -6,
-            3,
-            -3
-          ],
-          "intensity": 80
+          "color": "#14171d",
+          "metalness": 0.3,
+          "roughness": 0.18,
+          "clearcoat": 1,
+          "clearcoatRoughness": 0.05
         },
         {
-          "color": "#7AA2FF",
-          "position": [
-            6,
-            -2,
-            -4
-          ],
-          "intensity": 50
+          "color": "#cfd3da",
+          "metalness": 1,
+          "roughness": 0.16
+        },
+        {
+          "color": "#1b1f27",
+          "metalness": 0.1,
+          "roughness": 0.35,
+          "clearcoat": 1,
+          "emissive": "#FF5A1F",
+          "emissiveIntensity": 0
         }
-      ]
+      ],
+      "extras": [
+        {
+          "color": "#FF5A1F",
+          "roughness": 0.25,
+          "clearcoat": 1,
+          "emissive": "#FF5A1F",
+          "emissiveIntensity": 0.15
+        },
+        {
+          "color": "#d6d9df",
+          "metalness": 1,
+          "roughness": 0.12
+        },
+        {
+          "color": "#111318",
+          "metalness": 0.4,
+          "roughness": 0.2,
+          "clearcoat": 1
+        }
+      ],
+      "screen": {
+        "color": "#050608",
+        "roughness": 0.08,
+        "clearcoat": 1,
+        "emissive": "#FF5A1F",
+        "emissiveIntensity": 0.04
+      },
+      "frame": {
+        "color": "#4a4d55",
+        "metalness": 1,
+        "roughness": 0.28
+      },
+      "back": {
+        "color": "#1a1c21",
+        "roughness": 0.32,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.08
+      }
     }
   },
   "chapters": [
     {
-      "id": "fluir",
-      "scene": "drop",
+      "id": "pecas",
+      "scene": "assemble",
       "index": {
         "pt": "Caos",
         "en": "Chaos"
@@ -101,22 +125,22 @@
       },
       "title": {
         "pt": [
-          "Feito",
-          "para *fluir*."
+          "Peças soltas",
+          "viram *produto*."
         ],
         "en": [
-          "Made",
-          "to *flow*."
+          "Loose parts",
+          "become *product*."
         ]
       },
       "body": {
-        "pt": "**Pablo Stefan**, arquiteto de software mobile na XP Inc. Interfaces que parecem líquidas porque a estrutura por baixo é sólida.",
-        "en": "**Pablo Stefan**, mobile software architect at XP Inc. Interfaces that feel liquid because the structure underneath is solid."
+        "pt": "Sou **Pablo Stefan**, arquiteto de software mobile na XP Inc. Pego componentes, regras e animações espalhados e transformo num sistema que o time inteiro usa.",
+        "en": "I'm **Pablo Stefan**, mobile software architect at XP Inc. I take scattered components, rules and animations and turn them into a system the whole team uses."
       }
     },
     {
       "id": "sistema",
-      "scene": "phone",
+      "scene": "system",
       "index": {
         "pt": "Sistema",
         "en": "System"
@@ -127,17 +151,17 @@
       },
       "title": {
         "pt": [
-          "A forma",
-          "segue o *sistema*."
+          "Um sistema,",
+          "*três* apps."
         ],
         "en": [
-          "Form",
-          "follows the *system*."
+          "One system,",
+          "*three* apps."
         ]
       },
       "body": {
-        "pt": "O **SOMA** dá forma aos apps da XP, Rico e Clear. 250+ componentes acessíveis e −40% de chamados por sprint.",
-        "en": "**SOMA** shapes the XP, Rico and Clear apps. 250+ accessible components and 40% fewer support tickets per sprint."
+        "pt": "O **SOMA** é o design system por trás dos apps da XP, Rico e Clear. Levei acessibilidade para cada peça.",
+        "en": "**SOMA** is the design system behind the XP, Rico and Clear apps. I brought accessibility to every piece."
       },
       "stats": [
         {
@@ -164,8 +188,8 @@
       ]
     },
     {
-      "id": "ondas",
-      "scene": "wave",
+      "id": "movimento",
+      "scene": "pulse",
       "index": {
         "pt": "Movimento",
         "en": "Motion"
@@ -177,21 +201,21 @@
       "title": {
         "pt": [
           "650+",
-          "*ondas*."
+          "pontos em *movimento*."
         ],
         "en": [
           "650+",
-          "*waves*."
+          "moments in *motion*."
         ]
       },
       "body": {
-        "pt": "A arquitetura de animações que move 650+ pontos do app da XP, sempre com a mesma curva.",
-        "en": "The motion architecture behind 650+ moments in the XP app, all on the same curve."
+        "pt": "Desenhei a arquitetura de animações que roda em mais de 650 pontos do app da XP. Cada transição usa a mesma base, então o app inteiro se move do mesmo jeito.",
+        "en": "I designed the motion architecture running in 650+ places in the XP app. Every transition shares one base, so the whole app moves the same way."
       }
     },
     {
-      "id": "verdade",
-      "scene": "split",
+      "id": "diferenca",
+      "scene": "diff",
       "index": {
         "pt": "Diferença",
         "en": "Difference"
@@ -202,23 +226,23 @@
       },
       "title": {
         "pt": [
-          "Duas versões,",
-          "uma *verdade*."
+          "Ver a *diferença*",
+          "antes do merge."
         ],
         "en": [
-          "Two versions,",
-          "one *truth*."
+          "See the *difference*",
+          "before the merge."
         ]
       },
       "body": {
-        "pt": "O **Morphix** separa o que mudou em cada PR, na tela e no código. US$ 6.240 economizados por ano.",
-        "en": "**Morphix** shows what changed in every PR, on screen and in code. US$ 6,240 saved per year."
+        "pt": "O **Morphix** compara cada PR na tela e no código. O revisor vê o que mudou de verdade. US$ 6.240 economizados por ano.",
+        "en": "**Morphix** compares every PR on screen and in code, so reviewers see what really changed. US$ 6,240 saved per year."
       },
       "project": "morphix"
     },
     {
-      "id": "conversar",
-      "scene": "drop",
+      "id": "contato",
+      "scene": "contact",
       "index": {
         "pt": "Contato",
         "en": "Contact"
@@ -230,16 +254,16 @@
       "title": {
         "pt": [
           "Vamos",
-          "*conversar*."
+          "*construir*."
         ],
         "en": [
           "Let's",
-          "*talk*."
+          "*build*."
         ]
       },
       "body": {
-        "pt": "Antes: Caju, Fiibo, Krykto, Forbes+, Foxbit Pay e Treineaqui.",
-        "en": "Before: Caju, Fiibo, Krykto, Forbes+, Foxbit Pay and Treineaqui."
+        "pt": "Caju, Fiibo, Krykto, Forbes+, Foxbit Pay e Treineaqui vieram antes. O próximo pode ser o seu.",
+        "en": "Caju, Fiibo, Krykto, Forbes+, Foxbit Pay and Treineaqui came before. The next one could be yours."
       },
       "links": [
         "email",
@@ -258,7 +282,7 @@
     "dropRipplesOnClick": true,
     "goldenHour": {
       "enabled": true,
-      "$comment": "Nas horas iguais (11:11, 22:22) a gota fica dourada, como no mostrador GTA VI HUD.",
+      "$comment": "Nas horas iguais (11:11, 22:22) o laranja vira dourado, como no mostrador GTA VI HUD.",
       "project": "gta-vi-hud"
     }
   },

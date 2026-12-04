@@ -8,11 +8,6 @@
     "switch_lang_label": "Ver o site em inglês",
     "label": "Principal"
   },
-  "theme": {
-    "toggle": "Trocar entre tema claro e escuro",
-    "light": "Claro",
-    "dark": "Escuro"
-  },
   "chapter": {
     "index_label": "Capítulos",
     "scroll_hint": "Role para montar"
@@ -23,7 +18,10 @@
     "app_store": "App Store",
     "play_store": "Google Play",
     "site": "Site",
-    "github": "Código"
+    "github": "Código",
+    "apps": "Apps nas lojas",
+    "projects": "Ferramentas e projetos",
+    "swipe": "Arraste para ver mais"
   },
   "career": {
     "eyebrow": "Trajetória",

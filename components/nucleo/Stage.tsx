@@ -1,15 +1,15 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import type { EngineConfig } from './engine';
+import type { SceneConfig } from './engine';
 
 interface StageProps {
-  config: EngineConfig;
+  config: SceneConfig;
 }
 
 /**
- * Fixed full-screen WebGL canvas with the chrome drop. Falls back to the plain background without WebGL.
- * Phones drop the WebGL context under memory pressure (backgrounded tab, low memory); the drop is
+ * Fixed full-screen WebGL canvas with the Núcleo scene. Falls back to the plain background without WebGL.
+ * Phones drop the WebGL context under memory pressure (backgrounded tab, low memory); the scene is
  * rebuilt when the context comes back instead of leaving an empty canvas.
  */
 export function Stage({ config }: StageProps) {
@@ -19,7 +19,7 @@ export function Stage({ config }: StageProps) {
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    const cfg = JSON.parse(key) as EngineConfig;
+    const cfg = JSON.parse(key) as SceneConfig;
     let dispose: (() => void) | undefined;
     let cancelled = false;
     const probe = document.createElement('canvas');

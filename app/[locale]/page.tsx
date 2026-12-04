@@ -1,9 +1,9 @@
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { Career, Chapter, Footer, Header, OpenSource, Words, Work, Writing } from '@/components/cromo/Sections';
-import { Stage } from '@/components/cromo/Stage';
-import { ScrollShell } from '@/components/cromo/ScrollShell';
-import { EasterEggs } from '@/components/cromo/EasterEggs';
+import { Career, Chapter, Footer, Header, OpenSource, Words, Work, Writing } from '@/components/nucleo/Sections';
+import { Stage } from '@/components/nucleo/Stage';
+import { ScrollShell } from '@/components/nucleo/ScrollShell';
+import { EasterEggs } from '@/components/nucleo/EasterEggs';
 import { getSiteContent, t } from '@/lib/content';
 import { locales, type Locale } from '@/i18n';
 
@@ -23,7 +23,7 @@ async function HomePage({ params }: HomePageProps) {
 
   return (
     <>
-      <Stage config={{ light: site.theme.light, dark: site.theme.dark }} />
+      <Stage config={site.theme.scene} />
       <div className="grain" aria-hidden="true" />
       <ScrollShell />
       <EasterEggs

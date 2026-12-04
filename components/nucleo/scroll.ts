@@ -10,5 +10,5 @@ export const scrollState = {
   reduced: false,
 };
 
-/** Small impulses (clicks, Konami) that make the drop wobble; decays in the engine. */
+/** Small impulses (clicks, Konami) that shake the scene; decays in the engine. */
 export const impulses = { splash: 0, frenzy: 0 };

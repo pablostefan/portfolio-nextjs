@@ -55,7 +55,9 @@ export function ScrollShell() {
         e.target.classList.add('in');
         io.unobserve(e.target);
       }),
-      { threshold: 0.2 },
+      // Ratio thresholds never fire for blocks taller than the screen (the Work list is ~5 screens),
+      // so reveal when the top enters the lower part of the viewport instead.
+      { threshold: 0, rootMargin: '0px 0px -18% 0px' },
     );
     document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
     document.documentElement.classList.add('js');

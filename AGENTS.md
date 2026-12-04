@@ -8,7 +8,7 @@
 ## 1. Visão Geral
 
 Portfólio pessoal auto-atualizado de **Pablo Stefan** (Software Architect - Mobile/Flutter @ XP Inc).  
-Construído com **Next.js (App Router)**, direção visual **Cromo** (gota de metal líquido em 3D com Three.js, serifa editorial, temas claro e escuro), bilíngue **PT/EN**.
+Construído com **Next.js (App Router)**, direção visual **Núcleo** (peças de interface em 3D que se encaixam num celular, com Three.js; escuro, vidro preto e cromo, laranja de acento), bilíngue **PT/EN**.
 
 | Item | Valor |
 |------|-------|
@@ -94,15 +94,17 @@ portfolio-nextjs/
 
 ---
 
-## 4. Design System — Cromo
+## 4. Design System — Núcleo
 
-Especificação completa: `docs/design/design-systems/DS-Cromo.md`. Protótipos: `docs/design/cinematico/`.
+Protótipo de referência: `docs/design/cinematico/1-nucleo.html` (+ `tiles.js`, `phone.js`). Cromo (direção anterior) segue em `docs/design/` só como histórico.
 
-- **Cores**: vêm de `content/site.json` → `theme.light` / `theme.dark` e são injetadas como variáveis CSS (`--bg`, `--ink`, `--muted`, `--line`, `--accent`) no layout. Não hardcodar cores em componentes.
-- **Tipografia**: Instrument Serif (display, itálico para a palavra de destaque), Inter Tight (corpo), JetBrains Mono (rótulos 11px, caixa alta).
-- **Componentes**: `components/cromo/` — `Stage` (canvas 3D), `engine.ts` (Three.js), `ScrollShell` (scroll → capítulo), `Sections` (header, capítulos e blocos), `ThemeToggle`, `EasterEggs`.
-- **Movimento**: curva `cubic-bezier(.65, 0, .15, 1)`; títulos revelam linha a linha. Sempre respeitar `prefers-reduced-motion` (gota parada, sem transições).
-- **Estilos**: CSS em `app/globals.css` (sem glassmorphism, sem gradientes).
+- **Cores**: vêm de `content/site.json` → `theme` (`bg #0A0C10`, `ink`, `muted`, `line`, `accent #FF5A1F`) e são injetadas como variáveis CSS no layout. Materiais 3D em `theme.scene`. Não hardcodar cores em componentes. Tema único (escuro).
+- **Tipografia**: Hanken Grotesk 300 (display, palavra de destaque em laranja, sem itálico) e 400/500 (corpo), IBM Plex Mono (rótulos 11px, caixa alta).
+- **Componentes**: `components/nucleo/` — `Stage` (canvas 3D), `engine.ts` (Three.js), `ScrollShell` (scroll → capítulo), `Sections` (header, capítulos e blocos), `EasterEggs`.
+- **Layout por formato de tela** (mesma regra no CSS e no `layout()` do engine): proporção < 0,9 = empilhado (celular no topo, texto embaixo); senão = largo (texto à esquerda, celular no terço direito). Peças soltas nunca passam por cima do texto.
+- **Movimento**: curva `cubic-bezier(.2, .7, .1, 1)`; suavização por tempo (igual em 30/60/120 Hz). Sempre respeitar `prefers-reduced-motion`.
+- **Testes de tela**: validar capítulo por capítulo em 390×844, 375×667, 844×390, 820×1180, 1180×820, 1280×720, 1440×900 e 1920×1080 (sem rolagem lateral, sem erro no console, texto sem sobreposição).
+- **Estilos**: CSS em `app/globals.css` (sem glassmorphism).
 
 ---
 
@@ -464,7 +466,7 @@ jobs:
 - Criar/editar arquivos dentro da estrutura da seção 3
 - Usar os componentes e tokens definidos na seção 4
 - Adicionar traduções em `messages/pt.json` **E** `messages/en.json` simultaneamente
-- Criar novos componentes em `components/cromo/` seguindo o DS-Cromo
+- Criar novos componentes em `components/nucleo/` seguindo o Núcleo
 
 ### ❌ NÃO PODE fazer
 - Usar `yarn` ou `pnpm` — apenas **npm**
