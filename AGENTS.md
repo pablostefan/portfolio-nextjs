@@ -8,7 +8,7 @@
 ## 1. Visão Geral
 
 Portfólio pessoal auto-atualizado de **Pablo Stefan** (Software Architect - Mobile/Flutter @ XP Inc).  
-Construído com **Next.js 15 (App Router)**, design **Glassmorphism premium**, bilíngue **PT/EN**.
+Construído com **Next.js (App Router)**, direção visual **Cromo** (gota de metal líquido em 3D com Three.js, serifa editorial, temas claro e escuro), bilíngue **PT/EN**.
 
 | Item | Valor |
 |------|-------|
@@ -29,10 +29,9 @@ Construído com **Next.js 15 (App Router)**, design **Glassmorphism premium**, b
 | Framework | Next.js (App Router) | 15.x |
 | Linguagem | TypeScript | 5.x |
 | Estilos | Tailwind CSS | 4.x |
-| Animações | Framer Motion | 12.x |
+| 3D | Three.js | 0.170 |
 | i18n | next-intl | 4.x |
-| Ícones | lucide-react | latest |
-| Fontes | next/font (Space Grotesk + Inter + JetBrains Mono) | — |
+| Fontes | next/font (Instrument Serif + Inter Tight + JetBrains Mono) | — |
 | Package manager | **npm** (nunca yarn/pnpm) | 10.x |
 | Deploy | Vercel | — |
 | Node | 22.x | — |
@@ -95,74 +94,15 @@ portfolio-nextjs/
 
 ---
 
-## 4. Design System
+## 4. Design System — Cromo
 
-### 4.1 Paleta de Cores
+Especificação completa: `docs/design/design-systems/DS-Cromo.md`. Protótipos: `docs/design/cinematico/`.
 
-```css
-/* Fundos */
---bg-base:        #030712;   /* Preto profundo */
---bg-surface:     #0F172A;   /* Superfície cards */
-
-/* Accent */
---violet:         #7C3AED;   /* Principal */
---violet-light:   #A78BFA;
---cyan:           #06B6D4;   /* Secundário */
---indigo:         #4F46E5;
-
-/* Neutros */
---text-primary:   #F9FAFB;
---text-secondary: #94A3B8;
---text-muted:     #475569;
-
-/* Glass */
---glass-bg:       rgba(255,255,255,0.04);
---glass-border:   rgba(255,255,255,0.08);
---glass-blur:     16px;
-```
-
-### 4.2 Tipografia
-
-| Uso | Fonte | Peso |
-|-----|-------|------|
-| Títulos H1–H2 | Space Grotesk | 700 |
-| Corpo de texto | Inter | 400 / 500 |
-| Labels, código | JetBrains Mono | 400 |
-
-### 4.3 Glass Card (padrão para todos os cards)
-
-```css
-.glass-card {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-}
-```
-
-Em Tailwind: `bg-white/[0.04] backdrop-blur-[16px] border border-white/[0.08] rounded-2xl`
-
-### 4.4 Gradientes
-
-```css
-/* Texto gradiente */
-.gradient-text {
-  background: linear-gradient(135deg, #7C3AED, #06B6D4);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Blob background */
-.blob-gradient {
-  background: radial-gradient(circle, rgba(124,58,237,0.15), transparent 70%);
-}
-```
-
-### 4.5 AnimatedBlobs
-
-Três blobs no background em posições fixas, animados com Framer Motion (`animate={{ x, y, scale }}`  
-`transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}`). Usar `will-change: transform` e `aria-hidden="true"`.
+- **Cores**: vêm de `content/site.json` → `theme.light` / `theme.dark` e são injetadas como variáveis CSS (`--bg`, `--ink`, `--muted`, `--line`, `--accent`) no layout. Não hardcodar cores em componentes.
+- **Tipografia**: Instrument Serif (display, itálico para a palavra de destaque), Inter Tight (corpo), JetBrains Mono (rótulos 11px, caixa alta).
+- **Componentes**: `components/cromo/` — `Stage` (canvas 3D), `engine.ts` (Three.js), `ScrollShell` (scroll → capítulo), `Sections` (header, capítulos e blocos), `ThemeToggle`, `EasterEggs`.
+- **Movimento**: curva `cubic-bezier(.65, 0, .15, 1)`; títulos revelam linha a linha. Sempre respeitar `prefers-reduced-motion` (gota parada, sem transições).
+- **Estilos**: CSS em `app/globals.css` (sem glassmorphism, sem gradientes).
 
 ---
 
@@ -401,9 +341,9 @@ NEXT_PUBLIC_APP_URL=https://pablostefan.com.br
 ## 10. Acessibilidade (WCAG 2.1 AA)
 
 - Contraste mínimo: **4.5:1** texto normal, **3:1** texto grande
-- `AnimatedBlob`: `aria-hidden="true"` e `pointer-events: none`
-- Suporte a `prefers-reduced-motion`: usar `useReducedMotion()` do Framer Motion antes de qualquer animação
-- Navegação por teclado: `focus-visible` com anel violet `ring-2 ring-violet-500`
+- Canvas 3D e grão: `aria-hidden="true"`
+- Suporte a `prefers-reduced-motion`: a gota fica parada e os textos aparecem sem transição
+- Navegação por teclado: `focus-visible` com contorno de 1px na cor `--ink`
 - `<html lang="pt">` ou `<html lang="en">` conforme locale
 - Hierarquia correta de headings: único `<h1>` por página
 - Links externos: `target="_blank" rel="noopener noreferrer"`
@@ -522,9 +462,9 @@ jobs:
 
 ### ✅ PODE fazer
 - Criar/editar arquivos dentro da estrutura da seção 3
-- Usar os componentes UI definidos na seção 4
+- Usar os componentes e tokens definidos na seção 4
 - Adicionar traduções em `messages/pt.json` **E** `messages/en.json` simultaneamente
-- Criar novos componentes em `components/ui/` seguindo o padrão glass
+- Criar novos componentes em `components/cromo/` seguindo o DS-Cromo
 
 ### ❌ NÃO PODE fazer
 - Usar `yarn` ou `pnpm` — apenas **npm**
@@ -533,14 +473,12 @@ jobs:
 - Fazer requests ao LinkedIn no client-side
 - Usar bibliotecas de UI externas (shadcn, MUI, Chakra) — apenas Tailwind + componentes próprios
 - Alterar paleta de cores da seção 4 sem aprovação explícita
-- Usar ícones `Github` ou `Linkedin` do lucide-react — eles **não existem** na v1.7.0; usar `Code2` e `Globe` respectivamente
-- Em `Variants` do Framer Motion, usar `{}` como valor de fallback para `shouldReduceMotion` — usar `undefined`
 
 ### Convenções de Código
 - Componentes: **named export** (não default)
 - Props: interface TypeScript explícita sempre
 - Tailwind: ordem `layout > spacing > visual > interactive`
-- Framer Motion: sempre `useReducedMotion()` antes de animar
+- Animação: sempre respeitar `prefers-reduced-motion`
 - Strings de UI: sempre via `useTranslations()` do next-intl
 
 ### Checklist antes de commitar

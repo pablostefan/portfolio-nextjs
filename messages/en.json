@@ -1,69 +1,66 @@
 {
   "nav": {
-    "about": "About",
-    "experience": "Experience",
-    "projects": "Projects",
-    "certifications": "Certifications",
-    "contact": "Contact"
+    "work": "Work",
+    "words": "Recommendations",
+    "contact": "Contact",
+    "skip": "Skip to content",
+    "switch_lang": "Português",
+    "switch_lang_label": "View the site in Portuguese",
+    "label": "Main"
   },
-  "hero": {
-    "greeting": "Hi, I'm",
-    "role": "Software Architect",
-    "typewriter": ["Software Architect", "Mobile Architect", "Flutter Engineer"],
-    "subtitle": "Architecting high-impact mobile experiences at XP Inc.",
-    "cta_projects": "View Projects",
-    "cta_contact": "Get in Touch"
+  "theme": {
+    "toggle": "Switch between light and dark theme",
+    "light": "Light",
+    "dark": "Dark"
   },
-  "about": {
-    "title": "About Me",
-    "skills_title": "Technologies",
-    "years_label": "years of experience",
-    "companies_label": "companies",
-    "apps_label": "apps shipped",
-    "location_city": "São Paulo",
-    "location_state": "SP",
-    "location_country": "Brazil",
-    "availability": "Open to new opportunities",
-    "highlight_1": "Mobile architecture",
-    "highlight_2": "Component governance",
-    "highlight_3": "Accessible design",
-    "expand_text": "Read more",
-    "collapse_text": "Read less"
+  "chapter": {
+    "index_label": "Chapters",
+    "scroll_hint": "Scroll to assemble"
   },
-  "experience": {
-    "title": "Experience",
-    "current": "Current",
-    "show_details": "Show activities",
-    "hide_details": "Hide activities"
+  "work": {
+    "eyebrow": "Work",
+    "lead": "Apps in the stores, internal tools and side projects.",
+    "app_store": "App Store",
+    "play_store": "Google Play",
+    "site": "Website",
+    "github": "Code"
   },
-  "projects": {
-    "title": "Projects",
-    "view_github": "View on GitHub",
-    "view_demo": "Demo",
-    "view_all": "View all on GitHub",
-    "updated": "Updated"
+  "career": {
+    "eyebrow": "Career",
+    "title": "Where I've *worked*.",
+    "current": "Present",
+    "more": "Details"
   },
-  "certifications": {
-    "title": "Certifications",
-    "subtitle": "Continuous learning",
-    "issued": "Issued",
-    "verify": "Verify",
-    "empty": "No certifications added yet.",
-    "view_credly": "View on Credly",
-    "credential_id": "ID"
+  "open_source": {
+    "eyebrow": "Open source",
+    "stars": "stars",
+    "view_all": "See everything on GitHub"
+  },
+  "words": {
+    "eyebrow": "Recommendations",
+    "more": "Read {count} more",
+    "linkedin": "All on LinkedIn"
+  },
+  "highlights": {
+    "eyebrow": "Highlights",
+    "talk": "Talk",
+    "award": "Award",
+    "certification": "Certification",
+    "press": "Press"
+  },
+  "writing": {
+    "eyebrow": "Writing",
+    "read": "Read on Medium"
   },
   "contact": {
-    "title": "Contact",
-    "subtitle": "Let's talk",
-    "availability_note": "Preferred channel",
-    "email_label": "Email",
-    "whatsapp_label": "WhatsApp",
-    "github_label": "GitHub",
-    "linkedin_label": "LinkedIn",
-    "medium_label": "Medium"
+    "email": "Email",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "medium": "Medium",
+    "whatsapp": "WhatsApp"
   },
   "footer": {
-    "made_with": "Made with",
-    "using": "using"
+    "top": "Back to top",
+    "built": "Built with Next.js and Three.js"
   }
 }
