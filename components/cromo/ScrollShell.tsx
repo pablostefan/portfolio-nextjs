@@ -46,8 +46,13 @@ export function ScrollShell() {
     update();
 
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.target.classList.toggle('in', e.isIntersecting)),
-      { threshold: 0.3 },
+      // Reveal once: replaying titles on every pass read as the page restarting.
+      (entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }),
+      { threshold: 0.2 },
     );
     document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
     document.documentElement.classList.add('js');

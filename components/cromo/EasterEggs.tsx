@@ -23,7 +23,8 @@ export function EasterEggs({ consoleMessage, konami, splash, goldenHour }: Easte
     // eslint-disable-next-line no-console -- intentional easter egg for developers
     console.info(`%c${consoleMessage}`, 'font:italic 16px serif;padding:8px 0');
 
-    const onDown = (e: PointerEvent) => {
+    // click, not pointerdown: on phones every scroll starts with a pointerdown.
+    const onDown = (e: MouseEvent) => {
       if (!splash) return;
       if ((e.target as HTMLElement).closest('a,button,input,textarea,summary,[data-solid]')) return;
       impulses.splash = 1;
@@ -39,12 +40,12 @@ export function EasterEggs({ consoleMessage, konami, splash, goldenHour }: Easte
       const d = new Date();
       document.documentElement.dataset.gold = d.getHours() === d.getMinutes() ? '1' : '0';
     };
-    addEventListener('pointerdown', onDown);
+    addEventListener('click', onDown);
     addEventListener('keydown', onKey);
     checkGold();
     const timer = setInterval(checkGold, 15000);
     return () => {
-      removeEventListener('pointerdown', onDown);
+      removeEventListener('click', onDown);
       removeEventListener('keydown', onKey);
       clearInterval(timer);
     };
