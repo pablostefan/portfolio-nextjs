@@ -194,7 +194,7 @@ As páginas leem tudo por uma função só, `getSiteContent(locale)` em `lib/con
 |---|---|
 | `content/site.json` | manual (textos, links, tema) |
 | `data/profile.json` | export do LinkedIn (seção 3) ou PDF (seção 1) |
-| GitHub | automático, repositórios com o topic `portfolio` |
+| GitHub | automático, repositórios listados em `sources.githubFeatured` (ou, se vazio, com o topic `portfolio`) |
 | Credly | automático, a partir de `data/certifications.json` |
 | Medium | automático, RSS `medium.com/feed/@pablo.stefan` (últimos 3 posts) |
 

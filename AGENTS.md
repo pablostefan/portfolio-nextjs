@@ -164,13 +164,12 @@ Protótipo de referência: `docs/design/cinematico/1-nucleo.html` (+ `tiles.js`,
 ### 6.1 GitHub API — Projetos (Automático, ISR)
 
 - **Endpoint**: `GET https://api.github.com/users/pablostefan/repos`
-- **Filtro**: repos com topic `portfolio` ou repos pinados via GraphQL
+- **Filtro**: lista curada em `content/site.json` → `sources.githubFeatured` (nessa ordem). Se a lista estiver vazia, usa os repos com topic `portfolio`
 - **Revalidate**: `3600` (1h) — ISR do Next.js
 - **Token**: `GITHUB_TOKEN` (env var, aumenta rate limit)
 - **Dados usados**: `name`, `description`, `html_url`, `homepage`, `topics`, `stargazers_count`, `language`, `updated_at`
 
-> **Ação manual necessária**: Adicionar topic `portfolio` nos repos desejados no GitHub.  
-> Candidatos: empiricus, animated_charts, movie_app, parallax_effect, regex_pattern_text_field
+> Para trocar os projetos de código aberto, edite `sources.githubFeatured`. Só repositórios públicos aparecem.  
 
 ### 6.2 LinkedIn API — Headline + Foto (Automático)
 
