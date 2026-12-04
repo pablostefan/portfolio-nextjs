@@ -56,7 +56,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
   floor.receiveShadow = true;
   scene.add(floor);
 
-  const N = small ? 128 : 192;
+  const N = small ? 112 : 192;
   const geo = new THREE.SphereGeometry(1, N, N);
   const base = (geo.attributes.position.array as Float32Array).slice();
   const pos = geo.attributes.position as THREE.BufferAttribute;
@@ -102,15 +102,24 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
   };
   applyTheme(themeK, goldK);
 
+  // Only a real mouse steers the camera: touch moves are scroll gestures and would jerk the view.
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   const onMove = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
     mouse.tx = e.clientX / innerWidth - 0.5;
     mouse.ty = e.clientY / innerHeight - 0.5;
   };
+  // Size from the canvas box (100lvh), not innerHeight: mobile toolbars change innerHeight on
+  // every tap and scroll, which used to reallocate the buffer and squash the drop each time.
+  let w = 0, h = 0, needsDraw = false;
   const resize = () => {
-    renderer.setSize(innerWidth, innerHeight, false);
-    cam.aspect = innerWidth / innerHeight;
+    const cw = canvas.clientWidth || innerWidth, ch = canvas.clientHeight || innerHeight;
+    if (cw === w && Math.abs(ch - h) < 2) return;
+    w = cw; h = ch;
+    renderer.setSize(w, h, false);
+    cam.aspect = w / h;
     cam.updateProjectionMatrix();
+    needsDraw = true;
   };
   addEventListener('pointermove', onMove, { passive: true });
   addEventListener('resize', resize);
@@ -118,29 +127,36 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
 
   const A = 1.55, B = 3.05, C = 0.3, PW = 8;
   const clock = new THREE.Clock();
-  let s = scrollState.s, raf = 0, wasCovered = false;
+  let s = scrollState.s, raf = 0, splash = 0;
+  // Frame-rate independent smoothing: the same feel at 30, 60 or 120 Hz.
+  const follow = (rate: number, dt: number) => 1 - Math.exp(-rate * dt);
 
   function frame() {
     raf = requestAnimationFrame(frame);
+    const dt = Math.min(clock.getDelta(), 0.1);
+    const reduced = scrollState.reduced;
+    // Keep following the scroll even while hidden, so the drop never jumps when it reappears.
+    s = reduced ? scrollState.s : lerp(s, scrollState.s, follow(3.2, dt));
+    mouse.x = lerp(mouse.x, mouse.tx, follow(2.5, dt));
+    mouse.y = lerp(mouse.y, mouse.ty, follow(2.5, dt));
+    // A tap sets the target; the wobble swells in and fades out instead of snapping.
+    splash = lerp(splash, impulses.splash, follow(9, dt));
+    impulses.splash *= Math.exp(-2.2 * dt);
+    impulses.frenzy *= Math.exp(-0.9 * dt);
+
     const root = document.documentElement;
     const themeT = root.dataset.theme === 'dark' ? 1 : 0;
     const goldT = root.dataset.gold === '1' ? 1 : 0;
     const themeMoving = Math.abs(themeT - themeK) > 0.001 || Math.abs(goldT - goldK) > 0.001;
-    if (scrollState.covered && !themeMoving) { wasCovered = true; return; }
-    if (wasCovered) { s = scrollState.s; wasCovered = false; }
+    if ((scrollState.covered || document.hidden) && !themeMoving && !needsDraw) return;
+    needsDraw = false;
 
-    const reduced = scrollState.reduced;
-    const t = clock.getElapsedTime();
+    const t = clock.elapsedTime;
     const tt = reduced ? 0 : t;
-    s = reduced ? scrollState.s : lerp(s, scrollState.s, 0.06);
-    mouse.x = lerp(mouse.x, mouse.tx, 0.05);
-    mouse.y = lerp(mouse.y, mouse.ty, 0.05);
-    impulses.splash *= 0.95;
-    impulses.frenzy *= 0.985;
     const mobile = innerWidth < 760;
     const m = ss(0.15, 1, s) * (1 - ss(3.35, 4, s));
     const wave = bump(s, 2, 0.8), diff = bump(s, 3, 0.75);
-    const liquid = (1 - m) * 0.22 + 0.015 + impulses.splash * 0.25 + impulses.frenzy * 0.5;
+    const liquid = (1 - m) * 0.22 + 0.015 + splash * 0.12 + impulses.frenzy * 0.5;
 
     const arr = pos.array as Float32Array;
     for (let i = 0; i < pos.count; i++) {
@@ -149,7 +165,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
       const rd = 1.75 * (1 + n * liquid);
       const k = Math.pow(Math.pow(Math.abs(x / A), PW) + Math.pow(Math.abs(y / B), PW) + Math.pow(Math.abs(z / C), PW), -1 / PW);
       let rr = lerp(rd, k, m);
-      rr += wave * 0.06 * Math.sin(y * 9 - tt * 4) * (Math.abs(z) > 0.5 * Math.abs(x) ? 1 : 0.3);
+      rr += (wave + splash * 0.5) * 0.06 * Math.sin(y * 9 - tt * 4) * (Math.abs(z) > 0.5 * Math.abs(x) ? 1 : 0.3);
       arr[i * 3] = x * rr; arr[i * 3 + 1] = y * rr; arr[i * 3 + 2] = z * rr;
     }
     pos.needsUpdate = true;
@@ -157,9 +173,12 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
 
     const side = Math.cos(Math.min(s, 3.4) * Math.PI);
     const end = ss(3.2, 3.8, s);
-    world.position.x = mobile ? 0 : side * 3.0 * (1 - end) + end * 3.4 - diff * 1.3;
-    world.position.y = mobile ? 4.6 + m * 1.2 : 0;
-    world.scale.setScalar(mobile ? 1 - m * 0.32 : 1);
+    world.position.x = mobile ? 0 : side * 3.0 * (1 - end) + end * 3.4 + diff * 0.2;
+    // Mobile: the drop lives in the top of the screen and shrinks for the last chapter,
+    // whose title and links fill more of the screen.
+    world.position.y = mobile ? 4.6 + m * 1.2 + end * 1.1 : 0;
+    // Desktop: the pair of phones steps back a little so it clears the side index and the title.
+    world.scale.setScalar(mobile ? 1 - m * 0.32 - end * 0.3 : 1 - diff * 0.12);
     blob.position.x = -diff * 1.75;
     twin.position.x = diff * 1.75;
     twinMat.opacity = diff;
@@ -178,8 +197,10 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
     cam.lookAt(0, mobile ? 1.2 : 0, 0);
 
     if (themeMoving) {
-      themeK = lerp(themeK, themeT, 0.08);
-      goldK = lerp(goldK, goldT, 0.04);
+      themeK = lerp(themeK, themeT, follow(5, dt));
+      goldK = lerp(goldK, goldT, follow(2.4, dt));
+      if (Math.abs(themeT - themeK) < 0.002) themeK = themeT;
+      if (Math.abs(goldT - goldK) < 0.002) goldK = goldT;
       applyTheme(themeK, goldK);
     }
     renderer.render(scene, cam);
