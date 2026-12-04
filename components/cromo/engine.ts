@@ -56,16 +56,27 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
   floor.receiveShadow = true;
   scene.add(floor);
 
-  const N = small ? 112 : 192;
+  // The drop is shaped on the GPU: the sphere stays static and the vertex shader bends it into
+  // liquid or phone. The old per-frame CPU loop (thousands of vertices + normals) was what made
+  // scrolling stutter on phones.
+  const N = small ? 128 : 192;
   const geo = new THREE.SphereGeometry(1, N, N);
-  const base = (geo.attributes.position.array as Float32Array).slice();
-  const pos = geo.attributes.position as THREE.BufferAttribute;
-  const chrome = new THREE.MeshPhysicalMaterial({ color: cfg.light.drop.color, metalness: 1, roughness: cfg.light.drop.roughness, iridescence: cfg.light.drop.iridescence, iridescenceIOR: 1.6, clearcoat: 1 });
+  const uni = {
+    uTime: { value: 0 }, uLiquid: { value: 0.2 }, uM: { value: 0 }, uWave: { value: 0 },
+  };
+  const chrome = liquify(new THREE.MeshPhysicalMaterial({ color: cfg.light.drop.color, metalness: 1, roughness: cfg.light.drop.roughness, iridescence: cfg.light.drop.iridescence, iridescenceIOR: 1.6, clearcoat: 1 }), uni);
+  const depth = liquify(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), uni);
   const blob = new THREE.Mesh(geo, chrome);
   blob.castShadow = true;
-  const twinMat = new THREE.MeshPhysicalMaterial({ color: cfg.light.twin, metalness: 0.9, roughness: 0.25, clearcoat: 1, transparent: true, opacity: 0 });
+  blob.customDepthMaterial = depth;
+  blob.frustumCulled = false;
+  const twinMat = liquify(new THREE.MeshPhysicalMaterial({ color: cfg.light.twin, metalness: 0.9, roughness: 0.25, clearcoat: 1, transparent: true, opacity: 0 }), uni);
   const twin = new THREE.Mesh(geo, twinMat);
   twin.castShadow = true;
+  twin.customDepthMaterial = depth;
+  twin.frustumCulled = false;
+  // Satellite droplets are plain spheres with the same look.
+  const dropMat = new THREE.MeshPhysicalMaterial({ color: cfg.light.drop.color, metalness: 1, roughness: cfg.light.drop.roughness, iridescence: cfg.light.drop.iridescence, iridescenceIOR: 1.6, clearcoat: 1 });
   const world = new THREE.Group();
   world.add(blob, twin);
   scene.add(world);
@@ -79,7 +90,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
   });
 
   const drops = Array.from({ length: 9 }, (_, i) => {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(0.12 + (i % 3) * 0.07, 40, 28), chrome);
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.12 + (i % 3) * 0.07, small ? 24 : 40, small ? 16 : 28), dropMat);
     m.castShadow = true;
     world.add(m);
     return { m, a: (i / 9) * Math.PI * 2, r: 2.6 + (i % 4) * 0.45, y: (((i * 37) % 10) / 10) * 4 - 2, sp: 0.15 + (i % 5) * 0.04 };
@@ -95,6 +106,9 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
     chrome.color.copy(cA.set(L.drop.color).lerp(cB.set(D.drop.color), k)).lerp(GOLD, g);
     chrome.roughness = lerp(L.drop.roughness, D.drop.roughness, k);
     chrome.iridescence = lerp(L.drop.iridescence, D.drop.iridescence, k) * (1 - g);
+    dropMat.color.copy(chrome.color);
+    dropMat.roughness = chrome.roughness;
+    dropMat.iridescence = chrome.iridescence;
     twinMat.color.copy(cA.set(L.twin).lerp(cB.set(D.twin), k));
     (floor.material as THREE.ShadowMaterial).opacity = lerp(L.shadow, D.shadow, k);
     scene.environmentIntensity = lerp(L.envIntensity, D.envIntensity, k);
@@ -125,7 +139,6 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
   addEventListener('resize', resize);
   resize();
 
-  const A = 1.55, B = 3.05, C = 0.3, PW = 8;
   const clock = new THREE.Clock();
   let s = scrollState.s, raf = 0, splash = 0;
   // Frame-rate independent smoothing: the same feel at 30, 60 or 120 Hz.
@@ -158,27 +171,19 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
     const wave = bump(s, 2, 0.8), diff = bump(s, 3, 0.75);
     const liquid = (1 - m) * 0.22 + 0.015 + splash * 0.12 + impulses.frenzy * 0.5;
 
-    const arr = pos.array as Float32Array;
-    for (let i = 0; i < pos.count; i++) {
-      const x = base[i * 3], y = base[i * 3 + 1], z = base[i * 3 + 2];
-      const n = Math.sin(x * 2.3 + tt * 1.1) * Math.sin(y * 2.9 - tt * 0.9) + Math.sin(z * 3.1 + y * 1.7 + tt * 1.4) * 0.6;
-      const rd = 1.75 * (1 + n * liquid);
-      const k = Math.pow(Math.pow(Math.abs(x / A), PW) + Math.pow(Math.abs(y / B), PW) + Math.pow(Math.abs(z / C), PW), -1 / PW);
-      let rr = lerp(rd, k, m);
-      rr += (wave + splash * 0.5) * 0.06 * Math.sin(y * 9 - tt * 4) * (Math.abs(z) > 0.5 * Math.abs(x) ? 1 : 0.3);
-      arr[i * 3] = x * rr; arr[i * 3 + 1] = y * rr; arr[i * 3 + 2] = z * rr;
-    }
-    pos.needsUpdate = true;
-    geo.computeVertexNormals();
+    uni.uTime.value = tt;
+    uni.uLiquid.value = liquid;
+    uni.uM.value = m;
+    uni.uWave.value = wave + splash * 0.5;
 
     const side = Math.cos(Math.min(s, 3.4) * Math.PI);
     const end = ss(3.2, 3.8, s);
-    world.position.x = mobile ? 0 : side * 3.0 * (1 - end) + end * 3.4 + diff * 0.2;
-    // Mobile: the drop lives in the top of the screen and shrinks for the last chapter,
-    // whose title and links fill more of the screen.
-    world.position.y = mobile ? 4.6 + m * 1.2 + end * 1.1 : 0;
+    world.position.x = mobile ? end * 2.3 : side * 3.0 * (1 - end) + end * 3.4 + diff * 0.2;
+    // Mobile: the drop lives in the top of the screen; in the last chapter, whose title and links
+    // fill most of the screen, it shrinks into the top-right corner.
+    world.position.y = mobile ? 4.6 + m * 1.2 + end * 2.2 : 0;
     // Desktop: the pair of phones steps back a little so it clears the side index and the title.
-    world.scale.setScalar(mobile ? 1 - m * 0.32 - end * 0.3 : 1 - diff * 0.12);
+    world.scale.setScalar(mobile ? 1 - m * 0.32 - end * 0.45 : 1 - diff * 0.12);
     blob.position.x = -diff * 1.75;
     twin.position.x = diff * 1.75;
     twinMat.opacity = diff;
@@ -213,9 +218,50 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
     removeEventListener('resize', resize);
     geo.dispose();
     chrome.dispose();
+    depth.dispose();
+    dropMat.dispose();
     twinMat.dispose();
     drops.forEach((d) => d.m.geometry.dispose());
     pm.dispose();
     renderer.dispose();
   };
+}
+
+/**
+ * Shape of the drop for a unit direction: a noisy liquid sphere (m = 0) that morphs into a
+ * rounded phone slab (m = 1, a superellipsoid), with a ripple running down it.
+ * The normal comes from two nearby points on the same surface, so reflections stay smooth.
+ */
+const SHAPE_GLSL = /* glsl */ `
+uniform float uTime, uLiquid, uM, uWave;
+vec3 cromoShape(vec3 d) {
+  float n = sin(d.x * 2.3 + uTime * 1.1) * sin(d.y * 2.9 - uTime * 0.9) + sin(d.z * 3.1 + d.y * 1.7 + uTime * 1.4) * 0.6;
+  float rd = 1.75 * (1.0 + n * uLiquid);
+  vec3 q = abs(d / vec3(1.55, 3.05, 0.3));
+  float k = pow(pow(q.x, 8.0) + pow(q.y, 8.0) + pow(q.z, 8.0), -0.125);
+  float r = mix(rd, k, uM);
+  r += uWave * 0.06 * sin(d.y * 9.0 - uTime * 4.0) * mix(0.3, 1.0, smoothstep(-0.08, 0.08, abs(d.z) - 0.5 * abs(d.x)));
+  return d * r;
+}
+`;
+
+function liquify<M extends THREE.Material>(mat: M, uni: Record<string, THREE.IUniform>): M {
+  mat.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uni);
+    shader.vertexShader = SHAPE_GLSL + shader.vertexShader
+      .replace('#include <beginnormal_vertex>', `
+        vec3 cDir = normalize(position);
+        vec3 cPos = cromoShape(cDir);
+        vec3 cT = normalize(cross(cDir, abs(cDir.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+        vec3 cB = cross(cDir, cT);
+        vec3 objectNormal = normalize(cross(cromoShape(normalize(cDir + cT * 0.004)) - cPos, cromoShape(normalize(cDir + cB * 0.004)) - cPos));
+        if (dot(objectNormal, cDir) < 0.0) objectNormal = -objectNormal;
+        #ifdef USE_TANGENT
+          vec3 objectTangent = vec3(tangent.xyz);
+        #endif`)
+      .replace('#include <begin_vertex>', `
+        vec3 transformed = cromoShape(normalize(position));`);
+  };
+  mat.customProgramCacheKey = () => 'cromo-liquid';
+  return mat;
 }
