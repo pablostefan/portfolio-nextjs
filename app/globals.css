@@ -121,6 +121,7 @@ section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: 
 .career .when { color: var(--muted); padding-top: 10px }
 .career h3 { font-family: var(--display); font-weight: 300; font-size: 34px; letter-spacing: -.03em; line-height: 1.1 }
 .career h3 span { color: var(--muted) }
+.career .ed-note { margin-top: 6px; font-size: 13px; color: var(--muted); opacity: .7 }
 .career details { margin-top: 10px; color: var(--muted); font-size: 16px; max-width: 680px }
 .career details p { margin-top: 12px }
 .career details ul { margin: 12px 0 0 18px }
