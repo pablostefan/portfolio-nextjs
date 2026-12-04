@@ -27,7 +27,8 @@
     "eyebrow": "Career",
     "title": "Where I've *worked*.",
     "current": "Present",
-    "more": "Details"
+    "more": "Details",
+    "education": "Education"
   },
   "open_source": {
     "eyebrow": "Open source",
