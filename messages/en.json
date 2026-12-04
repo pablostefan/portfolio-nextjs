@@ -60,5 +60,12 @@
   "footer": {
     "top": "Back to top",
     "built": "Built with Next.js and Three.js"
+  },
+  "not_found": {
+    "label": "Page not found",
+    "title_a": "Lost",
+    "title_b": "piece",
+    "body": "This page came loose from the system, or never existed.",
+    "back": "Back to start"
   }
 }

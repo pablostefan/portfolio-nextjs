@@ -26,11 +26,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: title, template: `%s | ${site.brand.name}` },
     description,
     alternates: { languages: { pt: '/pt', en: '/en' } },
-    icons: {
-      icon: [{ url: '/icon', type: 'image/png' }],
-      apple: [{ url: '/apple-icon', type: 'image/png' }],
-      shortcut: ['/favicon.ico'],
-    },
     openGraph: {
       type: 'website',
       url: process.env.NEXT_PUBLIC_APP_URL,
