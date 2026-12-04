@@ -202,7 +202,8 @@ export async function Career({ content }: Props) {
             </div>
           </li>
         ))}
-        {(profile.education ?? []).map((ed) => (
+        {/* Only finished courses show up; unfinished ones stay in profile.json but off the page. */}
+        {(profile.education ?? []).filter((ed) => ed.completed !== false).map((ed) => (
           <li key={ed.school}>
             <div className="when mono">{pick(ed.notes, locale)}</div>
             <div><h3>{ed.school} <span>· {pick(ed.degree, locale)}</span></h3></div>
