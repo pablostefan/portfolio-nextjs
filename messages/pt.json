@@ -8,11 +8,6 @@
     "switch_lang_label": "Ver o site em inglês",
     "label": "Principal"
   },
-  "theme": {
-    "toggle": "Trocar entre tema claro e escuro",
-    "light": "Claro",
-    "dark": "Escuro"
-  },
   "chapter": {
     "index_label": "Capítulos",
     "scroll_hint": "Role para montar"

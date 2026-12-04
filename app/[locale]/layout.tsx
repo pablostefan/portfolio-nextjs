@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import { Hanken_Grotesk, IBM_Plex_Mono } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
@@ -8,19 +8,13 @@ import site from '@/content/site.json';
 import { locales, type Locale } from '@/i18n';
 import '../globals.css';
 
-const display = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-display' });
-const body = Inter_Tight({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-body' });
-const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400'], variable: '--font-mono' });
+const sans = Hanken_Grotesk({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--font-sans' });
+const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400'], variable: '--font-mono' });
 
-const { light, dark } = site.theme;
+const theme = site.theme;
 
 /** Theme tokens come from content/site.json so colors live in one place. */
-const themeCss = `
-:root{--bg:${light.bg};--ink:${light.ink};--muted:${light.muted};--line:${light.line};--accent:${light.ink};--onaccent:${light.bg}}
-:root[data-theme=dark]{--bg:${dark.bg};--ink:${dark.ink};--muted:${dark.muted};--line:${dark.line};--accent:${dark.accent};--onaccent:${dark.bg}}`;
-
-/** Runs before paint: saved choice, else the system preference. Avoids a light flash in dark mode. */
-const themeScript = `(function(){try{var k=${JSON.stringify(site.theme.storageKey)};var s=localStorage.getItem(k);var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}})()`;
+const themeCss = `:root{--bg:${theme.bg};--ink:${theme.ink};--muted:${theme.muted};--line:${theme.line};--accent:${theme.accent};--onaccent:${theme.onaccent}}`;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -51,10 +45,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: light.bg },
-    { media: '(prefers-color-scheme: dark)', color: dark.bg },
-  ],
+  themeColor: theme.bg,
+  colorScheme: 'dark',
 };
 
 interface LocaleLayoutProps {
@@ -73,9 +65,8 @@ async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const messages = await getMessages();
 
   return (
-    <html lang={locale === 'pt' ? 'pt-BR' : 'en'} className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang={locale === 'pt' ? 'pt-BR' : 'en'} className={`${sans.variable} ${mono.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <style dangerouslySetInnerHTML={{ __html: themeCss }} />
       </head>
       <body id="top">

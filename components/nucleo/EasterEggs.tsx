@@ -14,9 +14,9 @@ const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'Ar
 
 /**
  * - a note for developers in the console
- * - clicking empty space splashes the drop
- * - the Konami code sends it into a spin
- * - on repeating times (11:11, 22:22) the drop turns gold, like the GTA VI HUD watch face
+ * - clicking empty space knocks the pieces loose for a moment
+ * - the Konami code sends the phone into a spin
+ * - on repeating times (11:11, 22:22) the orange accent turns gold, like the GTA VI HUD watch face
  */
 export function EasterEggs({ consoleMessage, konami, splash, goldenHour }: EasterEggsProps) {
   useEffect(() => {

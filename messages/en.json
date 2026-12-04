@@ -8,11 +8,6 @@
     "switch_lang_label": "View the site in Portuguese",
     "label": "Main"
   },
-  "theme": {
-    "toggle": "Switch between light and dark theme",
-    "light": "Light",
-    "dark": "Dark"
-  },
   "chapter": {
     "index_label": "Chapters",
     "scroll_hint": "Scroll to assemble"
