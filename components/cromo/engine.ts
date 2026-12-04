@@ -59,7 +59,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
   // The drop is shaped on the GPU: the sphere stays static and the vertex shader bends it into
   // liquid or phone. The old per-frame CPU loop (thousands of vertices + normals) was what made
   // scrolling stutter on phones.
-  const N = small ? 128 : 192;
+  const N = small ? 176 : 224;
   const geo = new THREE.SphereGeometry(1, N, N);
   const uni = {
     uTime: { value: 0 }, uLiquid: { value: 0.2 }, uM: { value: 0 }, uWave: { value: 0 },
@@ -196,7 +196,10 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: EngineConfig): () =>
     drops.forEach((d) => {
       const a = d.a + t * d.sp * (1 + impulses.frenzy * 6), kk = 1 - m * 0.7;
       d.m.position.set(Math.cos(a) * d.r * kk, d.y * kk + Math.sin(t + d.a) * 0.2, Math.sin(a) * d.r * 0.7 * kk);
-      d.m.scale.setScalar(Math.max(0.001, 1 - m * 0.85 + ss(3.4, 4, s) * 0.6));
+      // Droplets fully melt into the phone instead of hanging in front of it as stray dots.
+      const ds = 1 - m + ss(3.4, 4, s) * 0.6;
+      d.m.visible = ds > 0.02;
+      d.m.scale.setScalar(Math.max(0.001, ds));
     });
     cam.position.set(-mouse.x * 0.8, 0.4 - mouse.y * 0.5, (mobile ? 29 : 16) + diff * 2);
     cam.lookAt(0, mobile ? 1.2 : 0, 0);
@@ -237,11 +240,12 @@ uniform float uTime, uLiquid, uM, uWave;
 vec3 cromoShape(vec3 d) {
   float n = sin(d.x * 2.3 + uTime * 1.1) * sin(d.y * 2.9 - uTime * 0.9) + sin(d.z * 3.1 + d.y * 1.7 + uTime * 1.4) * 0.6;
   float rd = 1.75 * (1.0 + n * uLiquid);
-  vec3 q = abs(d / vec3(1.55, 3.05, 0.3));
-  float k = pow(pow(q.x, 8.0) + pow(q.y, 8.0) + pow(q.z, 8.0), -0.125);
-  float r = mix(rd, k, uM);
-  r += uWave * 0.06 * sin(d.y * 9.0 - uTime * 4.0) * mix(0.3, 1.0, smoothstep(-0.08, 0.08, abs(d.z) - 0.5 * abs(d.x)));
-  return d * r;
+  // Phone slab |x/a|^8 + |y/b|^8 + |z/c|^8 = 1, reached with p = abc * sign(d) * |d|^(1/4):
+  // exact on the surface and it packs vertices into the rounded edges, so they stay smooth.
+  vec3 phone = vec3(1.55, 3.05, 0.3) * sign(d) * pow(abs(d), vec3(0.25));
+  vec3 p = mix(d * rd, phone, uM);
+  p += d * uWave * 0.06 * sin(d.y * 9.0 - uTime * 4.0) * mix(0.3, 1.0, smoothstep(-0.08, 0.08, abs(d.z) - 0.5 * abs(d.x)));
+  return p;
 }
 `;
 
@@ -254,8 +258,12 @@ function liquify<M extends THREE.Material>(mat: M, uni: Record<string, THREE.IUn
         vec3 cPos = cromoShape(cDir);
         vec3 cT = normalize(cross(cDir, abs(cDir.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
         vec3 cB = cross(cDir, cT);
-        vec3 objectNormal = normalize(cross(cromoShape(normalize(cDir + cT * 0.004)) - cPos, cromoShape(normalize(cDir + cB * 0.004)) - cPos));
-        if (dot(objectNormal, cDir) < 0.0) objectNormal = -objectNormal;
+        vec3 cFd = normalize(cross(cromoShape(normalize(cDir + cT * 0.02)) - cPos, cromoShape(normalize(cDir + cB * 0.02)) - cPos));
+        if (dot(cFd, cDir) < 0.0) cFd = -cFd;
+        // The phone slab is |x/a|^8 + |y/b|^8 + |z/c|^8 = 1: its exact normal is the gradient.
+        // Finite differences on that steep surface flickered into ripples and jagged edges.
+        vec3 cAn = normalize(sign(cDir) * pow(abs(cDir) + 1e-6, vec3(1.75)) / vec3(1.55, 3.05, 0.3));
+        vec3 objectNormal = normalize(mix(cFd, cAn, uM * (1.0 - min(uWave, 1.0))));
         #ifdef USE_TANGENT
           vec3 objectTangent = vec3(tangent.xyz);
         #endif`)

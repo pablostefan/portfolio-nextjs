@@ -108,13 +108,20 @@ section.ch.right .line > span { transform-origin: right top }
 .facts dd { font-family: var(--display); font-size: 44px; letter-spacing: -.02em; line-height: 1 }
 .facts dt { color: var(--muted) }
 
+.sub { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 96px 0 28px; padding-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--muted); font-weight: 400 }
+.sub .swipe { display: none }
+/* Store screenshots are square and full of colour: show them whole, never cropped, on one quiet frame. */
+.apps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 32px }
+.apps li { display: flex; flex-direction: column; gap: 10px; min-width: 0 }
+.apps .cover { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--line); margin-bottom: 8px }
+.apps .cover img { object-fit: contain; transition: transform 1.2s var(--ease) }
+.apps li:hover .cover img { transform: scale(1.03) }
+.apps h4 { font-family: var(--display); font-weight: 400; font-size: 34px; letter-spacing: -.02em; line-height: 1 }
+.apps p:not(.row) { color: var(--muted); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+.apps .meta, .work .meta { display: flex; justify-content: space-between; color: var(--muted) }
 .work { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 56px 40px }
 .work li { display: flex; flex-direction: column; gap: 12px }
-.work .cover { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--line); margin-bottom: 8px }
-.work .cover img { object-fit: cover; transition: transform 1.2s var(--ease) }
-.work li:hover .cover img { transform: scale(1.04) }
-.work .meta { display: flex; justify-content: space-between; color: var(--muted) }
-.work h3 { font-family: var(--display); font-weight: 400; font-size: 40px; letter-spacing: -.02em; line-height: 1 }
+.work h4 { font-family: var(--display); font-weight: 400; font-size: 40px; letter-spacing: -.02em; line-height: 1 }
 .work p { color: var(--muted); font-size: 16px }
 .row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: 6px }
 .row a { text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px }
@@ -164,6 +171,7 @@ details[open] > summary::before { content: '− ' }
 
 /* ─── Mobile ──────────────────────────────────────────── */
 @media (max-width: 900px) {
+  .apps { grid-template-columns: repeat(2, 1fr) }
   .block { padding: 110px 22px 90px }
   .career > li { grid-template-columns: 1fr; gap: 6px }
   .career .when { padding-top: 0 }
@@ -185,6 +193,12 @@ details[open] > summary::before { content: '− ' }
   .quotes { grid-template-columns: 1fr }
   .big-q blockquote { font-size: 23px }
   .work { grid-template-columns: 1fr }
+  /* Phones: the apps become a swipeable strip of whole square screenshots. */
+  .sub .swipe { display: inline }
+  .apps { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -22px; padding: 0 22px 8px; scrollbar-width: none; overscroll-behavior-x: contain }
+  .apps::-webkit-scrollbar { display: none }
+  .apps li { flex: 0 0 78vw; scroll-snap-align: start; scroll-margin-left: 22px }
+  .apps h4 { font-size: 30px }
 }
 
 @media (prefers-reduced-motion: reduce) {

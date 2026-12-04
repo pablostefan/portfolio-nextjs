@@ -110,6 +110,9 @@ export async function Work({ content }: Props) {
     .filter((p) => p.kind !== 'open-source')
     .sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
   const facts = profile.facts ?? [];
+  // Apps with store screenshots go in a gallery of whole square images; the rest are text cards.
+  const apps = items.filter((p) => p.image);
+  const others = items.filter((p) => !p.image);
   return (
     <section className="block" id="trabalho" aria-labelledby="trabalho-t" data-reveal>
       <div className="lbl mono"><b>✦</b><span>{tr('work.eyebrow')}</span></div>
@@ -125,32 +128,60 @@ export async function Work({ content }: Props) {
           ))}
         </dl>
       )}
-      <ul className="work">
-        {items.map((p) => {
-          const l = storeLinks(p);
-          return (
-            <li key={p.slug ?? p.name} className={p.image ? 'has-img' : undefined}>
-              {p.image && (
-                <div className="cover">
-                  <Image src={p.image} alt={`${p.name}: ${pick(p.description, locale)}`} fill sizes="(max-width: 760px) 100vw, 33vw" />
-                </div>
-              )}
-              <div className="meta mono">
-                <span>{p.category ? pick(p.category, locale) : p.company ?? ''}</span>
-                <span>{pick(p.period, locale).split(' — ')[0]}</span>
-              </div>
-              <h3>{p.name}</h3>
-              <p>{pick(p.description, locale)}</p>
-              <p className="row mono">
-                {l.appStore && <a href={l.appStore} {...ext}>{tr('work.app_store')} ↗</a>}
-                {l.playStore && <a href={l.playStore} {...ext}>{tr('work.play_store')} ↗</a>}
-                {l.web && <a href={l.web} {...ext}>{tr('work.site')} ↗</a>}
-                {l.github && <a href={l.github} {...ext}>{tr('work.github')} ↗</a>}
-              </p>
-            </li>
-          );
-        })}
-      </ul>
+      {apps.length > 0 && (
+        <>
+          <h3 className="sub mono">{tr('work.apps')}<span className="swipe">{tr('work.swipe')} →</span></h3>
+          <ul className="apps">
+            {apps.map((p) => {
+              const l = storeLinks(p);
+              return (
+                <li key={p.slug ?? p.name}>
+                  <div className="cover">
+                    <Image src={p.image!} alt={`${p.name}: ${pick(p.description, locale)}`} fill sizes="(max-width: 760px) 78vw, 30vw" />
+                  </div>
+                  <div className="meta mono">
+                    <span>{p.category ? pick(p.category, locale) : p.company ?? ''}</span>
+                    <span>{pick(p.period, locale).split(' — ')[0]}</span>
+                  </div>
+                  <h4>{p.name}</h4>
+                  <p>{pick(p.description, locale)}</p>
+                  <p className="row mono">
+                    {l.appStore && <a href={l.appStore} {...ext}>{tr('work.app_store')} ↗</a>}
+                    {l.playStore && <a href={l.playStore} {...ext}>{tr('work.play_store')} ↗</a>}
+                    {l.web && <a href={l.web} {...ext}>{tr('work.site')} ↗</a>}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
+      {others.length > 0 && (
+        <>
+          <h3 className="sub mono">{tr('work.projects')}</h3>
+          <ul className="work">
+            {others.map((p) => {
+              const l = storeLinks(p);
+              return (
+                <li key={p.slug ?? p.name}>
+                  <div className="meta mono">
+                    <span>{p.category ? pick(p.category, locale) : p.company ?? ''}</span>
+                    <span>{pick(p.period, locale).split(' — ')[0]}</span>
+                  </div>
+                  <h4>{p.name}</h4>
+                  <p>{pick(p.description, locale)}</p>
+                  <p className="row mono">
+                    {l.appStore && <a href={l.appStore} {...ext}>{tr('work.app_store')} ↗</a>}
+                    {l.playStore && <a href={l.playStore} {...ext}>{tr('work.play_store')} ↗</a>}
+                    {l.web && <a href={l.web} {...ext}>{tr('work.site')} ↗</a>}
+                    {l.github && <a href={l.github} {...ext}>{tr('work.github')} ↗</a>}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
     </section>
   );
 }

@@ -23,7 +23,10 @@
     "app_store": "App Store",
     "play_store": "Google Play",
     "site": "Website",
-    "github": "Code"
+    "github": "Code",
+    "apps": "Apps in the stores",
+    "projects": "Tools and projects",
+    "swipe": "Swipe to see more"
   },
   "career": {
     "eyebrow": "Career",
