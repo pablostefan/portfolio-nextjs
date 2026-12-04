@@ -140,7 +140,7 @@ details[open] > summary::before { content: '− ' }
 .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 56px 64px; margin-top: 64px }
 .q blockquote { font-size: 17px; color: var(--muted) }
 .q blockquote p + p { margin-top: 12px }
-.big-q blockquote { font-family: var(--display); font-weight: 300; font-size: 27px; line-height: 1.25; color: var(--ink); letter-spacing: -.02em }
+.big-q blockquote { font-family: var(--display); font-weight: 300; font-size: 20px; line-height: 1.45; color: var(--ink); letter-spacing: -.01em }
 .big-q blockquote p:first-child::before { content: '“'; }
 .big-q blockquote p:last-child::after { content: '”'; }
 .q figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 22px; font-size: 14px; color: var(--muted); border-left: 1px solid var(--accent); padding-left: 14px }
@@ -189,7 +189,7 @@ details[open] > summary::before { content: '− ' }
   .stats { gap: 22px }
   .stats dd { font-size: 28px }
   .quotes { grid-template-columns: 1fr }
-  .big-q blockquote { font-size: 23px }
+  .big-q blockquote { font-size: 18px }
   .work { grid-template-columns: 1fr }
   .facts { grid-template-columns: repeat(2, 1fr) }
   /* Phones: the apps become a swipeable strip of whole square screenshots. */
