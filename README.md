@@ -76,8 +76,7 @@ app/
 │   ├── github/        # ISR — GitHub repos
 │   └── linkedin/      # LinkedIn headline + photo
 ├── icon.tsx           # Núcleo favicon (32×32)
-├── apple-icon.tsx     # Apple touch icon (180×180)
-└── manifest.ts        # Web app manifest
+└── apple-icon.tsx     # Apple touch icon (180×180)
 
 components/nucleo/     # Stage (3D canvas) · engine.ts (Three.js) · ScrollShell · Sections · EasterEggs · BrandMark
 
