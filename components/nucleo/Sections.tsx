@@ -202,14 +202,11 @@ export async function Career({ content }: Props) {
             </div>
           </li>
         ))}
-        {/* Education sits quietly at the end; any note (e.g. unfinished) is a small footnote, not a headline. */}
+        {/* Education sits quietly at the end; notes (e.g. unfinished) stay in profile.json, off the page. */}
         {(profile.education ?? []).map((ed) => (
           <li key={ed.school}>
             <div className="when mono">{tr('career.education')}</div>
-            <div>
-              <h3>{ed.school} <span>· {pick(ed.degree, locale)}</span></h3>
-              {ed.notes && <p className="ed-note">{pick(ed.notes, locale)}</p>}
-            </div>
+            <div><h3>{ed.school} <span>· {pick(ed.degree, locale)}</span></h3></div>
           </li>
         ))}
       </ol>
