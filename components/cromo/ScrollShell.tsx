@@ -41,8 +41,11 @@ export function ScrollShell() {
       index.forEach((li, i) => li.classList.toggle('on', !scrollState.covered && i === active));
       if (bar) bar.style.transform = `scaleY(${maxY > 0 ? scrollY / maxY : 0})`;
     };
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
+    // At most one layout read per frame, however many scroll events the phone fires.
+    let queued = 0;
+    const schedule = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; update(); }); };
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule);
     update();
 
     const io = new IntersectionObserver(
@@ -58,8 +61,9 @@ export function ScrollShell() {
     document.documentElement.classList.add('js');
 
     return () => {
-      removeEventListener('scroll', update);
-      removeEventListener('resize', update);
+      cancelAnimationFrame(queued);
+      removeEventListener('scroll', schedule);
+      removeEventListener('resize', schedule);
       motion.removeEventListener('change', onMotion);
       io.disconnect();
     };

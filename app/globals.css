@@ -180,9 +180,6 @@ details[open] > summary::before { content: '− ' }
   .ch.right .links { justify-content: flex-start }
   .copy { max-width: 100% }
   .scrollhint { display: none }
-  /* Chapters come to rest with the drop above and the text below, never on top of each other. */
-  html { scroll-snap-type: y proximity }
-  section.ch { scroll-snap-align: start; scroll-snap-stop: normal }
   header.top { background: linear-gradient(to bottom, var(--bg) 55%, transparent) }
   body::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 58vh; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--bg) 42%) }
   .quotes { grid-template-columns: 1fr }
