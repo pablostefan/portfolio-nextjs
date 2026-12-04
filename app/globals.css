@@ -225,3 +225,12 @@ details[open] > summary::before { content: '− ' }
   .js [data-reveal] .line > span, .js .ch:not(.in) .body, .js .ch:not(.in) .stats, .js .ch:not(.in) .links,
   .js .block:not(.in) > .sec, .js .block:not(.in) > .lead { transform: none !important; opacity: 1 !important }
 }
+
+/* ─── 404 ─────────────────────────────────────────────── */
+.lost { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 120px var(--gutter, 8vw) 80px 17vw; position: relative; overflow: hidden }
+.lost .big { max-width: 12ch }
+.lost .body { color: var(--muted); margin-top: 28px; max-width: 430px }
+.lost-piece { position: absolute; right: 16vw; top: 30%; width: clamp(56px, 8vw, 120px); aspect-ratio: 1; border-radius: 22%; background: var(--accent); transform: rotate(18deg); animation: drift 9s var(--ease) infinite alternate }
+@keyframes drift { to { transform: translate(-3vw, 4vh) rotate(-12deg) } }
+@media (max-width: 760px) { .lost { padding: 120px 22px 64px } .lost-piece { right: 22px; top: 18% } }
+@media (prefers-reduced-motion: reduce) { .lost-piece { animation: none } }

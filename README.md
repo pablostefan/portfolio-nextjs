@@ -4,7 +4,7 @@ Personal portfolio — Software Architect · Flutter · XP Inc.
 
 [![Banner do projeto](./public/readme-banner.png)](https://pablostefan.com.br)
 
-[![Live](https://img.shields.io/badge/live-pablostefan.com.br-7C3AED?style=flat-square&logo=vercel&logoColor=white)](https://pablostefan.com.br)
+[![Live](https://img.shields.io/badge/live-pablostefan.com.br-FF5A1F?style=flat-square&logo=vercel&logoColor=white)](https://pablostefan.com.br)
 ![Next.js](https://img.shields.io/badge/Next.js-16.2-black?style=flat-square&logo=next.js)
 ![React](https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -16,7 +16,7 @@ Personal portfolio — Software Architect · Flutter · XP Inc.
 
 Self-updating personal portfolio built with **Next.js 16 App Router**, featuring:
 
-- **Glassmorphism** premium dark design
+- **Núcleo** visual direction: 3D interface pieces (Three.js) that snap into a phone as you scroll, dark glass and chrome with an orange accent
 - **Bilingual** PT/EN via `next-intl`
 - **Auto-updating** data from GitHub API (ISR) and LinkedIn profile export
 - **Certifications** fetched from Credly
@@ -69,17 +69,19 @@ NEXT_PUBLIC_APP_URL=https://pablostefan.com.br
 app/
 ├── [locale]/          # PT | EN routes
 │   ├── layout.tsx
-│   └── page.tsx
+│   ├── page.tsx
+│   ├── not-found.tsx       # Núcleo 404
+│   └── opengraph-image.tsx # Link preview (1200×630)
 ├── api/
 │   ├── github/        # ISR — GitHub repos
 │   └── linkedin/      # LinkedIn headline + photo
-├── icon.tsx           # PNG favicon (32×32)
-└── apple-icon.tsx     # Apple touch icon (180×180)
+├── icon.tsx           # Núcleo favicon (32×32)
+├── apple-icon.tsx     # Apple touch icon (180×180)
+└── manifest.ts        # Web app manifest
 
-components/
-├── layout/            # Navbar · Footer
-├── sections/          # Hero · About · Experience · Projects · Certifications · Contact
-└── ui/                # GlassCard · GradientText · AnimatedBlob · TypewriterText · SkillBadge …
+components/nucleo/     # Stage (3D canvas) · engine.ts (Three.js) · ScrollShell · Sections · EasterEggs · BrandMark
+
+content/site.json      # Chapter copy PT/EN, links, theme tokens and 3D materials
 
 data/
 ├── profile.json       # About + Experience (bilingual, manual/auto-updated)
@@ -121,17 +123,19 @@ Place your LinkedIn Data Export PDF in `uploads/linkedin/` before running.
 | `npx tsc --noEmit` | Type-check |
 | `npm run lint` | Lint |
 
-## Design System
+## Design System — Núcleo
 
-The design is built on a **Glassmorphism** dark theme with a custom Tailwind CSS 4 `@theme` token set:
+Dark single theme. Tokens live in `content/site.json` → `theme` and are injected as CSS variables; 3D materials are in `theme.scene`.
 
 | Token | Value |
 |---|---|
-| `--color-bg-base` | `#030712` |
-| `--color-accent` | `#7C3AED` (violet) |
-| `--color-accent-cyan` | `#06B6D4` (cyan) |
-| `--color-glass-bg` | `rgba(255,255,255,0.04)` |
-| `--shadow-glow-violet` | `0 8px 40px rgba(124,58,237,0.22)` |
+| `--bg` | `#0A0C10` |
+| `--ink` | `#ECEBE6` |
+| `--muted` | `#8A93A1` |
+| `--line` | `#2A2F38` |
+| `--accent` | `#FF5A1F` (orange) |
+
+Type: Hanken Grotesk 300/400/500 (display and body) and IBM Plex Mono (labels). Favicon, Apple icon, link preview and the 404 page use the same pieces-into-a-phone motif. Reference prototype: `docs/design/cinematico/1-nucleo.html`.
 
 ## Deployment
 

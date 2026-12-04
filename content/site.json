@@ -10,6 +10,26 @@
       "en": "Mobile software architect at XP Inc. Design systems, motion and tooling for fluid interfaces."
     }
   },
+  "og": {
+    "role": {
+      "pt": "Arquiteto de software · Mobile / Flutter",
+      "en": "Software architect · Mobile / Flutter"
+    },
+    "title": {
+      "pt": [
+        "Peças soltas",
+        "viram *produto*."
+      ],
+      "en": [
+        "Loose pieces",
+        "become *product*."
+      ]
+    },
+    "alt": {
+      "pt": "Pablo Stefan: peças soltas viram produto.",
+      "en": "Pablo Stefan: loose pieces become product."
+    }
+  },
   "brand": {
     "name": "Pablo Stefan",
     "edition": {
