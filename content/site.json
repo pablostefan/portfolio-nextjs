@@ -48,8 +48,34 @@
     "githubUser": "pablostefan",
     "githubTopic": "portfolio",
     "githubFeatured": [
-      "morphix"
+      "morphix",
+      "regex_pattern_text_field",
+      "albion-craft-ranker",
+      "claude-copilot-delegate",
+      "tractian"
     ],
+    "githubNotes": {
+      "morphix": {
+        "pt": "Design system em Flutter com catálogo web que publica um preview por branch e compara componentes lado a lado antes do merge.",
+        "en": "Flutter design system with a web catalog that publishes a preview per branch and compares components side by side before merge."
+      },
+      "regex_pattern_text_field": {
+        "pt": "Pacote no pub.dev: um TextField que destaca padrões de regex enquanto a pessoa digita, para menções, hashtags e links.",
+        "en": "pub.dev package: a TextField that highlights regex matches as people type, for mentions, hashtags and links."
+      },
+      "albion-craft-ranker": {
+        "pt": "Full-stack em FastAPI e Next.js que ranqueia mais de 3.900 itens de Albion Online por lucro, com preços em tempo real.",
+        "en": "Full-stack FastAPI and Next.js app that ranks 3,900+ Albion Online items by profit, with live market prices."
+      },
+      "claude-copilot-delegate": {
+        "pt": "Plugin do Claude Code que planeja e revisa, e delega a escrita de código ao GitHub Copilot CLI para gastar menos tokens.",
+        "en": "Claude Code plugin that plans and reviews, delegating code writing to the GitHub Copilot CLI to spend fewer tokens."
+      },
+      "tractian": {
+        "pt": "Desafio da TRACTIAN em Flutter: árvore de ativos industriais com filtros, em Clean Architecture e com testes.",
+        "en": "TRACTIAN challenge in Flutter: an industrial asset tree with filters, built with Clean Architecture and tests."
+      }
+    },
     "mediumUser": "pablo.stefan",
     "mediumLimit": 3,
     "revalidateSeconds": 3600

@@ -216,9 +216,10 @@ export async function Career({ content }: Props) {
 export async function OpenSource({ content }: Props) {
   const tr = await getTranslations();
   const { projects, profile, locale, site } = content;
+  const notes: Record<string, L> = site.sources.githubNotes ?? {};
   // Live GitHub data first; the curated list fills in when the API is down.
   const rows = projects.length > 0
-    ? projects.map((p) => ({ key: String(p.id), name: p.name, desc: p.description ?? '', meta: [p.language, p.stargazers_count ? `★ ${p.stargazers_count}` : null].filter(Boolean).join(' · '), href: p.html_url }))
+    ? projects.map((p) => ({ key: String(p.id), name: p.name, desc: notes[p.name] ? pick(notes[p.name], locale) : p.description ?? '', meta: [p.language, p.stargazers_count ? `★ ${p.stargazers_count}` : null].filter(Boolean).join(' · '), href: p.html_url }))
     : (profile.projects ?? []).filter((p) => p.kind === 'open-source' && p.links?.github).map((p) => ({ key: p.name, name: p.name, desc: pick(p.description, locale), meta: (p.tags ?? []).join(' · '), href: p.links!.github! }));
   if (rows.length === 0) return null;
   return (

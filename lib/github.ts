@@ -4,7 +4,8 @@ import site from '@/content/site.json';
 const GITHUB_API = 'https://api.github.com';
 const USERNAME   = site.sources.githubUser;
 const TOPIC      = site.sources.githubTopic;
-const FEATURED_REPOSITORIES = new Set(site.sources.githubFeatured);
+const FEATURED_ORDER: string[] = site.sources.githubFeatured;
+const FEATURED_REPOSITORIES = new Set(FEATURED_ORDER);
 
 /** Raw shape returned by the GitHub REST API */
 interface GitHubRepo {
@@ -61,12 +62,11 @@ export async function fetchPortfolioProjects(): Promise<Project[]> {
         !r.fork &&
         !r.private &&
         !r.archived &&
-        (r.topics.includes(TOPIC) || FEATURED_REPOSITORIES.has(r.name)),
+        // A curated list wins: show exactly those repos. Without one, fall back to the topic.
+        (FEATURED_REPOSITORIES.size > 0 ? FEATURED_REPOSITORIES.has(r.name) : r.topics.includes(TOPIC)),
     )
     .sort((a, b) => {
-      const aFeatured = FEATURED_REPOSITORIES.has(a.name);
-      const bFeatured = FEATURED_REPOSITORIES.has(b.name);
-      if (aFeatured !== bFeatured) return aFeatured ? -1 : 1;
+      if (FEATURED_REPOSITORIES.size > 0) return FEATURED_ORDER.indexOf(a.name) - FEATURED_ORDER.indexOf(b.name);
       return b.stargazers_count - a.stargazers_count;
     })
     .slice(0, 6)
