@@ -31,7 +31,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         { url: `/icon.svg?v=${v}`, type: 'image/svg+xml' },
         { url: `/favicon.ico?v=${v}`, sizes: '32x32', type: 'image/x-icon' },
       ],
-      shortcut: [`/favicon.ico?v=${v}`],
       apple: [{ url: `/apple-icon?v=${v}`, sizes: '180x180', type: 'image/png' }],
     },
     alternates: {

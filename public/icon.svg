@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
   <style>
-    .phone { stroke: #0A0C10; }
+    /* Default: mid-tone that reads on both light and dark tab bars.
+       Safari ignores prefers-color-scheme in favicons and puts a white plate behind
+       icons that look too dark, so the default must never be near-black. */
+    .phone { stroke: #8A93A1; }
     @media (prefers-color-scheme: dark) {
       .phone { stroke: #ECEBE6; }
     }
