@@ -36,7 +36,11 @@ canvas.stage[data-ready] { opacity: 1 }
 }
 
 /* ─── Header, index, progress ─────────────────────────── */
-header.top { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px var(--gutter); z-index: 10; pointer-events: none }
+header.top {
+  position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
+  padding: 22px var(--gutter) 32px; z-index: 10; pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 90%, transparent) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 58%, transparent 100%);
+}
 header.top > * { pointer-events: auto }
 header .logo { font-family: var(--display); font-weight: 500; font-size: 20px; letter-spacing: -.02em; text-decoration: none }
 header nav { display: flex; gap: 22px; align-items: center }
@@ -54,7 +58,7 @@ header nav a:hover { opacity: 1 }
 
 /* ─── Chapters ────────────────────────────────────────── */
 main { position: relative; z-index: 2 }
-section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 8vw 120px 17vw; position: relative }
+section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 8vw 120px max(17vw, 224px); position: relative }
 /* Wide screens: the copy owns the left half, the phone the right third. */
 .copy { max-width: min(620px, 46vw) }
 .lbl { color: var(--muted); display: flex; gap: 14px; margin-bottom: 26px }
@@ -77,7 +81,7 @@ section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: 
 .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; transition: opacity 1s var(--ease) .4s }
 .links a { text-decoration: none; border: 1px solid var(--line); padding: 14px 20px; transition: background .4s var(--ease), color .4s var(--ease), border-color .4s }
 .links a:hover, .links a.p { background: var(--accent); color: var(--onaccent); border-color: var(--accent) }
-.scrollhint { position: absolute; bottom: 34px; left: 17vw; color: var(--muted); display: flex; gap: 10px; align-items: center }
+.scrollhint { position: absolute; bottom: 34px; left: max(17vw, 224px); color: var(--muted); display: flex; gap: 10px; align-items: center }
 .scrollhint i { width: 1px; height: 34px; background: var(--line); position: relative; overflow: hidden }
 .scrollhint i::after { content: ''; position: absolute; left: 0; right: 0; height: 40%; background: var(--accent); animation: drip 1.8s var(--ease) infinite }
 @keyframes drip { from { top: -40% } to { top: 100% } }
@@ -85,7 +89,7 @@ section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: 
 /* ─── Solid content ───────────────────────────────────── */
 /* Solid content slides over the scene like a curtain; the scene pauses while fully covered. */
 .solid { position: relative; z-index: 3; background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line) }
-.block { padding: 140px 8vw 120px 17vw; max-width: 1480px }
+.block { padding: 140px 8vw 120px max(17vw, 224px); max-width: 1480px }
 .block + .block { border-top: 1px solid var(--line) }
 .sec { font-family: var(--display); font-weight: 300; font-size: clamp(44px, 5.6vw, 96px); line-height: .95; letter-spacing: -.05em; max-width: 14ch }
 .lead { color: var(--muted); margin-top: 22px; max-width: 520px }
@@ -118,6 +122,7 @@ section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: 
 
 .career { list-style: none; margin-top: 64px; border-top: 1px solid var(--line) }
 .career > li { display: grid; grid-template-columns: 260px 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--line) }
+.career > li:last-child { border-bottom: none; padding-bottom: 0 }
 .career .when { color: var(--muted); padding-top: 10px }
 .career h3 { font-family: var(--display); font-weight: 300; font-size: 34px; letter-spacing: -.03em; line-height: 1.1 }
 .career h3 span { color: var(--muted) }
@@ -131,6 +136,7 @@ details[open] > summary::before { content: '− ' }
 
 .rows { list-style: none; margin-top: 56px; border-top: 1px solid var(--line) }
 .rows a { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .5s var(--ease) }
+.block > .rows:last-child > li:last-child a { border-bottom: none; padding-bottom: 0 }
 .rows a:hover { padding-left: 12px }
 .rows .n { font-family: var(--display); font-weight: 300; font-size: 30px; letter-spacing: -.02em; line-height: 1.1 }
 .rows .d { color: var(--muted); font-size: 16px }
@@ -159,6 +165,12 @@ details[open] > summary::before { content: '− ' }
 .foot a { text-decoration: none }
 
 /* ─── Mobile ──────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .index, .progress { display: none }
+  section.ch { padding: 112px 7vw 96px }
+  .scrollhint { left: 7vw }
+  .block { padding: 120px 7vw 100px }
+}
 @media (max-width: 900px) {
   .apps { grid-template-columns: repeat(2, 1fr) }
   .block { padding: 110px 22px 90px }
@@ -183,7 +195,7 @@ details[open] > summary::before { content: '− ' }
   :root { --gutter: 20px; --h1: clamp(46px, 13.5vw, 72px) }
   body { font-size: 17px }
   header nav { gap: 14px }
-  header nav a[href^='#'] { display: none }
+  header nav .hide-sm { display: none }
   section.ch { padding: 96px 22px 56px }
   .scrollhint { display: none }
   .stats { gap: 22px }

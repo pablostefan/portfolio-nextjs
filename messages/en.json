@@ -9,8 +9,15 @@
     "label": "Main"
   },
   "chapter": {
-    "index_label": "Chapters",
+    "index_label": "Page index",
     "scroll_hint": "Scroll to assemble"
+  },
+  "index": {
+    "work": "Apps",
+    "career": "Career",
+    "open_source": "Code",
+    "words": "Words",
+    "writing": "Writing"
   },
   "work": {
     "eyebrow": "Work",
@@ -38,7 +45,9 @@
   "words": {
     "eyebrow": "Recommendations",
     "more": "Read {count} more",
-    "linkedin": "All on LinkedIn"
+    "linkedin": "All on LinkedIn",
+    "original_pt": "Original in Portuguese",
+    "original_en": "Original in English"
   },
   "highlights": {
     "eyebrow": "Highlights",

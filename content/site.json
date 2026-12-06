@@ -1,5 +1,5 @@
 {
-  "$comment": "Textos e configurações do site (direção Cromo). Edite aqui, não nos componentes. Em títulos, *palavra* vira itálico e cada item da lista é uma linha. Dados de carreira (experiência, projetos, formação, recomendações) ficam em data/profile.json, alimentado pelo export do LinkedIn.",
+  "$comment": "Textos e configurações do site (direção Núcleo). Edite aqui, não nos componentes. Em títulos, *palavra* fica destacada em laranja e cada item da lista é uma linha. Dados de carreira (experiência, projetos, formação, recomendações) ficam em data/profile.json, alimentado pelo export do LinkedIn.",
   "meta": {
     "title": {
       "pt": "Pablo Stefan · Arquiteto de software mobile",
@@ -207,6 +207,7 @@
       "stats": [
         {
           "value": "4,7 mi",
+          "valueEn": "4.7M",
           "label": {
             "pt": "clientes nos apps",
             "en": "clients across the apps"

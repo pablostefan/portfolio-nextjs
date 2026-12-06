@@ -9,8 +9,15 @@
     "label": "Principal"
   },
   "chapter": {
-    "index_label": "Capítulos",
+    "index_label": "Índice da página",
     "scroll_hint": "Role para montar"
+  },
+  "index": {
+    "work": "Apps",
+    "career": "Carreira",
+    "open_source": "Código",
+    "words": "Pessoas",
+    "writing": "Escritos"
   },
   "work": {
     "eyebrow": "Trabalho",
@@ -38,7 +45,9 @@
   "words": {
     "eyebrow": "Recomendações",
     "more": "Ver as outras {count}",
-    "linkedin": "Todas no LinkedIn"
+    "linkedin": "Todas no LinkedIn",
+    "original_pt": "Original em português",
+    "original_en": "Original em inglês"
   },
   "highlights": {
     "eyebrow": "Destaques",

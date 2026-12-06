@@ -28,11 +28,10 @@ Self-updating personal portfolio built with **Next.js 16 App Router**, featuring
 |---|---|
 | Framework | Next.js 16.2 (App Router, Turbopack) |
 | Language | TypeScript 5 |
-| Styles | Tailwind CSS 4 (CSS `@theme` tokens) |
-| Animations | Framer Motion 12 |
+| Styles | Custom CSS (`app/globals.css`) + JSON theme tokens |
+| 3D | Three.js 0.170 |
 | i18n | next-intl 4 |
-| Icons | lucide-react |
-| Fonts | Space Grotesk · Inter · JetBrains Mono |
+| Fonts | Hanken Grotesk · IBM Plex Mono |
 | Deploy | Vercel |
 
 ## Getting Started
@@ -75,8 +74,13 @@ app/
 ├── api/
 │   ├── github/        # ISR — GitHub repos
 │   └── linkedin/      # LinkedIn headline + photo
-├── icon.tsx           # Núcleo favicon (32×32)
-└── apple-icon.tsx     # Apple touch icon (180×180)
+├── apple-icon.tsx     # Apple touch icon (180×180)
+├── robots.ts          # /robots.txt
+└── sitemap.ts         # /sitemap.xml
+
+public/
+├── icon.svg           # Núcleo vector favicon (cache-busted per deploy)
+└── favicon.ico        # Fallback favicon (cache-busted per deploy)
 
 components/nucleo/     # Stage (3D canvas) · engine.ts (Three.js) · ScrollShell · Sections · EasterEggs · BrandMark
 

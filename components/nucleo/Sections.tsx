@@ -15,8 +15,25 @@ const isExternal = (href: string) => href.startsWith('http');
 
 export async function Header({ content }: Props) {
   const tr = await getTranslations();
-  const { site, locale } = content;
+  const { site, locale, profile, projects, posts } = content;
   const other = locale === 'pt' ? 'en' : 'pt';
+  const last = content.chapters.length - 1;
+  const hasOpenSource =
+    projects.length > 0 ||
+    (profile.projects ?? []).some((p) => p.kind === 'open-source' && p.links?.github);
+  const hasRecommendations = (profile.recommendations ?? []).length > 0;
+  const hasWriting = posts.length > 0;
+
+  const indexEntries = [
+    ...content.chapters.slice(0, last).map((c) => ({ id: c.id, label: c.index })),
+    { id: 'trabalho', label: tr('index.work') },
+    { id: 'trajetoria', label: tr('index.career') },
+    ...(hasOpenSource ? [{ id: 'codigo', label: tr('index.open_source') }] : []),
+    ...(hasRecommendations ? [{ id: 'recomendacoes', label: tr('index.words') }] : []),
+    ...(hasWriting ? [{ id: 'escritos', label: tr('index.writing') }] : []),
+    { id: content.chapters[last].id, label: content.chapters[last].index },
+  ];
+
   return (
     <>
       <a className="skip mono" href="#content">{tr('nav.skip')}</a>
@@ -24,7 +41,7 @@ export async function Header({ content }: Props) {
         <a className="logo" href={`/${locale}`}>{site.brand.name}</a>
         <nav className="mono" aria-label={tr('nav.label')}>
           <a href="#trabalho">{tr('nav.work')}</a>
-          <a href="#recomendacoes">{tr('nav.words')}</a>
+          <a className="hide-sm" href="#recomendacoes">{tr('nav.words')}</a>
           <a href="#contato">{tr('nav.contact')}</a>
           <a href={`/${other}`} hrefLang={other} lang={other} aria-label={tr('nav.switch_lang_label')}>
             {other.toUpperCase()}
@@ -33,10 +50,10 @@ export async function Header({ content }: Props) {
       </header>
       <nav className="index" aria-label={tr('chapter.index_label')}>
         <ol>
-          {content.chapters.map((c, i) => (
-            <li key={c.id} className="mono" data-index-item>
-              <a href={`#${c.id}`}>
-                {String(i + 1).padStart(2, '0')} {c.index}
+          {indexEntries.map((entry, i) => (
+            <li key={entry.id} className="mono" data-index-item={entry.id}>
+              <a href={`#${entry.id}`}>
+                {String(i + 1).padStart(2, '0')} {entry.label}
               </a>
             </li>
           ))}
@@ -243,16 +260,34 @@ export async function OpenSource({ content }: Props) {
   );
 }
 
-function Quote({ r, locale, big }: { r: Recommendation; locale: 'pt' | 'en'; big?: boolean }) {
+function Quote({
+  r,
+  locale,
+  big,
+  originalLabel,
+}: {
+  r: Recommendation;
+  locale: 'pt' | 'en';
+  big?: boolean;
+  originalLabel?: string;
+}) {
+  const quoteLang = r.lang ?? 'pt';
+  const showOriginal = quoteLang !== locale && originalLabel;
   return (
     <figure className={big ? 'q big-q' : 'q'}>
-      <blockquote lang={r.lang ?? 'pt'}>
+      <blockquote lang={quoteLang}>
         {r.text.split(/\n+/).map((p, i) => <p key={i}>{p}</p>)}
       </blockquote>
       <figcaption>
         <b>{r.author}</b>
         <span>{r.role}</span>
-        {r.relation && <span className="mono">{pick(r.relation, locale)}</span>}
+        {(r.relation || showOriginal) && (
+          <span className="mono">
+            {[r.relation ? pick(r.relation, locale) : null, showOriginal ? originalLabel : null]
+              .filter(Boolean)
+              .join(' · ')}
+          </span>
+        )}
       </figcaption>
     </figure>
   );
@@ -266,18 +301,20 @@ export async function Words({ content }: Props) {
   const top = recs.filter((r) => r.highlight);
   const rest = recs.filter((r) => !r.highlight);
   const highlights = profile.highlights ?? [];
+  const originalLabel = (r: Recommendation) =>
+    (r.lang ?? 'pt') === 'pt' ? tr('words.original_pt') : tr('words.original_en');
   return (
     <section className="block" id="recomendacoes" aria-labelledby="recomendacoes-t" data-reveal>
       <div className="lbl mono"><b>✦</b><span>{tr('words.eyebrow')}</span></div>
       <h2 className="sec" id="recomendacoes-t"><Inline text={pick(site.sections.words.title, locale)} /></h2>
       <div className="quotes">
-        {top.map((r) => <Quote key={r.author} r={r} locale={locale} big />)}
+        {top.map((r) => <Quote key={r.author} r={r} locale={locale} big originalLabel={originalLabel(r)} />)}
       </div>
       {rest.length > 0 && (
         <details className="more">
           <summary className="mono">{tr('words.more', { count: rest.length })}</summary>
           <div className="quotes small">
-            {rest.map((r) => <Quote key={r.author} r={r} locale={locale} />)}
+            {rest.map((r) => <Quote key={r.author} r={r} locale={locale} originalLabel={originalLabel(r)} />)}
           </div>
         </details>
       )}

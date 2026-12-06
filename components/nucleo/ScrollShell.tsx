@@ -18,6 +18,10 @@ export function ScrollShell() {
     const chapters = [...document.querySelectorAll<HTMLElement>('[data-chapter]')];
     const solids = [...document.querySelectorAll<HTMLElement>('[data-solid]')];
     const index = [...document.querySelectorAll<HTMLElement>('[data-index-item]')];
+    const indexTargets = index.map((li) => {
+      const id = li.dataset.indexItem;
+      return id ? document.getElementById(id) : null;
+    });
     const bar = document.querySelector<HTMLElement>('[data-progress]');
     const last = chapters.length - 1;
 
@@ -37,8 +41,24 @@ export function ScrollShell() {
         const r = el.getBoundingClientRect();
         return r.top <= 0 && r.bottom >= innerHeight;
       });
-      const active = Math.round(scrollState.s);
-      index.forEach((li, i) => li.classList.toggle('on', !scrollState.covered && i === active));
+
+      let activeIndex = 0;
+      const refY = innerHeight * 0.42;
+      indexTargets.forEach((target, i) => {
+        if (!target) return;
+        if (target.getBoundingClientRect().top <= refY) activeIndex = i;
+      });
+      if (maxY > 0 && scrollY >= maxY - 24) activeIndex = index.length - 1;
+
+      index.forEach((li, i) => {
+        const isActive = i === activeIndex;
+        li.classList.toggle('on', isActive);
+        const link = li.querySelector('a');
+        if (link) {
+          if (isActive) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      });
       if (bar) bar.style.transform = `scaleY(${maxY > 0 ? scrollY / maxY : 0})`;
     };
     // At most one layout read per frame, however many scroll events the phone fires.

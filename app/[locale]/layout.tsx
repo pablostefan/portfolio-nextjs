@@ -21,14 +21,26 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const l = (locale === 'en' ? 'en' : 'pt') as Locale;
   const title = site.meta.title[l];
   const description = site.meta.description[l];
+  const v = process.env.NEXT_PUBLIC_ASSET_VERSION ?? '1';
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://pablostefan.com.br'),
     title: { default: title, template: `%s | ${site.brand.name}` },
     description,
-    alternates: { languages: { pt: '/pt', en: '/en' } },
+    icons: {
+      icon: [
+        { url: `/icon.svg?v=${v}`, type: 'image/svg+xml' },
+        { url: `/favicon.ico?v=${v}`, sizes: '32x32', type: 'image/x-icon' },
+      ],
+      shortcut: [`/favicon.ico?v=${v}`],
+      apple: [{ url: `/apple-icon?v=${v}`, sizes: '180x180', type: 'image/png' }],
+    },
+    alternates: {
+      canonical: `/${l}`,
+      languages: { pt: '/pt', en: '/en', 'x-default': '/pt' },
+    },
     openGraph: {
       type: 'website',
-      url: process.env.NEXT_PUBLIC_APP_URL,
+      url: `/${l}`,
       title,
       description,
       siteName: site.brand.name,

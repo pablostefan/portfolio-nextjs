@@ -1,20 +1,20 @@
 # AGENTS.md — Portfólio pablostefan.com.br
 
-> Documento de contexto para agentes de IA (Copilot, v0.dev, Cursor, etc.).  
-> Leia este arquivo **inteiro** antes de qualquer alteração no projeto.
+> Documento de contexto para agentes de IA.
+> Leia este arquivo inteiro antes de qualquer alteração no projeto.
 
 ---
 
 ## 1. Visão Geral
 
-Portfólio pessoal auto-atualizado de **Pablo Stefan** (Software Architect - Mobile/Flutter @ XP Inc).  
-Construído com **Next.js (App Router)**, direção visual **Núcleo** (peças de interface em 3D que se encaixam num celular, com Three.js; escuro, vidro preto e cromo, laranja de acento), bilíngue **PT/EN**.
+Portfólio pessoal auto-atualizado de **Pablo Stefan** (Software Architect - Mobile/Flutter @ XP Inc).
+Construído com **Next.js 16 (App Router)**, direção visual **Núcleo** (peças de interface em 3D que se encaixam num celular com Three.js; escuro, vidro preto e cromo, laranja `#FF5A1F` de acento), bilíngue **PT/EN**.
 
 | Item | Valor |
 |------|-------|
 | URL produção | `https://pablostefan.com.br` |
 | Repositório | `https://github.com/pablostefan/portfolio-nextjs` |
-| Deploy | Vercel |
+| Deploy | Vercel (região `gru1`) |
 | GitHub username | `pablostefan` |
 | LinkedIn | `in/pablosgpereira` |
 | Email | `pablo.stefan.dev@gmail.com` |
@@ -26,14 +26,15 @@ Construído com **Next.js (App Router)**, direção visual **Núcleo** (peças d
 
 | Camada | Tecnologia | Versão |
 |--------|-----------|--------|
-| Framework | Next.js (App Router) | 15.x |
+| Framework | Next.js (App Router, Turbopack) | 16.2 |
+| UI | React | 19.2 |
 | Linguagem | TypeScript | 5.x |
-| Estilos | Tailwind CSS | 4.x |
+| Estilos | CSS customizado em `app/globals.css` (tokens vindos de `content/site.json`) | — |
 | 3D | Three.js | 0.170 |
 | i18n | next-intl | 4.x |
-| Fontes | next/font (Instrument Serif + Inter Tight + JetBrains Mono) | — |
+| Fontes | `next/font/google` (`Hanken Grotesk` 300/400/500 + `IBM Plex Mono` 400) | — |
 | Package manager | **npm** (nunca yarn/pnpm) | 10.x |
-| Deploy | Vercel | — |
+| Deploy | Vercel (via GitHub Actions) | — |
 | Node | 22.x | — |
 
 ---
@@ -43,477 +44,148 @@ Construído com **Next.js (App Router)**, direção visual **Núcleo** (peças d
 ```
 portfolio-nextjs/
 ├── app/
-│   ├── [locale]/                  # pt | en
-│   │   ├── layout.tsx             # Layout com next-intl provider
-│   │   └── page.tsx               # Página principal (todas as seções)
-│   └── api/
-│       ├── github/
-│       │   └── route.ts           # GET /api/github — projetos do GitHub
-│       └── linkedin/
-│           └── route.ts           # GET /api/linkedin — headline + foto
+│   ├── [locale]/                    # pt | en
+│   │   ├── [...rest]/page.tsx       # Fallback para not-found localizado
+│   │   ├── layout.tsx               # Fontes, tokens CSS, metadata + ícones versionados
+│   │   ├── not-found.tsx            # Página 404 Núcleo
+│   │   ├── opengraph-image.tsx      # OG dinâmico (1200×630)
+│   │   └── page.tsx                 # Página principal (ISR revalidate = 3600)
+│   ├── api/
+│   │   ├── github/route.ts          # GET /api/github — projetos do GitHub
+│   │   └── linkedin/route.ts        # GET /api/linkedin — headline + foto
+│   ├── apple-icon.tsx               # Apple touch icon (180×180 via BrandMark)
+│   ├── globals.css                  # Todos os estilos Núcleo
+│   ├── layout.tsx                   # Root layout minimal
+│   ├── robots.ts                    # /robots.txt
+│   └── sitemap.ts                   # /sitemap.xml bilíngue
 ├── components/
-│   ├── layout/
-│   │   ├── Navbar.tsx             # Navegação com seletor de idioma
-│   │   └── Footer.tsx
-│   ├── sections/
-│   │   ├── Hero.tsx               # Título animado + CTA
-│   │   ├── About.tsx              # Bio + skills
-│   │   ├── Experience.tsx         # Histórico profissional
-│   │   ├── Projects.tsx           # Projetos do GitHub
-│   │   └── Contact.tsx            # Formulário e links sociais
-│   └── ui/
-│       ├── GlassCard.tsx          # Card glassmorphism reutilizável
-│       ├── GradientText.tsx       # Texto com gradiente violet→cyan
-│       ├── AnimatedBlob.tsx       # Blobs SVG animados no background
-│       ├── TypewriterText.tsx     # Efeito digitação no Hero
-│       ├── SkillBadge.tsx         # Badge de tecnologia
-│       └── SectionWrapper.tsx     # Wrapper com scroll reveal
-├── messages/
-│   ├── pt.json                    # Strings em português
-│   └── en.json                    # Strings em inglês
+│   └── nucleo/
+│       ├── BrandMark.tsx            # Marca Núcleo (apple-icon)
+│       ├── EasterEggs.tsx           # Console note, click ripple, Konami, golden hour
+│       ├── ScrollShell.tsx          # Scroll → cena 3D, reveal, índice lateral e barra
+│       ├── Sections.tsx             # Header, índice, capítulos 3D, blocos sólidos e Footer
+│       ├── Stage.tsx                # Canvas WebGL com recovery de contexto
+│       ├── Text.tsx                 # Title, Rich e Inline
+│       ├── engine.ts                # Cena Three.js e coreografia por capítulo
+│       └── scroll.ts                # Estado compartilhado de scroll/impulsos
+├── content/
+│   └── site.json                    # Textos PT/EN, links, paleta, materiais 3D e fontes
 ├── data/
-│   └── profile.json               # About + Experience (manual, bilíngue)
+│   ├── profile.json                 # Carreira, apps, recomendações, destaques, formação
+│   └── certifications.json          # Certificações (pipeline PDF)
 ├── lib/
-│   ├── github.ts                  # Fetch projetos GitHub (ISR)
-│   ├── linkedin.ts                # Fetch LinkedIn /v2/me
-│   └── utils.ts                   # Helpers gerais
-├── types/
-│   └── index.ts                   # Interfaces TypeScript
+│   ├── content.ts                   # getSiteContent(locale): agrega site + profile + GitHub + Medium
+│   ├── github.ts                    # Fetch projetos GitHub (ISR)
+│   ├── medium.ts                    # Fetch RSS do Medium (ISR)
+│   ├── linkedin.ts                  # Fetch LinkedIn /v2/me (API route)
+│   ├── credly.ts                    # Helper Credly (reservado para certificações)
+│   └── utils.ts                     # Helpers gerais
+├── messages/
+│   ├── pt.json                      # Strings de UI em português
+│   └── en.json                      # Strings de UI em inglês
 ├── public/
-│   └── og-image.png               # Open Graph image
-├── .github/
-│   └── workflows/
-│       └── update-profile.yml     # GitHub Action: processa LinkedIn export
-├── middleware.ts                  # Redirect / → /pt (ou idioma do browser)
-├── i18n.ts                        # Configuração next-intl
-├── next.config.ts                 # Config Next.js (ISR, headers, i18n)
-├── tailwind.config.ts             # Design tokens customizados
-├── .env.local                     # Variáveis de ambiente (não commitar)
-└── AGENTS.md                      # Este arquivo
+│   ├── icon.svg                     # Favicon vetorial Núcleo (versionado via ?v=...)
+│   ├── favicon.ico                  # Favicon fallback (versionado via ?v=...)
+│   ├── projects/                    # Capas 900×900 dos apps nas lojas
+│   └── readme-banner.png            # Banner do README
+├── scripts/                         # Parsers de LinkedIn/certificados e enriquecimento IA
+├── .github/workflows/               # deploy.yml, update-profile*.yml, update-certifications.yml
+├── proxy.ts                         # Redirect / → /pt ou /en (next-intl, Next 16)
+├── i18n.ts                          # Configuração next-intl
+├── next.config.ts                   # Headers de segurança, cache-control e assetVersion
+├── vercel.json                      # Região gru1 e headers de API/robôs
+└── AGENTS.md                        # Este arquivo
 ```
 
 ---
 
 ## 4. Design System — Núcleo
 
-Protótipo de referência: `docs/design/cinematico/1-nucleo.html` (+ `tiles.js`, `phone.js`). Cromo (direção anterior) segue em `docs/design/` só como histórico.
+Protótipo de referência: `docs/design/cinematico/1-nucleo.html` (+ `tiles.js`, `phone.js`). Cromo (direção anterior) segue em `docs/design/` apenas como histórico.
 
-- **Cores**: vêm de `content/site.json` → `theme` (`bg #0A0C10`, `ink`, `muted`, `line`, `accent #FF5A1F`) e são injetadas como variáveis CSS no layout. Materiais 3D em `theme.scene`. Não hardcodar cores em componentes. Tema único (escuro).
+- **Cores**: vêm de `content/site.json` → `theme` (`bg #0A0C10`, `ink #ECEBE6`, `muted #8A93A1`, `line #2A2F38`, `accent #FF5A1F`, `onaccent #0A0C10`) e são injetadas como variáveis CSS no layout. Materiais 3D em `theme.scene`. Não hardcodar cores em componentes. Tema único (escuro).
 - **Tipografia**: Hanken Grotesk 300 (display, palavra de destaque em laranja, sem itálico) e 400/500 (corpo), IBM Plex Mono (rótulos 11px, caixa alta).
-- **Componentes**: `components/nucleo/` — `Stage` (canvas 3D), `engine.ts` (Three.js), `ScrollShell` (scroll → capítulo), `Sections` (header, capítulos e blocos), `EasterEggs`.
-- **Layout por formato de tela** (mesma regra no CSS e no `layout()` do engine): proporção < 0,9 = empilhado (celular no topo, texto embaixo); senão = largo (texto à esquerda, celular no terço direito). Peças soltas nunca passam por cima do texto.
+- **Layout por formato de tela** (mesma regra no CSS e no `layout()` do engine): proporção `< 0.9` = empilhado (celular no topo, texto embaixo); senão = largo (texto à esquerda, celular no terço direito). Peças soltas nunca passam por cima do texto.
+- **Índice lateral**: lista todos os capítulos 3D e blocos sólidos visíveis (Trabalho/Apps, Trajetória, Código aberto, Recomendações, Escritos e Contato), ocultando-se automaticamente em `max-width: 1080px` ou `max-aspect-ratio: 9/10` para nunca sobrepor o texto.
 - **Movimento**: curva `cubic-bezier(.2, .7, .1, 1)`; suavização por tempo (igual em 30/60/120 Hz). Sempre respeitar `prefers-reduced-motion`.
-- **Testes de tela**: validar capítulo por capítulo em 390×844, 375×667, 844×390, 820×1180, 1180×820, 1280×720, 1440×900 e 1920×1080 (sem rolagem lateral, sem erro no console, texto sem sobreposição).
-- **Estilos**: CSS em `app/globals.css` (sem glassmorphism).
+- **Testes de tela**: validar em 375×667, 390×844, 844×390, 860×720, 1024×768, 1280×720, 1440×900 e 1920×1080 (sem rolagem lateral, sem erro no console, texto sem sobreposição).
 
 ---
 
-## 5. Internacionalização (i18n)
+## 5. Cache e Atualização Automática por Deploy
 
-- **Biblioteca**: `next-intl`
+Para evitar ter que limpar o cache manualmente ao publicar uma nova versão:
+
+1. **Ícones e favicons versionados por build**: `next.config.ts` gera `NEXT_PUBLIC_ASSET_VERSION` a partir de `VERCEL_GIT_COMMIT_SHA` (ou `VERCEL_DEPLOYMENT_ID` / timestamp) e `app/[locale]/layout.tsx` anexa `?v=${NEXT_PUBLIC_ASSET_VERSION}` em `/icon.svg` e `/favicon.ico`. Como a URL muda a cada deploy, o navegador baixa o ícone novo imediatamente.
+2. **Revalidação obrigatória para arquivos sem hash**: `next.config.ts` envia `Cache-Control: public, max-age=0, must-revalidate` em `/favicon.ico`, `/icon.svg`, `/apple-icon` e `/projects/:path*`.
+3. **Chunks estáticos e `next/image`**: `/_next/static/*` usa hash de conteúdo automático e `next/image` usa `?dpl=<deploymentId>` na Vercel.
+4. **ISR na Vercel**: o cache de ISR (`export const revalidate = 3600`) tem escopo por deployment — todo novo deploy já começa com cache limpo automaticamente.
+
+---
+
+## 6. Internacionalização (i18n) e SEO
+
+- **Biblioteca**: `next-intl` com `proxy.ts` (Next.js 16)
 - **Locales**: `pt` (padrão), `en`
-- **URLs**:
-  - `pablostefan.com.br/pt` → Português
-  - `pablostefan.com.br/en` → English
-  - `pablostefan.com.br/` → redireciona para idioma do browser (middleware)
-
-### 5.1 Estrutura messages/pt.json
-
-```json
-{
-  "nav": {
-    "about": "Sobre", "experience": "Experiência",
-    "projects": "Projetos", "contact": "Contato"
-  },
-  "hero": {
-    "greeting": "Olá, eu sou",
-    "role": "Flutter Developer",
-    "typewriter": ["Flutter Developer", "Mobile Engineer", "Open Source Dev"],
-    "subtitle": "Construindo experiências móveis de alto impacto",
-    "cta_projects": "Ver Projetos",
-    "cta_contact": "Entrar em Contato"
-  },
-  "about": {
-    "title": "Sobre Mim",
-    "skills_title": "Tecnologias"
-  },
-  "experience": {
-    "title": "Experiência",
-    "current": "Atual"
-  },
-  "projects": {
-    "title": "Projetos",
-    "view_github": "Ver no GitHub",
-    "view_demo": "Demo"
-  },
-  "contact": {
-    "title": "Contato",
-    "subtitle": "Vamos conversar",
-    "email_label": "Email",
-    "github_label": "GitHub",
-    "linkedin_label": "LinkedIn",
-    "medium_label": "Medium"
-  }
-}
-```
+- **URLs**: `/pt`, `/en`, `/` (redireciona pelo idioma do browser)
+- **SEO**: `generateMetadata` por locale com `canonical`, `alternates.languages` (`pt`, `en`, `x-default`), `app/sitemap.ts` e `app/robots.ts`.
 
 ---
 
-## 6. Fontes de Dados
+## 7. Fontes de Dados
 
-### 6.1 GitHub API — Projetos (Automático, ISR)
-
-- **Endpoint**: `GET https://api.github.com/users/pablostefan/repos`
-- **Filtro**: lista curada em `content/site.json` → `sources.githubFeatured` (nessa ordem). Se a lista estiver vazia, usa os repos com topic `portfolio`
-- **Revalidate**: `3600` (1h) — ISR do Next.js
-- **Token**: `GITHUB_TOKEN` (env var, aumenta rate limit)
-- **Dados usados**: `name`, `description`, `html_url`, `homepage`, `topics`, `stargazers_count`, `language`, `updated_at`
-
-> Para trocar os projetos de código aberto, edite `sources.githubFeatured`. Só repositórios públicos aparecem.  
-
-### 6.2 LinkedIn API — Headline + Foto (Automático)
-
-- **Endpoint**: `GET https://api.linkedin.com/v2/me`
-- **Scope**: `r_basicprofile`
-- **Dados disponíveis**: `localizedFirstName`, `localizedLastName`, `vanityName`, foto via `/v2/me?projection=(id,profilePicture(...))`
-- **Limitação importante**: `about/summary` e `experience` **NÃO estão disponíveis** em nenhum tier público da API
-- **Token**: `LINKEDIN_ACCESS_TOKEN` (env var, server-side only — nunca expor no client)
-
-### 6.3 profile.json — About + Experience (Manual)
-
-Atualizado manualmente 1-2x por ano ou via GitHub Action com LinkedIn export.
-
-```json
-{
-  "about": {
-    "pt": "Desenvolvedor Flutter Pleno na XP Inc...",
-    "en": "Flutter Developer at XP Inc..."
-  },
-  "experience": [
-    {
-      "title": { "pt": "Desenvolvedor Flutter Pleno", "en": "Flutter Developer" },
-      "company": "XP Inc",
-      "period": "2023 — Atual",
-      "description": {
-        "pt": "Descrição em português...",
-        "en": "Description in English..."
-      },
-      "current": true
-    }
-  ],
-  "skills": ["Flutter", "Dart", "Next.js", "TypeScript", "Firebase", "REST APIs", "Git"],
-  "medium": "https://medium.com/@pablo.stefan"
-}
-```
-
-### 6.4 content/site.json + lib/content.ts — camada de conteúdo
-
-- `content/site.json`: textos PT/EN dos capítulos, links, temas claro/escuro (tokens e materiais 3D) e fontes de dados. Nenhum texto de UI novo deve ficar hardcoded em componente.
-- `lib/content.ts` → `getSiteContent(locale)`: junta site.json + profile.json + GitHub + Credly + Medium (`lib/medium.ts`, RSS). Falhas remotas viram listas vazias.
-- Export do LinkedIn (.zip): `npm run update-profile:linkedin -- <zip>` preenche `headline`, `projects`, `education`, `recommendations`, `languages` sem sobrescrever texto editado. **Nunca commitar o .zip** (repo público). Ver `docs/COMO-ATUALIZAR-PERFIL.md`.
-
----
-
-## 7. Interfaces TypeScript (types/index.ts)
-
-```typescript
-export interface Project {
-  id: number;
-  name: string;
-  description: string | null;
-  html_url: string;
-  homepage: string | null;
-  topics: string[];
-  stargazers_count: number;
-  language: string | null;
-  updated_at: string;
-}
-
-export interface ExperienceEntry {
-  title: { pt: string; en: string };
-  company: string;
-  period: string;
-  description: { pt: string; en: string };
-  current: boolean;
-}
-
-export interface Profile {
-  about: { pt: string; en: string };
-  experience: ExperienceEntry[];
-  skills: string[];
-  medium: string;
-}
-
-export interface LinkedInProfile {
-  firstName: string;
-  lastName: string;
-  headline?: string;
-  photoUrl?: string;
-}
-```
+- **`content/site.json`**: textos PT/EN dos capítulos, links, paleta, materiais 3D e lista curada `sources.githubFeatured`. Nenhum texto de UI novo deve ficar hardcoded em componente.
+- **`data/profile.json`**: carreira, apps entregues, formação, recomendações e destaques. Atualizado via export do LinkedIn (`docs/COMO-ATUALIZAR-PERFIL.md`). **Nunca commitar `.zip` ou PDFs pessoais.**
+- **`lib/content.ts` → `getSiteContent(locale)`**: combina `site.json` + `profile.json` + GitHub (`lib/github.ts`) + Medium RSS (`lib/medium.ts`). Falhas remotas degradam para listas vazias.
 
 ---
 
 ## 8. Variáveis de Ambiente
 
-Criar `.env.local` na raiz (baseado em `.env.example`):
-
 ```env
-# GitHub (aumentar rate limit — gerar em github.com/settings/tokens)
 GITHUB_TOKEN=ghp_xxxxxxxxxxxxx
-
-# LinkedIn (obter no LinkedIn Developer Portal)
 LINKEDIN_ACCESS_TOKEN=AQV...
-
-# App URL para Open Graph
 NEXT_PUBLIC_APP_URL=https://pablostefan.com.br
 ```
 
-> **Segurança**: `LINKEDIN_ACCESS_TOKEN` deve ser usado APENAS em API Routes server-side  
-> (`app/api/linkedin/route.ts`). Nunca usar em Client Components.
+> **Segurança**: `LINKEDIN_ACCESS_TOKEN` e `GITHUB_TOKEN` são apenas server-side. Nunca usar prefixo `NEXT_PUBLIC_` para segredos.
 
 ---
 
-## 9. Wireframes das Seções
+## 9. Regras para Agentes de IA
 
-### Hero
-```
-┌─────────────────────────────────────────────────┐
-│  [Blob animado violet]          [Blob cyan]      │
-│                                                  │
-│              Olá, eu sou                        │
-│   ██████████████████████████████               │
-│           Pablo Stefan                          │
-│   ──────────────────────────────               │
-│   [TypewriterText: Flutter Developer /          │
-│    Mobile Engineer / Open Source Dev]           │
-│                                                  │
-│   [Ver Projetos ↓]   [Entrar em Contato →]      │
-└─────────────────────────────────────────────────┘
-```
+### Pode fazer
+- Editar arquivos dentro da estrutura da seção 3 seguindo a direção Núcleo
+- Adicionar strings de UI em `messages/pt.json` **e** `messages/en.json` simultaneamente
+- Manter textos de capítulos/seções em `content/site.json`
 
-### About
-```
-┌───────────────────────────────────────┐
-│  Sobre Mim                            │
-│  [Foto LinkedIn]  Texto do about.pt   │
-│                   (profile.json)      │
-│  Tecnologias:                         │
-│  [Flutter] [Dart] [Next.js] [...]     │
-└───────────────────────────────────────┘
-```
-
-### Experience (timeline vertical)
-```
-┌───────────────────────────────────────┐
-│  Experiência                          │
-│  ●─── XP Inc             2023–Atual   │
-│  │    Flutter Developer Pleno        │
-│  │    Descrição...                   │
-│  ●─── Empresa anterior   2021–2023   │
-└───────────────────────────────────────┘
-```
-
-### Projects (grid de GlassCards)
-```
-┌─────────────────────────────────────────┐
-│  ┌──────────────┐  ┌──────────────┐    │
-│  │ repo name    │  │ repo name    │    │
-│  │ description  │  │ description  │    │
-│  │ ⭐ N  [Dart] │  │ ⭐ N  [TS]   │    │
-│  │ [GitHub] [→] │  │ [GitHub] [→] │    │
-│  └──────────────┘  └──────────────┘    │
-└─────────────────────────────────────────┘
-```
-
-### Contact
-```
-┌───────────────────────────────────────┐
-│  Vamos conversar                      │
-│  ✉  pablo.stefan.dev@gmail.com       │
-│  ⌥  github.com/pablostefan           │
-│  in linkedin.com/in/pablosgpereira   │
-│  ✍  medium.com/@pablo.stefan         │
-└───────────────────────────────────────┘
-```
-
----
-
-## 10. Acessibilidade (WCAG 2.1 AA)
-
-- Contraste mínimo: **4.5:1** texto normal, **3:1** texto grande
-- Canvas 3D e grão: `aria-hidden="true"`
-- Suporte a `prefers-reduced-motion`: a gota fica parada e os textos aparecem sem transição
-- Navegação por teclado: `focus-visible` com contorno de 1px na cor `--ink`
-- `<html lang="pt">` ou `<html lang="en">` conforme locale
-- Hierarquia correta de headings: único `<h1>` por página
-- Links externos: `target="_blank" rel="noopener noreferrer"`
-- Imagens: `alt` descritivo em todas
-
----
-
-## 11. Performance
-
-- **ISR**: `export const revalidate = 3600` nos Server Components que buscam GitHub
-- **next/image**: para foto do LinkedIn (otimização automática)
-- **next/font**: Space Grotesk + Inter + JetBrains Mono (zero CLS)
-- **Server Components por padrão**: apenas `"use client"` onde estritamente necessário
-- **AnimatedBlobs**: `will-change: transform`, não aplicar `backdrop-filter` em elementos com muitos filhos
-
----
-
-## 12. GitHub Action — LinkedIn Export
-
-Arquivo: `.github/workflows/update-profile.yml`
-
-**Fluxo manual:**
-1. Baixar LinkedIn Data Export (Settings → Privacy → Get a copy of your data)
-2. Disparar workflow via `workflow_dispatch` com URL do `.zip`
-3. Action processa `Profile.csv` + `Positions.csv` → atualiza `data/profile.json`
-4. Commit automático no repositório
-
-```yaml
-name: Update Profile from LinkedIn Export
-on:
-  workflow_dispatch:
-    inputs:
-      linkedin_zip_url:
-        description: 'URL do arquivo LinkedIn Export (.zip)'
-        required: true
-jobs:
-  update:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Processar export
-        run: |
-          curl -L "${{ github.event.inputs.linkedin_zip_url }}" -o linkedin.zip
-          unzip linkedin.zip -d linkedin_data
-          node scripts/parse-linkedin.js
-      - name: Commit
-        run: |
-          git config user.email "action@github.com"
-          git config user.name "GitHub Action"
-          git add data/profile.json
-          git commit -m "chore: update profile from LinkedIn export" || echo "No changes"
-          git push
-```
-
----
-
-## 13. Ordem de Implementação
-
-### Fase 1 — Setup Base
-- [x] `app/globals.css` — design tokens via `@theme` (Tailwind v4 usa CSS, não `tailwind.config.ts`)
-- [x] `next.config.ts` (i18n locales, headers de segurança)
-- [x] `i18n.ts` (configuração next-intl)
-- [x] `middleware.ts` (redirect `/` → locale do browser)
-- [x] `messages/pt.json` e `messages/en.json`
-- [x] `types/index.ts`
-- [x] `data/profile.json`
-- [x] `.env.example`
-
-### Fase 2 — Layout e UI Base
-- [x] `components/ui/AnimatedBlob.tsx`
-- [x] `components/ui/GlassCard.tsx`
-- [x] `components/ui/GradientText.tsx`
-- [x] `components/ui/SectionWrapper.tsx`
-- [x] `components/ui/TypewriterText.tsx`
-- [x] `components/ui/SkillBadge.tsx`
-- [x] `components/layout/Navbar.tsx`
-- [x] `components/layout/Footer.tsx`
-- [x] `app/[locale]/layout.tsx`
-
-### Fase 3 — APIs
-- [x] `lib/github.ts`
-- [x] `lib/linkedin.ts`
-- [x] `lib/utils.ts`
-- [x] `app/api/github/route.ts`
-- [x] `app/api/linkedin/route.ts`
-
-### Fase 4 — Seções
-- [x] `components/sections/Hero.tsx`
-- [x] `components/sections/About.tsx`
-- [x] `components/sections/Experience.tsx`
-- [x] `components/sections/Projects.tsx`
-- [x] `components/sections/Contact.tsx`
-
-### Fase 5 — Página Principal
-- [x] `app/[locale]/page.tsx`
-
-### Fase 6 — Automação
-- [x] `scripts/parse-linkedin.js`
-- [x] `.github/workflows/update-profile.yml`
-
-### Fase 7 — Deploy
-- [x] Conectar repo ao Vercel (`vercel --prod`)
-- [x] Domínio `pablostefan.com.br` adicionado ao projeto Vercel
-- [x] Env var `NEXT_PUBLIC_APP_URL` configurada na Vercel
-- [ ] Adicionar `GITHUB_TOKEN` nas env vars do painel Vercel
-- [ ] Adicionar `LINKEDIN_ACCESS_TOKEN` nas env vars do painel Vercel
-- [ ] Configurar DNS no HostGator: registro `A` apontando `pablostefan.com.br → 76.76.21.21`
-- [ ] Conectar repositório GitHub ao projeto Vercel (painel: pablo-stefan/portfolio-nextjs → Settings → Git)
-
----
-
-## 14. Regras para Agentes de IA
-
-### ✅ PODE fazer
-- Criar/editar arquivos dentro da estrutura da seção 3
-- Usar os componentes e tokens definidos na seção 4
-- Adicionar traduções em `messages/pt.json` **E** `messages/en.json` simultaneamente
-- Criar novos componentes em `components/nucleo/` seguindo o Núcleo
-
-### ❌ NÃO PODE fazer
+### Não pode fazer
 - Usar `yarn` ou `pnpm` — apenas **npm**
 - Criar Client Components (`"use client"`) sem necessidade real
-- Expor tokens com prefixo `NEXT_PUBLIC_` (exc. `NEXT_PUBLIC_APP_URL`)
+- Expor tokens com prefixo `NEXT_PUBLIC_` (exceto `NEXT_PUBLIC_APP_URL` e `NEXT_PUBLIC_ASSET_VERSION`)
 - Fazer requests ao LinkedIn no client-side
-- Usar bibliotecas de UI externas (shadcn, MUI, Chakra) — apenas Tailwind + componentes próprios
-- Alterar paleta de cores da seção 4 sem aprovação explícita
+- Adicionar bibliotecas de UI externas (shadcn, MUI, Chakra)
+- Alterar a paleta de cores da seção 4 sem aprovação explícita
 
 ### Convenções de Código
-- Componentes: **named export** (não default)
-- Props: interface TypeScript explícita sempre
-- Tailwind: ordem `layout > spacing > visual > interactive`
-- Animação: sempre respeitar `prefers-reduced-motion`
-- Strings de UI: sempre via `useTranslations()` do next-intl
-
-### Checklist antes de commitar
-- [ ] Sem `console.log` em produção
-- [ ] Todas as strings de UI em `messages/pt.json` e `messages/en.json`
-- [ ] `aria-label` em ícones standalone, `alt` em todas as imagens
-- [ ] Sem secrets hardcoded
+- Componentes: **named export** (exceto rotas/layouts especiais do Next.js)
+- Props: interface TypeScript explícita
+- Animações: sempre respeitar `prefers-reduced-motion`
+- Acessibilidade: único `<h1>`, `aria-label` em navegações/ícones, `alt` descritivo em imagens, `target="_blank" rel="noopener noreferrer"` em links externos
 
 ---
 
-## 15. Comandos Úteis
+## 10. Comandos Úteis
 
 ```bash
 npm install           # Instalar dependências
 npm run dev           # Dev local (http://localhost:3000)
 npm run build         # Build de produção
 npx tsc --noEmit      # Type-check
-npm run lint          # Lint
-vercel --prod         # Deploy (requer Vercel CLI)
+vercel --prod         # Deploy manual (requer Vercel CLI)
 ```
 
 ---
 
-## 16. LinkedIn Developer Setup
-
-1. Acessar [linkedin.com/developers](https://www.linkedin.com/developers/)
-2. Criar App com produto **"Sign In with LinkedIn using OpenID Connect"**
-3. OAuth 2.0 redirect URL: `https://pablostefan.com.br/api/auth/callback`
-4. Scope necessário: `r_basicprofile` (ou `profile` no OIDC)
-5. Salvar token em `LINKEDIN_ACCESS_TOKEN` no Vercel e `.env.local`
-
-> O token expira em 60 dias. Para produção, implementar refresh token flow.
-
----
-
-*Última atualização: Abril 2026*  
+*Última atualização: Dezembro 2026*
 *Mantido por: Pablo Stefan — pablo.stefan.dev@gmail.com*

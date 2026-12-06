@@ -1,10 +1,9 @@
 import site from '@/content/site.json';
 import profileData from '@/data/profile.json';
 import { fetchPortfolioProjects } from '@/lib/github';
-import { fetchEnrichedCertifications } from '@/lib/credly';
 import { fetchMediumPosts } from '@/lib/medium';
 import type { Locale } from '@/i18n';
-import type { Certification, FullProfile, MediumPost, Project } from '@/types';
+import type { FullProfile, MediumPost, Project } from '@/types';
 
 type Site = typeof site;
 type L = { pt: string; en: string };
@@ -35,10 +34,9 @@ export interface SiteContent {
     links?: { key: string; href: string }[];
   }>;
   projects: Project[];
-  certifications: Certification[];
   posts: MediumPost[];
   /** Which remote sources answered; the site renders without any of them. */
-  live: { github: boolean; credly: boolean; medium: boolean };
+  live: { github: boolean; medium: boolean };
 }
 
 const settle = async <T,>(p: Promise<T>, fallback: T): Promise<[T, boolean]> => {
@@ -48,12 +46,11 @@ const settle = async <T,>(p: Promise<T>, fallback: T): Promise<[T, boolean]> => 
 /**
  * Everything a page needs, in one call: editable texts from content/site.json,
  * career data from data/profile.json (LinkedIn export), and live data from
- * GitHub, Credly and Medium. Remote failures degrade to empty lists.
+ * GitHub and Medium. Remote failures degrade to empty lists.
  */
 export async function getSiteContent(locale: Locale): Promise<SiteContent> {
-  const [[projects, github], [certifications, credly], [posts, medium]] = await Promise.all([
+  const [[projects, github], [posts, medium]] = await Promise.all([
     settle(fetchPortfolioProjects(), [] as Project[]),
-    settle(fetchEnrichedCertifications(), [] as Certification[]),
     settle(fetchMediumPosts(), [] as MediumPost[]),
   ]);
 
@@ -61,7 +58,7 @@ export async function getSiteContent(locale: Locale): Promise<SiteContent> {
   const links = site.links as Record<string, string>;
 
   const chapters = site.chapters.map((c) => {
-    const ch = c as typeof c & { stats?: { value: string; label: L }[]; project?: string; links?: string[] };
+    const ch = c as typeof c & { stats?: { value: string; valueEn?: string; label: L }[]; project?: string; links?: string[] };
     return {
       id: ch.id,
       scene: ch.scene,
@@ -69,7 +66,14 @@ export async function getSiteContent(locale: Locale): Promise<SiteContent> {
       eyebrow: t(ch.eyebrow, locale),
       title: ch.title[locale] ?? ch.title.pt,
       body: t(ch.body, locale),
-      ...(ch.stats ? { stats: ch.stats.map((s) => ({ value: s.value, label: t(s.label, locale) })) } : {}),
+      ...(ch.stats
+        ? {
+            stats: ch.stats.map((s) => ({
+              value: locale === 'en' && s.valueEn ? s.valueEn : s.value,
+              label: t(s.label, locale),
+            })),
+          }
+        : {}),
       ...(ch.project ? { project: projects.find((p) => p.name.toLowerCase() === ch.project) } : {}),
       ...(ch.links ? { links: ch.links.filter((k) => links[k]).map((k) => ({ key: k, href: links[k] })) } : {}),
     };
@@ -84,8 +88,7 @@ export async function getSiteContent(locale: Locale): Promise<SiteContent> {
     },
     chapters,
     projects,
-    certifications,
     posts,
-    live: { github, credly, medium },
+    live: { github, medium },
   };
 }
