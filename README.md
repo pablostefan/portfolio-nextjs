@@ -1,49 +1,45 @@
 # pablostefan.com.br
 
-Personal portfolio — Software Architect · Flutter · XP Inc.
+Personal portfolio of **Pablo Stefan** (Mobile Software Architect · XP Inc.), built with Next.js 16 and a scroll-driven Three.js 3D scene (**Núcleo**).
 
 [![Banner do projeto](./public/readme-banner.png)](https://pablostefan.com.br)
 
 [![Live](https://img.shields.io/badge/live-pablostefan.com.br-FF5A1F?style=flat-square&logo=vercel&logoColor=white)](https://pablostefan.com.br)
 ![Next.js](https://img.shields.io/badge/Next.js-16.2-black?style=flat-square&logo=next.js)
-![React](https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 ---
 
 ## Overview
 
-Self-updating personal portfolio built with **Next.js 16 App Router**, featuring:
+A bilingual (**PT/EN**) portfolio that combines a fixed 3D WebGL stage with static/ISR content blocks sourced from JSON files, the GitHub API, and the Medium RSS feed.
 
-- **Núcleo** visual direction: 3D interface pieces (Three.js) that snap into a phone as you scroll, dark glass and chrome with an orange accent
-- **Bilingual** PT/EN via `next-intl`
-- **Auto-updating** data from GitHub API (ISR) and LinkedIn profile export
-- **Certifications** fetched from Credly
-- Fully **accessible** (WCAG 2.1 AA) and **responsive**
+- **Núcleo visual system**: 3D interface pieces assemble into a phone frame as you scroll, rendered on a dark glass/chrome stage with a single `#FF5A1F` accent.
+- **Bilingual routing**: `/pt` and `/en` via `next-intl` with locale detection in `proxy.ts`, localized `sitemap.xml`, `robots.txt`, and dynamic Open Graph images.
+- **Resilient data layer**: remote GitHub and Medium fetches use ISR (`revalidate = 3600`) and degrade gracefully to empty lists if offline.
 
-## Stack
+## Why Núcleo
 
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 16.2 (App Router, Turbopack) |
-| Language | TypeScript 5 |
-| Styles | Custom CSS (`app/globals.css`) + JSON theme tokens |
-| 3D | Three.js 0.170 |
-| i18n | next-intl 4 |
-| Fonts | Hanken Grotesk · IBM Plex Mono |
-| Deploy | Vercel |
+Instead of a template built on heavy UI kits or runtime CSS-in-JS libraries, this codebase keeps the stack intentionally small:
 
-## Getting Started
+- **Zero external UI libraries**: no shadcn, MUI, or Chakra — layout and motion are handled directly with `app/globals.css`, `IntersectionObserver`, and `requestAnimationFrame`.
+- **Direct Three.js engine**: `components/nucleo/engine.ts` runs WebGL directly (without React reconciler overhead) and handles `webglcontextlost` / `webglcontextrestored` recovery on mobile browsers.
+- **Single-file theme control**: colors, copy, and 3D physical material properties live in `content/site.json`, so visual tweaks do not require touching component code.
+
+## Status
+
+Actively maintained and live in production at **[pablostefan.com.br](https://pablostefan.com.br)** (Vercel `gru1`).
+
+## Quick Start
+
+Requires **Node.js 22.x** and **npm 10.x**.
 
 ```bash
-# Install dependencies
+git clone https://github.com/pablostefan/portfolio-nextjs.git
+cd portfolio-nextjs
 npm install
-
-# Copy env file and fill in your tokens
 cp .env.example .env.local
-
-# Start dev server
 npm run dev
 ```
 
@@ -52,109 +48,67 @@ Open [http://localhost:3000](http://localhost:3000).
 ### Environment Variables
 
 ```env
-# GitHub — increases rate limit (github.com/settings/tokens)
-GITHUB_TOKEN=ghp_xxxxx
+# GitHub — optional, increases API rate limit (github.com/settings/tokens)
+GITHUB_TOKEN=<your-github-token>
 
-# LinkedIn — server-side only, never expose to client
-LINKEDIN_ACCESS_TOKEN=AQV...
+# LinkedIn — server-side only for /api/linkedin, never expose to client
+LINKEDIN_ACCESS_TOKEN=<your-linkedin-token>
 
-# App URL for Open Graph
+# Public base URL for canonical metadata, sitemap, and Open Graph
 NEXT_PUBLIC_APP_URL=https://pablostefan.com.br
 ```
 
+### Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start dev server with Turbopack |
+| `npm run build` | Production build |
+| `npm run start` | Start production server |
+| `npx tsc --noEmit` | TypeScript type-check |
+| `npm run update-profile` | Parse LinkedIn PDF and polish text with AI |
+| `npm run update-certs` | Parse certification PDFs in `uploads/certs/` |
+
 ## Project Structure
 
-```
+```text
 app/
-├── [locale]/          # PT | EN routes
-│   ├── layout.tsx
-│   ├── page.tsx
-│   ├── not-found.tsx       # Núcleo 404
-│   └── opengraph-image.tsx # Link preview (1200×630)
+├── [locale]/              # PT | EN routes, metadata, OG image, 404
 ├── api/
-│   ├── github/        # ISR — GitHub repos
-│   └── linkedin/      # LinkedIn headline + photo
-├── apple-icon.tsx     # Apple touch icon (180×180)
-├── robots.ts          # /robots.txt
-└── sitemap.ts         # /sitemap.xml
+│   ├── github/            # GET /api/github (ISR)
+│   └── linkedin/          # GET /api/linkedin (server-side)
+├── apple-icon.tsx         # Apple touch icon (180×180 via BrandMark)
+├── robots.ts              # /robots.txt
+└── sitemap.ts             # /sitemap.xml (PT/EN alternates)
 
+components/nucleo/         # Stage · engine.ts · ScrollShell · Sections · EasterEggs · BrandMark
+content/site.json          # Chapter copy PT/EN, links, theme tokens, 3D materials
+data/profile.json          # Career, apps, education, recommendations, highlights
 public/
-├── icon.svg           # Núcleo vector favicon (cache-busted per deploy)
-└── favicon.ico        # Fallback favicon (cache-busted per deploy)
-
-components/nucleo/     # Stage (3D canvas) · engine.ts (Three.js) · ScrollShell · Sections · EasterEggs · BrandMark
-
-content/site.json      # Chapter copy PT/EN, links, theme tokens and 3D materials
-
-data/
-├── profile.json       # About + Experience (bilingual, manual/auto-updated)
-└── certifications.json
-
-messages/
-├── pt.json
-└── en.json
-
-scripts/
-├── parse-linkedin-pdf.js    # Parses LinkedIn PDF export → profile.json
-├── enhance-profile-ai.js    # AI-polishes profile text
-└── parse-cert-pdfs.js       # Parses certification PDFs → certifications.json
+├── icon.svg               # Adaptive vector favicon (cache-busted per deploy)
+├── favicon.ico            # Fallback favicon (cache-busted per deploy)
+└── projects/              # App store cover images (900×900)
+scripts/                   # LinkedIn/cert PDF parsers and AI enrichment
 ```
+
+## Cache & Deployment
+
+Every push to `main` deploys automatically to Vercel via GitHub Actions (`.github/workflows/deploy.yml`).
+
+- `next.config.ts` generates `NEXT_PUBLIC_ASSET_VERSION` from the deploy commit SHA and appends `?v=<hash>` to favicon URLs so browsers fetch updated icons without manual cache clearing.
+- Unhashed public assets (`/icon.svg`, `/favicon.ico`, `/apple-icon`, `/projects/:path*`) are served with `Cache-Control: public, max-age=0, must-revalidate`.
 
 ## Updating Profile Data
 
 ```bash
-# Full update (LinkedIn PDF → profile.json → AI polish)
-npm run update-profile
-
-# Steps individually
-npm run update-profile:pdf   # parse LinkedIn export PDF
-npm run update-profile:ai    # polish text with AI
-
-# Update certifications from PDFs in uploads/certs/
-npm run update-certs
+npm run update-profile            # LinkedIn PDF → data/profile.json + AI polish
+npm run update-profile:pdf        # Parse LinkedIn PDF only
+npm run update-profile:linkedin   # Parse LinkedIn CSV export (.zip)
+npm run update-certs              # Parse PDFs in uploads/certs/ → data/certifications.json
 ```
 
-Place your LinkedIn Data Export PDF in `uploads/linkedin/` before running.
-
-## Scripts
-
-| Command | Description |
-|---|---|
-| `npm run dev` | Dev server with Turbopack |
-| `npm run build` | Production build |
-| `npm run start` | Start production server |
-| `npx tsc --noEmit` | Type-check |
-| `npm run lint` | Lint |
-
-## Design System — Núcleo
-
-Dark single theme. Tokens live in `content/site.json` → `theme` and are injected as CSS variables; 3D materials are in `theme.scene`.
-
-| Token | Value |
-|---|---|
-| `--bg` | `#0A0C10` |
-| `--ink` | `#ECEBE6` |
-| `--muted` | `#8A93A1` |
-| `--line` | `#2A2F38` |
-| `--accent` | `#FF5A1F` (orange) |
-
-Type: Hanken Grotesk 300/400/500 (display and body) and IBM Plex Mono (labels). Favicon, Apple icon, link preview and the 404 page use the same pieces-into-a-phone motif. Reference prototype: `docs/design/cinematico/1-nucleo.html`.
-
-## Deployment
-
-The project auto-deploys to Vercel on every push to `main` via GitHub Actions.
-
-```bash
-# Manual deploy
-vercel --prod
-```
+See [docs/COMO-ATUALIZAR-PERFIL.md](docs/COMO-ATUALIZAR-PERFIL.md) for the full automated GitHub Actions workflow.
 
 ## License
 
-MIT — feel free to use this as a base for your own portfolio.
-
----
-
-<div align="center">
-  Made by <a href="https://pablostefan.com.br">Pablo Stefan</a> · <a href="https://linkedin.com/in/pablosgpereira">LinkedIn</a> · <a href="https://medium.com/@pablo.stefan">Medium</a>
-</div>
+[MIT](LICENSE) — made by [Pablo Stefan](https://pablostefan.com.br).
