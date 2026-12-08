@@ -14,7 +14,7 @@ const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400'], variable: '--f
 const theme = site.theme;
 
 /** Theme tokens come from content/site.json so colors live in one place. */
-const themeCss = `:root{--bg:${theme.bg};--ink:${theme.ink};--muted:${theme.muted};--line:${theme.line};--accent:${theme.accent};--onaccent:${theme.onaccent}}`;
+const themeCss = `:root{--bg:${theme.bg};--ink:${theme.ink};--muted:${theme.muted};--line:${theme.line};--accent:${theme.accent};--onaccent:${theme.onaccent};--gold:${theme.scene.gold}}`;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
