@@ -229,6 +229,7 @@ details[open] > summary::before { content: '− ' }
   .index, .progress, .scrollhint { display: none }
   .ch .body { margin-top: 14px; font-size: 15px }
   .stats, .links { margin-top: 18px }
+  .ch .code { display: none }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -324,8 +325,9 @@ kbd { font: inherit; opacity: .5; margin-left: 6px }
 .steps > li > div { min-width: 0 }
 .steps .code { max-width: min(640px, 100%) }
 
-@media (max-width: 1080px) { .feats { grid-template-columns: repeat(2, 1fr) } }
-@media (max-aspect-ratio: 9/10) { .ch .code { display: none } }
+@media (max-width: 1080px) { .feats { grid-template-columns: repeat(2, 1fr) } .shots { margin-right: -7vw; padding-right: 7vw } }
+@media (max-width: 900px) { .shots { margin-right: -22px; padding-right: 22px } }
+@media (max-aspect-ratio: 9/10) { .ch .code, .ch .mx-back { display: none } }
 @media (max-width: 760px) {
   .feats { grid-template-columns: 1fr }
   .steps > li { grid-template-columns: minmax(0, 1fr); gap: 10px }

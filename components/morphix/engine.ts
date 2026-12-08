@@ -42,11 +42,11 @@ function layout(aspect: number) {
   const camZ = 14;
   const visH = 2 * camZ * tan, visW = visH * aspect;
   const sc = stacked
-    ? Math.min((visW * 0.92) / BLOCK_W, (visH * 0.4) / BLOCK_H)
+    ? Math.min((visW * 0.92) / BLOCK_W, (visH * (aspect < 0.6 ? 0.33 : 0.4)) / BLOCK_H)
     : Math.min((visW * 0.34) / BLOCK_W, (visH * 0.7) / BLOCK_H);
   return {
     stacked, camZ, sc, visW, visH,
-    y: stacked ? visH * (0.5 - 0.27) : 0,
+    y: stacked ? visH * (0.5 - (aspect < 0.6 ? 0.25 : 0.27)) : 0,
     x: stacked ? 0 : Math.min(visW * 0.315, visW / 2 - (BLOCK_W * sc) / 2 - 0.3),
     // loose parts stay on the right of the copy (wide) or in the top band (stacked)
     awayX: (u: number) => (stacked ? (u - 0.5) * visW * 0.9 : lerp(visW * 0.13 + 1.5, visW / 2 + 1, u)),
@@ -353,8 +353,8 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
     const sep = ss(3.55, 4, s);
 
     // layout
-    rig.position.set(L.x, L.y + (L.stacked ? sep * L.camZ * 0.03 : 0), 0);
-    rig.scale.setScalar(L.sc * (1 - sep * 0.08));
+    rig.position.set(L.x, L.y + (L.stacked ? sep * L.camZ * 0.085 : 0), 0);
+    rig.scale.setScalar(L.sc * (1 - sep * (L.stacked ? 0.22 : 0.12)));
     rig.rotation.y = -0.34 * w0 + 0.16 * w3 + 0.1 * (1 - w1) * Math.sin(t * 0.4) + mouse.x * 0.3;
     rig.rotation.x = 0.05 * w0 - 0.04 * w3 + mouse.y * 0.18;
 
@@ -362,8 +362,9 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
     const cs = Math.max(0.001, 1 - w1);
     baseCard.scale.setScalar(cs); headCard.scale.setScalar(cs);
     const baseZ = -0.5 * ss(3.2, 3.5, s);
-    baseCard.position.set(-0.55 * sep, 0.42 * sep, baseZ);
-    headCard.position.set(0.55 * sep, -0.42 * sep, 0);
+    const dx = L.stacked ? 0.55 : 0.34;
+    baseCard.position.set(-dx * sep, 0.42 * sep, baseZ);
+    headCard.position.set(dx * sep, -0.42 * sep, 0);
     baseCard.rotation.set(0, 0.32 * sep, 0);
     headCard.rotation.set(0, -0.32 * sep, 0);
     headCard.position.z = 0.35 * sep;
@@ -437,9 +438,10 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
       const ang = o.a + t * o.sp;
       const ox = Math.cos(ang) * o.rad * (L.stacked ? Math.min(1, L.visW / 8) : 1);
       const px = L.x + (L.stacked || ox > 0 ? ox : ox * 0.2);
-      const home = new THREE.Vector3(px, L.y + o.y * (L.stacked ? 0.55 : 0.9) + Math.sin(t * 0.8 + o.ph) * 0.3, Math.sin(ang) * o.rad * 0.6 - 2);
+      const bandY = L.stacked ? L.y + 0.5 + (o.y / 5.5) * 1.1 : L.y + o.y * 0.9;
+      const home = new THREE.Vector3(px, bandY + Math.sin(t * 0.8 + o.ph) * 0.25, Math.sin(ang) * o.rad * 0.6 - 2);
       const k = (w0 * 0.9 + w3 * 0.3 + ss(3.4, 4, s)) * 0.9;
-      const away = new THREE.Vector3(L.awayX(o.away.x), o.away.y, o.away.z);
+      const away = new THREE.Vector3(L.awayX(o.away.x), L.stacked ? L.y + 0.5 + (o.away.y / 4.5) * 1.3 : o.away.y, o.away.z);
       o.m.position.copy(away).lerp(home, clamp(k));
       o.m.position.y += Math.sin(t * 0.9 + o.ph) * 0.4 * (1 - clamp(k));
       o.m.rotation.set(t * 0.4 + o.ph, t * 0.3 + i, o.ph);

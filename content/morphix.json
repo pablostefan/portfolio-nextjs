@@ -61,11 +61,13 @@
       "title": {
         "pt": [
           "Uma anotação.",
-          "As stories *saem* sozinhas."
+          "Stories",
+          "*de graça*."
         ],
         "en": [
           "One annotation.",
-          "The stories *write* themselves."
+          "Stories",
+          "*for free*."
         ]
       },
       "body": {
@@ -86,12 +88,14 @@
       },
       "title": {
         "pt": [
-          "A diferença medida",
-          "no *componente*."
+          "A diferença,",
+          "medida no",
+          "*componente*."
         ],
         "en": [
-          "The difference, measured",
-          "on the *component*."
+          "The difference,",
+          "measured on the",
+          "*component*."
         ]
       },
       "body": {

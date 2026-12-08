@@ -94,7 +94,7 @@ export async function MxChapter({ locale, i }: { locale: Locale; i: number }) {
             {c.links.map((k, j) => (
               <a key={k} className={j === 0 ? 'p' : undefined} href={links[k]} {...ext}>{tr(`links.${k}`)} ↗</a>
             ))}
-            {i === lastIdx && <a href={`/${locale}`}>{tr('cta.portfolio')}</a>}
+            {i === lastIdx && <a className="mx-back" href={`/${locale}`}>{tr('cta.portfolio')}</a>}
           </p>
         )}
       </div>
