@@ -19,7 +19,7 @@ export function CopyButton({ text, label, done }: CopyButtonProps) {
     } catch { /* clipboard blocked: nothing to confirm */ }
   };
   return (
-    <button type="button" className="copy mono" onClick={copy} aria-live="polite">
+    <button type="button" className="code-copy mono" onClick={copy} aria-live="polite">
       {ok ? `✓ ${done}` : label}
     </button>
   );

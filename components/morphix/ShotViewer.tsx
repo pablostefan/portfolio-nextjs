@@ -43,6 +43,7 @@ export function ShotViewer({ shots, ariaLabel, open, openHref }: ShotViewerProps
 
   return (
     <div className="viewer" ref={root}>
+      <div className="viewer-side">
       <div className="viewer-list" role="tablist" aria-label={ariaLabel} aria-orientation="vertical" onKeyDown={onKey}>
         {shots.map((s, n) => (
           <button
@@ -61,6 +62,8 @@ export function ShotViewer({ shots, ariaLabel, open, openHref }: ShotViewerProps
             <em>{s.desc}</em>
           </button>
         ))}
+      </div>
+      <a className="viewer-open mono" href={openHref} target="_blank" rel="noopener noreferrer">{open} ↗</a>
       </div>
       <div className="viewer-stage" id="shot-panel" role="tabpanel" aria-labelledby={`shot-tab-${i}`}>
         <div className="viewer-bar mono" aria-hidden="true">

@@ -251,8 +251,8 @@ details[open] > summary::before { content: '− ' }
 .code-file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0 }
 .code-file::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 10px }
 .code-meta { display: inline-flex; align-items: center; gap: 12px; flex: none }
-.copy { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--muted); background: none; border: 1px solid var(--line); padding: 4px 9px; cursor: pointer; transition: color .3s, border-color .3s }
-.copy:hover { color: var(--ink); border-color: var(--muted) }
+.code-copy { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--muted); background: none; border: 1px solid var(--line); padding: 4px 9px; cursor: pointer; transition: color .3s, border-color .3s }
+.code-copy:hover { color: var(--ink); border-color: var(--muted) }
 .code pre { padding: 12px 0; font-size: 12px; line-height: 1.65; overflow-x: auto; color: var(--ink); counter-reset: ln; text-transform: none; letter-spacing: 0 }
 .code pre code { display: block; width: max-content; min-width: 100% }
 .ln { display: block; padding: 0 18px 0 0; counter-increment: ln; white-space: pre }
@@ -266,9 +266,12 @@ details[open] > summary::before { content: '− ' }
 .code-out li:nth-child(2) { animation-delay: .06s } .code-out li:nth-child(3) { animation-delay: .12s } .code-out li:nth-child(4) { animation-delay: .18s } .code-out li:nth-child(5) { animation-delay: .24s } .code-out li:nth-child(6) { animation-delay: .3s; border-color: var(--accent) }
 @keyframes pop { from { opacity: 0; transform: translateY(6px) } }
 
-.viewer { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: 40px; margin-top: 56px; align-items: start }
-.viewer-list { display: flex; flex-direction: column; border-top: 1px solid var(--line) }
-.viewer-tab { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 34px 1fr; column-gap: 8px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); position: relative; color: var(--muted); transition: color .4s }
+.viewer { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: 40px; margin-top: 56px; align-items: stretch }
+.viewer-side { display: flex; flex-direction: column; min-width: 0 }
+.viewer-list { flex: 1; display: flex; flex-direction: column; border-top: 1px solid var(--line) }
+.viewer-open { display: block; padding: 18px 0 0; color: var(--muted); text-decoration: none; border-top: 1px solid var(--line); transition: color .3s }
+.viewer-open:hover { color: var(--ink) }
+.viewer-tab { all: unset; box-sizing: border-box; cursor: pointer; flex: 1 1 auto; display: grid; grid-template-columns: 34px 1fr; column-gap: 8px; align-items: baseline; align-content: center; padding: 18px 0; border-bottom: 1px solid var(--line); position: relative; color: var(--muted); transition: color .4s }
 .viewer-tab:hover { color: var(--ink) }
 .viewer-tab:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px }
 .viewer-tab .mono { color: var(--muted) }
@@ -287,7 +290,7 @@ details[open] > summary::before { content: '− ' }
 .viewer-frame { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--line); background: #0B0B0D; overflow: hidden; box-shadow: 0 40px 80px -40px color-mix(in srgb, var(--accent) 35%, transparent) }
 .viewer-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.025); transition: opacity .7s var(--ease), transform 1.2s var(--ease) }
 .viewer-frame img.on { opacity: 1; transform: none }
-.viewer-cap { margin-top: 14px; text-align: right }
+.viewer-cap { display: none }
 .viewer-cap a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color .3s, border-color .3s }
 .viewer-cap a:hover { color: var(--ink); border-color: var(--ink) }
 @media (max-width: 900px) {
@@ -300,6 +303,8 @@ details[open] > summary::before { content: '− ' }
   .viewer-tab.on { border-color: var(--accent) }
   .viewer-tab i { display: none }
   .viewer-stage { display: flex; flex-direction: column }
+  .viewer-open { display: none }
+  .viewer-cap { display: block; margin-top: 14px; text-align: right }
 }
 
 .mx-studio { margin-top: 56px; --sb: #0D1015; --b-bg: #cfd3da; --b-ink: #0A0C10; --b-line: #8A93A1 }
