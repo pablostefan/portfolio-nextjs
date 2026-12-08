@@ -10,7 +10,8 @@
   },
   "chapter": {
     "index_label": "Índice da página",
-    "scroll_hint": "Role para montar"
+    "scroll_hint": "Role para montar",
+    "morphix_page": "Ver a página do Morphix"
   },
   "index": {
     "work": "Apps",
@@ -40,7 +41,8 @@
   "open_source": {
     "eyebrow": "Código aberto",
     "stars": "estrelas",
-    "view_all": "Ver tudo no GitHub"
+    "view_all": "Ver tudo no GitHub",
+    "page": "Página do produto"
   },
   "words": {
     "eyebrow": "Recomendações",
@@ -77,5 +79,81 @@
     "title_b": "perdida",
     "body": "Essa página se soltou do sistema, ou nunca existiu.",
     "back": "Voltar ao início"
+  },
+  "morphix": {
+    "nav": {
+      "portfolio": "Portfólio",
+      "studio": "Studio",
+      "features": "Recursos",
+      "install": "Instalar",
+      "label": "Principal"
+    },
+    "index": {
+      "studio": "Studio",
+      "gallery": "Galeria",
+      "features": "Recursos",
+      "install": "Instalar"
+    },
+    "scroll_hint": "Role para comparar",
+    "links": {
+      "demo": "Ver demo ao vivo",
+      "github": "Código no GitHub",
+      "studio": "Abrir o Studio",
+      "release": "Releases",
+      "docs": "Docs de CI"
+    },
+    "studio": {
+      "eyebrow": "Studio",
+      "hint": "Arraste a cortina ou use as teclas 1 a 5.",
+      "modes": {
+        "side": "Lado a lado",
+        "swipe": "Cortina",
+        "diff": "Diff",
+        "blink": "Alternar A/B",
+        "onion": "Sobreposição"
+      },
+      "theme": {
+        "light": "Claro",
+        "dark": "Escuro"
+      },
+      "base": "Base",
+      "head": "Head",
+      "mode_label": "Modo de comparação",
+      "theme_label": "Tema do componente",
+      "story_label": "Story",
+      "stories": {
+        "primary": "Primary",
+        "secondary": "Secondary",
+        "danger": "Danger",
+        "loading": "Loading",
+        "disabled": "Disabled"
+      },
+      "button": "Continuar",
+      "changed": "{pct} do componente mudou",
+      "unchanged": "Sem alterações visuais",
+      "reviewed": "Marcar como revisado",
+      "approve": "Aprovar mudanças",
+      "approved": "Aprovado",
+      "opacity": "Opacidade",
+      "note": "Demo ilustrativa com os números reais do catálogo de exemplo.",
+      "open": "Abrir o Studio de verdade"
+    },
+    "gallery": {
+      "eyebrow": "Galeria",
+      "swipe": "Arraste para ver mais"
+    },
+    "features": {
+      "eyebrow": "Recursos"
+    },
+    "install": {
+      "eyebrow": "Instalar"
+    },
+    "footer": {
+      "license": "Código aberto · MIT",
+      "back": "Voltar ao portfólio"
+    },
+    "cta": {
+      "portfolio": "Voltar ao portfólio"
+    }
   }
 }

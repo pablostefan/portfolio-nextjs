@@ -1,0 +1,427 @@
+{
+  "$comment": "Página de produto do Morphix (/[locale]/morphix). Textos PT/EN, links e listas. A cena 3D é components/morphix/engine.ts.",
+  "meta": {
+    "title": {
+      "pt": "Morphix · Revisão visual de PRs em Flutter",
+      "en": "Morphix · Visual PR review for Flutter"
+    },
+    "description": {
+      "pt": "Morphix mostra, em cada pull request, como cada componente Flutter era e como ficou: pixel diff por componente em claro e escuro, Studio com seis modos de comparação e um Review Gate antes do merge. Código aberto, MIT.",
+      "en": "Morphix shows, on every pull request, how each Flutter component looked before and after: per-component pixel diff in light and dark, a Studio with six compare modes and a Review Gate before merge. Open source, MIT."
+    }
+  },
+  "version": "v0.5.0",
+  "links": {
+    "github": "https://github.com/pablostefan/morphix",
+    "studio": "https://pablostefan.github.io/morphix/",
+    "demo": "https://pablostefan.github.io/morphix/?compare=1&component=ds_button&story=primary&base=main&head=feat-demo-ds-button-refresh&pr=5&repo=pablostefan/morphix",
+    "release": "https://github.com/pablostefan/morphix/releases",
+    "ci": "https://github.com/pablostefan/morphix/blob/main/docs/ci.md"
+  },
+  "chapters": [
+    {
+      "id": "inicio",
+      "index": {
+        "pt": "Morphix",
+        "en": "Morphix"
+      },
+      "eyebrow": {
+        "pt": "Código aberto · Flutter",
+        "en": "Open source · Flutter"
+      },
+      "title": {
+        "pt": [
+          "Revise a tela,",
+          "não só o *código*."
+        ],
+        "en": [
+          "Review the screen,",
+          "not just the *code*."
+        ]
+      },
+      "body": {
+        "pt": "Em cada pull request, o **Morphix** mostra como cada componente Flutter era e como ficou. Engenharia, design e produto olham o mesmo pixel antes do merge.",
+        "en": "On every pull request, **Morphix** shows how each Flutter component looked before and how it looks now. Engineering, design and product look at the same pixel before the merge."
+      },
+      "links": [
+        "demo",
+        "github"
+      ]
+    },
+    {
+      "id": "anotacao",
+      "index": {
+        "pt": "Anotação",
+        "en": "Annotation"
+      },
+      "eyebrow": {
+        "pt": "@Morphix",
+        "en": "@Morphix"
+      },
+      "title": {
+        "pt": [
+          "Uma anotação.",
+          "As stories *saem* sozinhas."
+        ],
+        "en": [
+          "One annotation.",
+          "The stories *write* themselves."
+        ]
+      },
+      "body": {
+        "pt": "Coloque **@Morphix** na classe do widget. O construtor vira uma story por valor do enum, uma por **bool**, **Disabled** para callbacks nulos e um **Playground** com knobs. Sem build_runner.",
+        "en": "Put **@Morphix** on the widget class. The constructor becomes one story per enum value, one per **bool**, **Disabled** for nullable callbacks and a **Playground** with knobs. No build_runner."
+      },
+      "code": "@Morphix(args: {'label': 'Continuar'})\nclass DsButton extends StatelessWidget {\n  const DsButton({\n    required this.label,\n    required this.onPressed,\n    this.variant = DsButtonVariant.primary,\n    this.isLoading = false,\n  });\n}"
+    },
+    {
+      "id": "pixel",
+      "index": {
+        "pt": "Pixel diff",
+        "en": "Pixel diff"
+      },
+      "eyebrow": {
+        "pt": "Diff por componente",
+        "en": "Per-component diff"
+      },
+      "title": {
+        "pt": [
+          "A diferença medida",
+          "no *componente*."
+        ],
+        "en": [
+          "The difference, measured",
+          "on the *component*."
+        ]
+      },
+      "body": {
+        "pt": "O CI captura Base e Head em tema claro e escuro, encontra a caixa do widget e compara só ali. Um botão que mudou inteiro aparece como mudou: não como 1% de uma tela vazia.",
+        "en": "CI captures Base and Head in light and dark, finds the widget's box and compares only there. A button that changed completely shows up as changed, not as 1% of an empty screen."
+      },
+      "stats": [
+        {
+          "value": "76,4%",
+          "valueEn": "76.4%",
+          "label": {
+            "pt": "do componente",
+            "en": "of the component"
+          }
+        },
+        {
+          "value": "1,18%",
+          "valueEn": "1.18%",
+          "label": {
+            "pt": "da tela inteira",
+            "en": "of the whole screen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "revisao",
+      "index": {
+        "pt": "Review Gate",
+        "en": "Review Gate"
+      },
+      "eyebrow": {
+        "pt": "Antes do merge",
+        "en": "Before the merge"
+      },
+      "title": {
+        "pt": [
+          "Nenhum merge",
+          "*sem olhar*."
+        ],
+        "en": [
+          "No merge",
+          "*unseen*."
+        ]
+      },
+      "body": {
+        "pt": "Cada PR ganha um comentário com o link do Studio e um Check Run. Quem revisa aprova com **/morphix approve** ou com uma label, e o preview some quando a PR fecha.",
+        "en": "Every PR gets a comment with the Studio link and a Check Run. Reviewers approve with **/morphix approve** or a label, and the preview is cleaned up when the PR closes."
+      },
+      "stats": [
+        {
+          "value": "US$ 6.240",
+          "valueEn": "US$ 6,240",
+          "label": {
+            "pt": "por ano em licenças",
+            "en": "a year in licenses"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "pt": "CIs: GitHub, Azure, GitLab",
+            "en": "CIs: GitHub, Azure, GitLab"
+          }
+        }
+      ]
+    },
+    {
+      "id": "comece",
+      "index": {
+        "pt": "Comece",
+        "en": "Start"
+      },
+      "eyebrow": {
+        "pt": "MIT · v0.5.0",
+        "en": "MIT · v0.5.0"
+      },
+      "title": {
+        "pt": [
+          "Abra uma PR.",
+          "O resto *aparece*."
+        ],
+        "en": [
+          "Open a PR.",
+          "The rest *shows up*."
+        ]
+      },
+      "body": {
+        "pt": "O Morphix roda na CI do seu time e publica os previews no gh-pages, num bucket ou como artifact. Sem serviço pago e sem servidor para manter.",
+        "en": "Morphix runs on your team's CI and publishes previews to gh-pages, a bucket or a build artifact. No paid service and no server to keep running."
+      },
+      "links": [
+        "github",
+        "studio"
+      ]
+    }
+  ],
+  "studio": {
+    "title": {
+      "pt": "Compare *do seu jeito*.",
+      "en": "Compare *your way*."
+    },
+    "lead": {
+      "pt": "É assim que o Studio mostra Base e Head. Teste aqui: troque o modo, o tema e a story, ou use as teclas 1 a 5.",
+      "en": "This is how the Studio shows Base and Head. Try it: switch mode, theme and story, or press keys 1 to 5."
+    }
+  },
+  "gallery": {
+    "title": {
+      "pt": "O Studio, *de verdade*.",
+      "en": "The Studio, *for real*."
+    },
+    "lead": {
+      "pt": "Capturas do Morphix Studio rodando o catálogo de exemplo do repositório.",
+      "en": "Screenshots of Morphix Studio running the repository's example catalog."
+    },
+    "items": [
+      {
+        "src": "/morphix/studio-side.webp",
+        "w": 1920,
+        "h": 1200,
+        "label": {
+          "pt": "Lado a lado",
+          "en": "Side by side"
+        },
+        "alt": {
+          "pt": "Morphix Studio comparando o DsButton da branch main com o da branch feat/button-refresh lado a lado",
+          "en": "Morphix Studio comparing DsButton from main and from feat/button-refresh side by side"
+        }
+      },
+      {
+        "src": "/morphix/studio-swipe.webp",
+        "w": 1920,
+        "h": 1200,
+        "label": {
+          "pt": "Cortina",
+          "en": "Swipe"
+        },
+        "alt": {
+          "pt": "Modo cortina: um divisor arrastável mostra metade do botão antigo e metade do novo",
+          "en": "Swipe mode: a draggable divider shows half of the old button and half of the new one"
+        }
+      },
+      {
+        "src": "/morphix/studio-diff.webp",
+        "w": 1920,
+        "h": 1200,
+        "label": {
+          "pt": "Live diff",
+          "en": "Live diff"
+        },
+        "alt": {
+          "pt": "Modo diff ao vivo: as áreas que mudaram aparecem coloridas sobre fundo preto",
+          "en": "Live diff mode: changed areas show in colour over a black background"
+        }
+      },
+      {
+        "src": "/morphix/studio-playground.webp",
+        "w": 1920,
+        "h": 1200,
+        "label": {
+          "pt": "Playground e knobs",
+          "en": "Playground and knobs"
+        },
+        "alt": {
+          "pt": "Story Playground em tema escuro com o painel de knobs para label, variante, loading e disabled",
+          "en": "Playground story in dark theme with the knobs panel for label, variant, loading and disabled"
+        }
+      },
+      {
+        "src": "/morphix/studio-catalog.webp",
+        "w": 1920,
+        "h": 1200,
+        "label": {
+          "pt": "Catálogo",
+          "en": "Catalog"
+        },
+        "alt": {
+          "pt": "Modo catálogo do Studio mostrando um único build com os knobs do componente",
+          "en": "Studio catalog mode showing a single build with the component knobs"
+        }
+      }
+    ]
+  },
+  "features": {
+    "title": {
+      "pt": "O que vem *junto*.",
+      "en": "What comes *with it*."
+    },
+    "items": [
+      {
+        "k": "build_runner",
+        "title": {
+          "pt": "Zero build_runner",
+          "en": "Zero build_runner"
+        },
+        "body": {
+          "pt": "Um CLI em Dart puro gera catálogo e manifesto em segundos: dart run morphix generate.",
+          "en": "A pure Dart CLI generates the catalog and manifest in seconds: dart run morphix generate."
+        }
+      },
+      {
+        "k": "themes",
+        "title": {
+          "pt": "Claro e escuro",
+          "en": "Light and dark"
+        },
+        "body": {
+          "pt": "Cada tema do morphix.yaml ganha sua captura, seu heatmap e seu percentual.",
+          "en": "Each theme in morphix.yaml gets its own capture, heatmap and percentage."
+        }
+      },
+      {
+        "k": "brands",
+        "title": {
+          "pt": "Várias marcas",
+          "en": "Multi-brand"
+        },
+        "body": {
+          "pt": "MorphixThemePreset troca a marca no catálogo local e no Studio, sincronizado.",
+          "en": "MorphixThemePreset switches brand in the local catalog and in Studio, in sync."
+        }
+      },
+      {
+        "k": "knobs",
+        "title": {
+          "pt": "Knobs ao vivo",
+          "en": "Live knobs"
+        },
+        "body": {
+          "pt": "Base e Head recebem cada mudança por postMessage, sem recarregar o Flutter Web.",
+          "en": "Base and Head get every change over postMessage, without reloading Flutter Web."
+        }
+      },
+      {
+        "k": "figma",
+        "title": {
+          "pt": "Figma do lado",
+          "en": "Figma alongside"
+        },
+        "body": {
+          "pt": "figmaUrl na anotação abre a spec do componente no inspetor do Studio.",
+          "en": "figmaUrl on the annotation opens the component spec in the Studio inspector."
+        }
+      },
+      {
+        "k": "ci",
+        "title": {
+          "pt": "Qualquer CI",
+          "en": "Any CI"
+        },
+        "body": {
+          "pt": "dart run morphix ci roda a pipeline inteira: GitHub Action, Azure Pipelines ou GitLab CI.",
+          "en": "dart run morphix ci runs the whole pipeline: GitHub Action, Azure Pipelines or GitLab CI."
+        }
+      },
+      {
+        "k": "previews",
+        "title": {
+          "pt": "Previews onde quiser",
+          "en": "Previews anywhere"
+        },
+        "body": {
+          "pt": "gh-pages, bucket (S3, R2, Azure Blob, GCS) ou artifact da execução.",
+          "en": "gh-pages, a bucket (S3, R2, Azure Blob, GCS) or a run artifact."
+        }
+      },
+      {
+        "k": "doctor",
+        "title": {
+          "pt": "morphix doctor",
+          "en": "morphix doctor"
+        },
+        "body": {
+          "pt": "Confere config, build web, CI e destino dos previews. Cada erro tem um código MX e a correção.",
+          "en": "Checks config, web build, CI and preview destination. Every error has an MX code and its fix."
+        }
+      },
+      {
+        "k": "forks",
+        "title": {
+          "pt": "Forks seguros",
+          "en": "Safe forks"
+        },
+        "body": {
+          "pt": "PRs de fork são compiladas, mas nunca publicadas e nunca recebem segredos.",
+          "en": "Fork PRs are built but never published and never get secrets."
+        }
+      }
+    ]
+  },
+  "setup": {
+    "title": {
+      "pt": "Três passos até a *primeira PR*.",
+      "en": "Three steps to the *first PR*."
+    },
+    "steps": [
+      {
+        "title": {
+          "pt": "Adicione as dependências",
+          "en": "Add the dependencies"
+        },
+        "body": {
+          "pt": "As anotações vão no design system (Dart puro). O SDK vai no app de catálogo.",
+          "en": "Annotations go in the design system (pure Dart). The SDK goes in the catalog app."
+        },
+        "code": "dependencies:\n  morphix_annotations:\n    git:\n      url: https://github.com/pablostefan/morphix.git\n      path: packages/morphix_annotations"
+      },
+      {
+        "title": {
+          "pt": "Anote o widget",
+          "en": "Annotate the widget"
+        },
+        "body": {
+          "pt": "Id, título, categoria e descrição vêm do nome da classe, da pasta e do comentário ///.",
+          "en": "Id, title, category and description come from the class name, the folder and the /// comment."
+        },
+        "code": "/// Botão de ação principal.\n@Morphix(figmaUrl: 'https://figma.com/…')\nclass DsButton extends StatelessWidget {"
+      },
+      {
+        "title": {
+          "pt": "Gere a CI e confira",
+          "en": "Generate the CI and check it"
+        },
+        "body": {
+          "pt": "O init detecta GitHub, Azure ou GitLab. No GitHub, é uma linha.",
+          "en": "init detects GitHub, Azure or GitLab. On GitHub it is one line."
+        },
+        "code": "dart run morphix init --with-example\ndart run morphix doctor\n\n# .github/workflows/morphix.yml\n- uses: pablostefan/morphix@main"
+      }
+    ]
+  }
+}

@@ -92,7 +92,11 @@ export async function Chapter({ content, i }: Props & { i: number }) {
         {c.project?.html_url && (
           <p className="links mono">
             <a href={c.project.html_url} {...ext}>{c.project.name} ↗</a>
+            {c.id === 'diferenca' && <a className="p" href={`/${content.locale}/morphix`}>{tr('chapter.morphix_page')} →</a>}
           </p>
+        )}
+        {!c.project?.html_url && c.id === 'diferenca' && (
+          <p className="links mono"><a className="p" href={`/${content.locale}/morphix`}>{tr('chapter.morphix_page')} →</a></p>
         )}
         {c.links && (
           <p className="links mono">
@@ -245,15 +249,19 @@ export async function OpenSource({ content }: Props) {
       <div className="lbl mono"><b>✦</b><span>{tr('open_source.eyebrow')}</span></div>
       <h2 className="sec" id="codigo-t"><Inline text={pick(site.sections.openSource.title, locale)} /></h2>
       <ul className="rows">
-        {rows.map((r) => (
-          <li key={r.key}>
-            <a href={r.href} {...ext}>
-              <span className="n">{r.name}</span>
-              <span className="d">{r.desc}</span>
-              <span className="m mono">{r.meta} ↗</span>
-            </a>
-          </li>
-        ))}
+        {rows.map((r) => {
+          // Morphix has its own product page on this site.
+          const own = r.name.toLowerCase() === 'morphix';
+          return (
+            <li key={r.key}>
+              <a href={own ? `/${locale}/morphix` : r.href} {...(own ? {} : ext)}>
+                <span className="n">{r.name}</span>
+                <span className="d">{r.desc}</span>
+                <span className="m mono">{own ? `${tr('open_source.page')} →` : `${r.meta} ↗`}</span>
+              </a>
+            </li>
+          );
+        })}
       </ul>
       <p className="links mono"><a href={site.links.github} {...ext}>{tr('open_source.view_all')} ↗</a></p>
     </section>
