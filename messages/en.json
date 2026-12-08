@@ -10,7 +10,8 @@
   },
   "chapter": {
     "index_label": "Page index",
-    "scroll_hint": "Scroll to assemble"
+    "scroll_hint": "Scroll to assemble",
+    "morphix_page": "See the Morphix page"
   },
   "index": {
     "work": "Apps",
@@ -40,7 +41,8 @@
   "open_source": {
     "eyebrow": "Open source",
     "stars": "stars",
-    "view_all": "See everything on GitHub"
+    "view_all": "See everything on GitHub",
+    "page": "Product page"
   },
   "words": {
     "eyebrow": "Recommendations",
@@ -77,5 +79,81 @@
     "title_b": "piece",
     "body": "This page came loose from the system, or never existed.",
     "back": "Back to start"
+  },
+  "morphix": {
+    "nav": {
+      "portfolio": "Portfolio",
+      "studio": "Studio",
+      "features": "Features",
+      "install": "Install",
+      "label": "Main"
+    },
+    "index": {
+      "studio": "Studio",
+      "gallery": "Gallery",
+      "features": "Features",
+      "install": "Install"
+    },
+    "scroll_hint": "Scroll to compare",
+    "links": {
+      "demo": "See the live demo",
+      "github": "Code on GitHub",
+      "studio": "Open the Studio",
+      "release": "Releases",
+      "docs": "CI docs"
+    },
+    "studio": {
+      "eyebrow": "Studio",
+      "hint": "Drag the curtain or press keys 1 to 5.",
+      "modes": {
+        "side": "Side by side",
+        "swipe": "Swipe",
+        "diff": "Diff",
+        "blink": "Blink A/B",
+        "onion": "Onion skin"
+      },
+      "theme": {
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "base": "Base",
+      "head": "Head",
+      "mode_label": "Compare mode",
+      "theme_label": "Component theme",
+      "story_label": "Story",
+      "stories": {
+        "primary": "Primary",
+        "secondary": "Secondary",
+        "danger": "Danger",
+        "loading": "Loading",
+        "disabled": "Disabled"
+      },
+      "button": "Continue",
+      "changed": "{pct} of the component changed",
+      "unchanged": "No visual changes",
+      "reviewed": "Mark reviewed",
+      "approve": "Approve changes",
+      "approved": "Approved",
+      "opacity": "Opacity",
+      "note": "Illustrative demo using the real numbers from the example catalog.",
+      "open": "Open the real Studio"
+    },
+    "gallery": {
+      "eyebrow": "Gallery",
+      "swipe": "Swipe to see more"
+    },
+    "features": {
+      "eyebrow": "Features"
+    },
+    "install": {
+      "eyebrow": "Install"
+    },
+    "footer": {
+      "license": "Open source · MIT",
+      "back": "Back to portfolio"
+    },
+    "cta": {
+      "portfolio": "Back to portfolio"
+    }
   }
 }
