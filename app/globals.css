@@ -65,7 +65,7 @@ section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: 
 .lbl b { color: var(--accent); font-weight: 400 }
 .big { font-family: var(--display); font-weight: 300; font-size: var(--h1); line-height: .92; letter-spacing: -.055em }
 .big em, .sec em { font-style: normal; color: var(--accent) }
-.line { display: block; overflow: hidden; padding-bottom: .06em }
+.line { display: block; overflow: hidden; padding-bottom: .2em; margin-bottom: -.14em }
 .line > span { display: block; transition: transform 1.1s var(--ease) }
 .js [data-reveal] .line > span { transform: translateY(108%) rotate(3deg); transform-origin: left top }
 .js [data-reveal].in .line > span { transform: none }
@@ -110,7 +110,7 @@ section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: 
 .apps .cover img { object-fit: contain; transition: transform 1.2s var(--ease) }
 .apps li:hover .cover img { transform: scale(1.03) }
 .apps h4 { font-family: var(--display); font-weight: 300; font-size: 34px; letter-spacing: -.03em; line-height: 1 }
-.apps p:not(.row) { color: var(--muted); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+.apps p:not(.row) { color: var(--muted); font-size: 15px }
 .apps .meta, .work .meta { display: flex; justify-content: space-between; color: var(--muted) }
 .work { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 56px 40px }
 .work li { display: flex; flex-direction: column; gap: 12px }
