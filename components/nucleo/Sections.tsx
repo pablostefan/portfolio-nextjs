@@ -92,11 +92,11 @@ export async function Chapter({ content, i }: Props & { i: number }) {
         {c.project?.html_url && (
           <p className="links mono">
             <a href={c.project.html_url} {...ext}>{c.project.name} ↗</a>
-            {c.id === 'diferenca' && <a className="p" href={`/${content.locale}/morphix`}>{tr('chapter.morphix_page')} →</a>}
+            {c.id === 'diferenca' && <a className="p" href={`/morphix/${content.locale}`}>{tr('chapter.morphix_page')} →</a>}
           </p>
         )}
         {!c.project?.html_url && c.id === 'diferenca' && (
-          <p className="links mono"><a className="p" href={`/${content.locale}/morphix`}>{tr('chapter.morphix_page')} →</a></p>
+          <p className="links mono"><a className="p" href={`/morphix/${content.locale}`}>{tr('chapter.morphix_page')} →</a></p>
         )}
         {c.links && (
           <p className="links mono">
@@ -254,7 +254,7 @@ export async function OpenSource({ content }: Props) {
           const own = r.name.toLowerCase() === 'morphix';
           return (
             <li key={r.key}>
-              <a href={own ? `/${locale}/morphix` : r.href} {...(own ? {} : ext)}>
+              <a href={own ? `/morphix/${locale}` : r.href} {...(own ? {} : ext)}>
                 <span className="n">{r.name}</span>
                 <span className="d">{r.desc}</span>
                 <span className="m mono">{own ? `${tr('open_source.page')} →` : `${r.meta} ↗`}</span>

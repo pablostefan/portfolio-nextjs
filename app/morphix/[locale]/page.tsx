@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: `/${l}/morphix`, languages: { pt: '/pt/morphix', en: '/en/morphix', 'x-default': '/pt/morphix' } },
-    openGraph: { type: 'website', url: `/${l}/morphix`, title, description, siteName: 'Morphix', locale: l === 'pt' ? 'pt_BR' : 'en_US', alternateLocale: l === 'pt' ? 'en_US' : 'pt_BR' },
+    alternates: { canonical: `/morphix/${l}`, languages: { pt: '/morphix/pt', en: '/morphix/en', 'x-default': '/morphix/pt' } },
+    openGraph: { type: 'website', url: `/morphix/${l}`, title, description, siteName: 'Morphix', locale: l === 'pt' ? 'pt_BR' : 'en_US', alternateLocale: l === 'pt' ? 'en_US' : 'pt_BR' },
     twitter: { card: 'summary_large_image', title, description },
   };
 }

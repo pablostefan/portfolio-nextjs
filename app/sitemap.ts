@@ -27,18 +27,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates,
     },
     {
-      url: `${BASE_URL}/pt/morphix`,
+      url: `${BASE_URL}/morphix/pt`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.7,
-      alternates: { languages: { pt: `${BASE_URL}/pt/morphix`, en: `${BASE_URL}/en/morphix` } },
+      alternates: { languages: { pt: `${BASE_URL}/morphix/pt`, en: `${BASE_URL}/morphix/en` } },
     },
     {
-      url: `${BASE_URL}/en/morphix`,
+      url: `${BASE_URL}/morphix/en`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.6,
-      alternates: { languages: { pt: `${BASE_URL}/pt/morphix`, en: `${BASE_URL}/en/morphix` } },
+      alternates: { languages: { pt: `${BASE_URL}/morphix/pt`, en: `${BASE_URL}/morphix/en` } },
     },
   ];
 }

@@ -7,6 +7,6 @@ export default createMiddleware({
 });
 
 export const config = {
-  matcher: ['/((?!api|_next|_vercel|icon|apple-icon|.*\\..*).*)'
+  matcher: ['/((?!api|morphix|_next|_vercel|icon|apple-icon|.*\\..*).*)'
   ],
 };

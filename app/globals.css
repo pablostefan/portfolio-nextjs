@@ -239,7 +239,7 @@ details[open] > summary::before { content: '− ' }
   .js .block:not(.in) > .sec, .js .block:not(.in) > .lead { transform: none !important; opacity: 1 !important }
 }
 
-/* ─── Morphix page (/[locale]/morphix) ─────────────────── */
+/* ─── Morphix page (/morphix/[locale]) ─────────────────── */
 .mx-logo { display: inline-flex; align-items: center; gap: 10px }
 .mx-logo img { border-radius: 6px }
 .code { margin-top: 24px; padding: 16px 18px; border: 1px solid var(--line); background: color-mix(in srgb, #fff 3%, var(--bg)); font-size: 12.5px; line-height: 1.7; text-transform: none; letter-spacing: 0; overflow-x: auto; max-width: 520px; color: var(--ink); white-space: pre; transition: opacity 1s var(--ease) .35s, transform 1s var(--ease) .35s }

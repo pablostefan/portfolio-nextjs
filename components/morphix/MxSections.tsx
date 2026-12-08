@@ -44,14 +44,14 @@ export async function MxHeader({ locale }: { locale: Locale }) {
     <>
       <a className="skip mono" href="#content">{(await getTranslations('nav'))('skip')}</a>
       <header className="top">
-        <a className="logo mx-logo" href={`/${locale}/morphix`} aria-label="Morphix">
+        <a className="logo mx-logo" href={`/morphix/${locale}`} aria-label="Morphix">
           <img src="/morphix/logo.svg" alt="" width={22} height={22} />Morphix
         </a>
         <nav className="mono" aria-label={tr('nav.label')}>
           <a className="hide-sm" href="#studio">{tr('nav.studio')}</a>
           <a className="hide-sm" href="#recursos">{tr('nav.features')}</a>
           <a href={`/${locale}`}>{tr('nav.portfolio')}</a>
-          <a href={`/${other}/morphix`} hrefLang={other} lang={other} aria-label={other === 'en' ? 'View this page in English' : 'Ver esta página em português'}>{other.toUpperCase()}</a>
+          <a href={`/morphix/${other}`} hrefLang={other} lang={other} aria-label={other === 'en' ? 'View this page in English' : 'Ver esta página em português'}>{other.toUpperCase()}</a>
         </nav>
       </header>
       <nav className="index" aria-label={(await getTranslations('chapter'))('index_label')}>
