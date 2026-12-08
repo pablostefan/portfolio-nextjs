@@ -423,9 +423,12 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
     bbox.visible = bb > 0.01;
 
     // gate
-    const gz = lerp(-9, 0.15, ss(2.4, 3.0, s)) + 8 * ss(3.45, 4, s);
+    // It flies in from far behind, then shrinks away backwards at the end (never toward the camera).
+    const gout = ss(3.4, 3.95, s);
+    const gz = lerp(-9, 0.15, ss(2.4, 3.0, s)) - 6 * gout;
     gate.position.set(0, 0, gz);
-    gate.visible = s > 2.3 && s < 3.97;
+    gate.scale.setScalar(Math.max(0.001, 1 - gout));
+    gate.visible = s > 2.3 && gout < 0.99;
     gate.rotation.y = Math.sin(t * 0.5) * 0.04;
     strip.scale.x = strip2.scale.x = 0.6 + 0.4 * (0.5 + 0.5 * Math.sin(t * 2.2));
     const ck = backOut(ss(2.8, 3.2, s)) * (1 - ss(3.65, 3.92, s));
