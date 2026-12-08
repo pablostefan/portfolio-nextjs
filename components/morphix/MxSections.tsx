@@ -5,6 +5,8 @@ import mx from '@/content/morphix.json';
 import { t as pick } from '@/lib/content';
 import type { Locale } from '@/i18n';
 import { Inline, Rich, Title } from '../nucleo/Text';
+import { CopyButton } from './CopyButton';
+import { ShotViewer } from './ShotViewer';
 import { StudioDemo, type StudioLabels } from './StudioDemo';
 
 type L = { pt: string; en: string };
@@ -12,20 +14,63 @@ type Link = keyof typeof mx.links;
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const links = mx.links as Record<string, string>;
 
-/** Tiny highlighter for the Dart/YAML/shell snippets: annotations, strings and comments. */
-function Code({ text }: { text: string }) {
-  const parts = text.split(/(\/\/\/.*|#.*|@\w+|'[^']*')/g);
+const KEYWORDS: Record<string, string> = {
+  dart: 'class|extends|const|required|this|super|final|false|true|null|import|void|return|static|new',
+  yaml: 'true|false|null',
+  shell: 'dart|run|cd|flutter|git|uses',
+};
+
+/** Small highlighter for the Dart, YAML and shell snippets: comments, strings, annotations, keywords, types and keys. */
+function tokenize(line: string, lang: string) {
+  const kw = KEYWORDS[lang] ?? '';
+  const re = new RegExp(
+    [
+      '(\\/\\/.*|#.*)', // 1 comment
+      "('[^']*'|\"[^\"]*\"|https?:\\/\\/[^\\s,)']+)", // 2 string / url
+      '(@\\w+)', // 3 annotation
+      kw ? `\\b(${kw})\\b` : '(?!x)x', // 4 keyword
+      lang === 'dart' ? '\\b([A-Z]\\w*)\\b' : '(?!x)x', // 5 type
+      '\\b(\\d+(?:\\.\\d+)?)\\b', // 6 number
+      lang === 'shell' ? '(--[\\w-]+)' : '\\b([A-Za-z_][\\w.-]*)(?=:)', // 7 flag / key
+    ].join('|'),
+    'g',
+  );
+  const out: { t: string; c?: string }[] = [];
+  let last = 0;
+  for (const m of line.matchAll(re)) {
+    const i = m.index ?? 0;
+    if (i > last) out.push({ t: line.slice(last, i) });
+    const cls = m[1] ? 'c-c' : m[2] ? 'c-s' : m[3] ? 'c-a' : m[4] ? 'c-k' : m[5] ? 'c-t' : m[6] ? 'c-n' : 'c-p';
+    out.push({ t: m[0], c: cls });
+    last = i + m[0].length;
+  }
+  if (last < line.length) out.push({ t: line.slice(last) });
+  return out;
+}
+
+async function Code({ text, file, lang = 'dart' }: { text: string; file?: string; lang?: string }) {
+  const tr = await getTranslations('morphix.code');
+  const lines = text.split('\n');
   return (
-    <pre className="code mono" tabIndex={0}>
-      <code>
-        {parts.map((p, i) =>
-          /^(\/\/\/|#)/.test(p) ? <span key={i} className="c-c">{p}</span>
-          : p.startsWith('@') ? <span key={i} className="c-a">{p}</span>
-          : p.startsWith("'") ? <span key={i} className="c-s">{p}</span>
-          : <Fragment key={i}>{p}</Fragment>,
-        )}
-      </code>
-    </pre>
+    <figure className="code">
+      <figcaption className="code-bar mono">
+        <span className="code-file">{file ?? ''}</span>
+        <span className="code-meta">
+          <span>{tr(`lang_${lang}`)}</span>
+          <CopyButton text={text} label={tr('copy')} done={tr('copied')} />
+        </span>
+      </figcaption>
+      <pre className="mono" tabIndex={0}>
+        <code>
+          {lines.map((ln, i) => (
+            <span key={i} className="ln">
+              {tokenize(ln, lang).map((tk, j) => (tk.c ? <span key={j} className={tk.c}>{tk.t}</span> : <Fragment key={j}>{tk.t}</Fragment>))}
+              {'\n'}
+            </span>
+          ))}
+        </code>
+      </pre>
+    </figure>
   );
 }
 
@@ -70,7 +115,7 @@ export async function MxHeader({ locale }: { locale: Locale }) {
 
 export async function MxChapter({ locale, i }: { locale: Locale; i: number }) {
   const tr = await getTranslations('morphix');
-  const c = mx.chapters[i] as (typeof mx.chapters)[number] & { code?: string; stats?: { value: string; valueEn?: string; label: L }[]; links?: string[] };
+  const c = mx.chapters[i] as (typeof mx.chapters)[number] & { code?: string; codeFile?: string; codeLang?: string; outputs?: string[]; stats?: { value: string; valueEn?: string; label: L }[]; links?: string[] };
   const lastIdx = mx.chapters.length - 1;
   return (
     <section className="ch" id={c.id} data-chapter data-reveal aria-labelledby={`${c.id}-t`}>
@@ -78,7 +123,17 @@ export async function MxChapter({ locale, i }: { locale: Locale; i: number }) {
         <div className="lbl mono"><b>{String(i + 1).padStart(2, '0')}</b><span>{pick(c.eyebrow, locale)}</span></div>
         <Title lines={c.title[locale]} as={i === 0 ? 'h1' : 'h2'} id={`${c.id}-t`} />
         <div className="body"><Rich text={pick(c.body, locale)} /></div>
-        {c.code && <Code text={c.code} />}
+        {c.code && (
+          <div className="code-wrap">
+            <Code text={c.code} file={c.codeFile} lang={c.codeLang} />
+            {c.outputs && (
+              <div className="code-out" aria-label={tr('code.generates')}>
+                <span className="mono">{tr('code.generates')}</span>
+                <ul className="mono">{c.outputs.map((o) => <li key={o}>{o}</li>)}</ul>
+              </div>
+            )}
+          </div>
+        )}
         {c.stats && (
           <dl className="stats">
             {c.stats.map((s) => (
@@ -132,15 +187,12 @@ export async function MxGallery({ locale }: { locale: Locale }) {
       <div className="lbl mono"><b>✦</b><span>{tr('gallery.eyebrow')}</span></div>
       <h2 className="sec" id="galeria-t"><Inline text={pick(mx.gallery.title, locale)} /></h2>
       <p className="lead">{pick(mx.gallery.lead, locale)}</p>
-      <h3 className="sub mono"><span>{mx.version}</span><span className="swipe">{tr('gallery.swipe')} →</span></h3>
-      <ul className="shots">
-        {mx.gallery.items.map((s) => (
-          <li key={s.src}>
-            <div className="shot"><Image src={s.src} alt={pick(s.alt, locale)} width={s.w} height={s.h} sizes="(max-width: 760px) 86vw, 720px" /></div>
-            <p className="mono">{pick(s.label, locale)}</p>
-          </li>
-        ))}
-      </ul>
+      <ShotViewer
+        ariaLabel={tr('code.viewer_label')}
+        open={tr('code.open_shot')}
+        openHref={links.studio}
+        shots={mx.gallery.items.map((x) => ({ src: x.src, w: x.w, h: x.h, label: pick(x.label, locale), desc: pick(x.desc, locale), alt: pick(x.alt, locale) }))}
+      />
     </section>
   );
 }
@@ -177,7 +229,7 @@ export async function MxSetup({ locale }: { locale: Locale }) {
             <div>
               <h3>{pick(s.title, locale)}</h3>
               <p>{pick(s.body, locale)}</p>
-              <Code text={s.code} />
+              <Code text={s.code} file={(s as { file?: string }).file} lang={(s as { lang?: string }).lang} />
             </div>
           </li>
         ))}

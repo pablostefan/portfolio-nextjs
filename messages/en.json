@@ -154,6 +154,16 @@
     },
     "cta": {
       "portfolio": "Back to portfolio"
+    },
+    "code": {
+      "generates": "Generated stories",
+      "copy": "Copy",
+      "copied": "Copied",
+      "lang_dart": "Dart",
+      "lang_yaml": "YAML",
+      "lang_shell": "Shell",
+      "viewer_label": "Studio screens",
+      "open_shot": "Open the live Studio"
     }
   }
 }

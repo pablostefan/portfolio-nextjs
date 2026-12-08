@@ -74,7 +74,17 @@
         "pt": "Coloque **@Morphix** na classe do widget. O construtor vira uma story por valor do enum, uma por **bool**, **Disabled** para callbacks nulos e um **Playground** com knobs. Sem build_runner.",
         "en": "Put **@Morphix** on the widget class. The constructor becomes one story per enum value, one per **bool**, **Disabled** for nullable callbacks and a **Playground** with knobs. No build_runner."
       },
-      "code": "@Morphix(args: {'label': 'Continuar'})\nclass DsButton extends StatelessWidget {\n  const DsButton({\n    required this.label,\n    required this.onPressed,\n    this.variant = DsButtonVariant.primary,\n    this.isLoading = false,\n  });\n}"
+      "code": "/// Botão de ação principal do design system.\n@Morphix(\n  args: {'label': 'Continuar'},\n  figmaUrl: 'https://figma.com/design/…',\n)\nclass DsButton extends StatelessWidget {\n  const DsButton({\n    required this.label,\n    required this.onPressed,\n    this.variant = DsButtonVariant.primary,\n    this.isLoading = false,\n  });",
+      "codeFile": "lib/widgets/actions/ds_button.dart",
+      "codeLang": "dart",
+      "outputs": [
+        "Primary",
+        "Secondary",
+        "Danger",
+        "Loading",
+        "Disabled",
+        "Playground"
+      ]
     },
     {
       "id": "pixel",
@@ -205,12 +215,12 @@
   },
   "gallery": {
     "title": {
-      "pt": "O Studio, *de verdade*.",
-      "en": "The Studio, *for real*."
+      "pt": "O Studio, *por dentro*.",
+      "en": "Inside the *Studio*."
     },
     "lead": {
-      "pt": "Capturas do Morphix Studio rodando o catálogo de exemplo do repositório.",
-      "en": "Screenshots of Morphix Studio running the repository's example catalog."
+      "pt": "Capturas reais do Morphix Studio rodando o catálogo de exemplo do repositório. Escolha uma tela.",
+      "en": "Real screenshots of Morphix Studio running the repository's example catalog. Pick a screen."
     },
     "items": [
       {
@@ -224,6 +234,10 @@
         "alt": {
           "pt": "Morphix Studio comparando o DsButton da branch main com o da branch feat/button-refresh lado a lado",
           "en": "Morphix Studio comparing DsButton from main and from feat/button-refresh side by side"
+        },
+        "desc": {
+          "pt": "Base e Head renderizados ao vivo, com o zoom ajustado ao componente e os knobs sincronizados.",
+          "en": "Base and Head rendered live, with the zoom fitted to the component and the knobs in sync."
         }
       },
       {
@@ -237,6 +251,10 @@
         "alt": {
           "pt": "Modo cortina: um divisor arrastável mostra metade do botão antigo e metade do novo",
           "en": "Swipe mode: a draggable divider shows half of the old button and half of the new one"
+        },
+        "desc": {
+          "pt": "Arraste o divisor e confira alinhamento, raio de borda e tipografia pixel a pixel.",
+          "en": "Drag the divider and check alignment, corner radius and typography pixel by pixel."
         }
       },
       {
@@ -250,6 +268,10 @@
         "alt": {
           "pt": "Modo diff ao vivo: as áreas que mudaram aparecem coloridas sobre fundo preto",
           "en": "Live diff mode: changed areas show in colour over a black background"
+        },
+        "desc": {
+          "pt": "O que mudou aparece colorido sobre fundo preto. O que ficou igual some.",
+          "en": "What changed shows in colour over black. What stayed the same disappears."
         }
       },
       {
@@ -263,6 +285,10 @@
         "alt": {
           "pt": "Story Playground em tema escuro com o painel de knobs para label, variante, loading e disabled",
           "en": "Playground story in dark theme with the knobs panel for label, variant, loading and disabled"
+        },
+        "desc": {
+          "pt": "Mude label, variante e estado e veja Base e Head reagirem juntos, sem recarregar o Flutter.",
+          "en": "Change label, variant and state and watch Base and Head react together, without reloading Flutter."
         }
       },
       {
@@ -276,6 +302,10 @@
         "alt": {
           "pt": "Modo catálogo do Studio mostrando um único build com os knobs do componente",
           "en": "Studio catalog mode showing a single build with the component knobs"
+        },
+        "desc": {
+          "pt": "Um único build para navegar pelos componentes e testar as stories do dia a dia.",
+          "en": "A single build to browse components and try everyday stories."
         }
       }
     ]
@@ -402,7 +432,9 @@
           "pt": "As anotações vão no design system (Dart puro). O SDK vai no app de catálogo.",
           "en": "Annotations go in the design system (pure Dart). The SDK goes in the catalog app."
         },
-        "code": "dependencies:\n  morphix_annotations:\n    git:\n      url: https://github.com/pablostefan/morphix.git\n      path: packages/morphix_annotations"
+        "code": "dependencies:\n  morphix_annotations:\n    git:\n      url: https://github.com/pablostefan/morphix.git\n      path: packages/morphix_annotations\n      ref: main",
+        "file": "pubspec.yaml",
+        "lang": "yaml"
       },
       {
         "title": {
@@ -413,7 +445,9 @@
           "pt": "Id, título, categoria e descrição vêm do nome da classe, da pasta e do comentário ///.",
           "en": "Id, title, category and description come from the class name, the folder and the /// comment."
         },
-        "code": "/// Botão de ação principal.\n@Morphix(figmaUrl: 'https://figma.com/…')\nclass DsButton extends StatelessWidget {"
+        "code": "/// Botão de ação principal.\n@Morphix(figmaUrl: 'https://figma.com/…')\nclass DsButton extends StatelessWidget {\n  const DsButton({required this.label, super.key});\n\n  final String label;\n}",
+        "file": "lib/widgets/actions/ds_button.dart",
+        "lang": "dart"
       },
       {
         "title": {
@@ -424,7 +458,9 @@
           "pt": "O init detecta GitHub, Azure ou GitLab. No GitHub, é uma linha.",
           "en": "init detects GitHub, Azure or GitLab. On GitHub it is one line."
         },
-        "code": "dart run morphix init --with-example\ndart run morphix doctor\n\n# .github/workflows/morphix.yml\n- uses: pablostefan/morphix@main"
+        "code": "# gera o catálogo e confere o ambiente\ndart run morphix init --with-example\ndart run morphix generate\ndart run morphix doctor\n\n# .github/workflows/morphix.yml\n- uses: pablostefan/morphix@main",
+        "file": "terminal",
+        "lang": "shell"
       }
     ]
   }
