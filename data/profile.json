@@ -1,7 +1,7 @@
 {
   "about": {
-    "pt": "Arquiteto de Software e desenvolvedor mobile, com mais de 5 anos em Flutter e Dart e certificação Apple em desenvolvimento iOS com Swift. Na XP Inc., cuido da arquitetura do SOMA, o Design System usado pelas 14 marcas do ecossistema XP, como XP Investimentos, Rico, Clear e Modal, que atendem mais de 4,7 milhões de clientes. Defino padrões, documento decisões em RFCs e ADRs e desenvolvo os componentes que os times usam no dia a dia.\n\nEntre minhas entregas:\n• Implementei acessibilidade em mais de 250 componentes. Esse trabalho, junto com um padrão de testes de widgets, ajudou a reduzir em 40% os chamados de suporte por sprint.\n• Criei o Morphix, uma ferramenta de comparação visual de componentes que permite a revisão por engenharia, design e produto antes do merge, com economia de cerca de US$ 6 mil por ano em licenças.\n• Planejei a arquitetura de animações utilizada em mais de 650 pontos dos apps e desenvolvi uma biblioteca de gráficos animados para o Design System.\n\nAntes da XP, fui Feature Lead no app da Caju pela nav9, trabalhei com aplicações offline-first e white-label na Fiibo e liderei uma equipe de três desenvolvedores na Krykto, com orientação técnica e revisão de código.\n\nMinha experiência inclui Flutter, Dart, BLoC, Riverpod, Firebase, integrações REST e GraphQL, Clean Architecture, testes automatizados, CI/CD, monitoramento com Crashlytics e Datadog e publicação na App Store e no Google Play. No iOS uso Swift e Xcode. No Android, Kotlin e Platform Channels. Também já trabalhei com testes A/B e Amplitude, bancos SQL e NoSQL, em times com Scrum e Kanban.",
-    "en": "Software architect and mobile developer with 5+ years in Flutter and Dart and an Apple certification in iOS development with Swift. At XP Inc. I own the architecture of SOMA, the Design System used across the 14 brands of the XP ecosystem, such as XP Investimentos, Rico, Clear and Modal, serving more than 4.7 million clients. I set standards, document decisions in RFCs and ADRs, and build the components teams use every day.\n\nSome of my work:\n• Brought accessibility to 250+ components. Together with a widget-testing standard, this cut support tickets per sprint by 40%.\n• Created Morphix, a visual component comparison tool that lets engineering, design and product review changes before merge, saving about US$ 6k a year in licenses.\n• Designed the motion architecture used in 650+ places across the apps and built an animated charts library for the Design System.\n\nBefore XP I was Feature Lead on the Caju app at nav9, built offline-first and white-label apps at Fiibo, and led a team of three developers at Krykto, mentoring and reviewing code.\n\nI work with Flutter, Dart, BLoC, Riverpod, Firebase, REST and GraphQL, Clean Architecture, automated testing, CI/CD, Crashlytics and Datadog monitoring, and App Store and Google Play releases. On iOS I use Swift and Xcode; on Android, Kotlin and Platform Channels. I have also worked with A/B testing and Amplitude, SQL and NoSQL databases, in Scrum and Kanban teams."
+    "pt": "Arquiteto de Software e desenvolvedor mobile, com mais de 5 anos em Flutter e Dart e certificação Apple em desenvolvimento iOS com Swift. Na XP Inc., cuido da arquitetura do SOMA, o Design System usado pelas 14 marcas do ecossistema XP, como XP Investimentos, Rico, Clear e Modal, que atendem mais de 4,7 milhões de clientes. Defino padrões, documento decisões em RFCs e ADRs e desenvolvo os componentes que os times usam no dia a dia.\n\nEntre minhas entregas:\n• Implementei acessibilidade em mais de 250 componentes. Esse trabalho, junto com um padrão de testes de widgets, ajudou a reduzir em 40% os chamados de suporte por sprint.\n• Planejei a arquitetura de animações utilizada em mais de 650 pontos dos apps e desenvolvi uma biblioteca de gráficos animados para o Design System.\n\nAntes da XP, fui Feature Lead no app da Caju pela nav9, trabalhei com aplicações offline-first e white-label na Fiibo e liderei uma equipe de três desenvolvedores na Krykto, com orientação técnica e revisão de código.\n\nMinha experiência inclui Flutter, Dart, BLoC, Riverpod, Firebase, integrações REST e GraphQL, Clean Architecture, testes automatizados, CI/CD, monitoramento com Crashlytics e Datadog e publicação na App Store e no Google Play. No iOS uso Swift e Xcode. No Android, Kotlin e Platform Channels. Também já trabalhei com testes A/B e Amplitude, bancos SQL e NoSQL, em times com Scrum e Kanban.",
+    "en": "Software architect and mobile developer with 5+ years in Flutter and Dart and an Apple certification in iOS development with Swift. At XP Inc. I own the architecture of SOMA, the Design System used across the 14 brands of the XP ecosystem, such as XP Investimentos, Rico, Clear and Modal, serving more than 4.7 million clients. I set standards, document decisions in RFCs and ADRs, and build the components teams use every day.\n\nSome of my work:\n• Brought accessibility to 250+ components. Together with a widget-testing standard, this cut support tickets per sprint by 40%.\n• Designed the motion architecture used in 650+ places across the apps and built an animated charts library for the Design System.\n\nBefore XP I was Feature Lead on the Caju app at nav9, built offline-first and white-label apps at Fiibo, and led a team of three developers at Krykto, mentoring and reviewing code.\n\nI work with Flutter, Dart, BLoC, Riverpod, Firebase, REST and GraphQL, Clean Architecture, automated testing, CI/CD, Crashlytics and Datadog monitoring, and App Store and Google Play releases. On iOS I use Swift and Xcode; on Android, Kotlin and Platform Channels. I have also worked with A/B testing and Amplitude, SQL and NoSQL databases, in Scrum and Kanban teams."
   },
   "experience": [
     {
@@ -22,13 +22,11 @@
         "pt": [
           "Participei da implementação de acessibilidade em mais de 250 componentes, seguindo as diretrizes da WCAG, e criei um padrão de testes de widgets que ajudou a reduzir em 40% os chamados de suporte por sprint",
           "Planejei e implementei, em parceria com outro desenvolvedor, uma biblioteca de gráficos para o Design System, criando uma base reutilizável para visualizações mais consistentes e fáceis de evoluir",
-          "Idealizei, planejei e desenvolvi o Morphix, ferramenta que gera previews, compara versões de componentes em cada PR e exibe os nós de semântica do Flutter, com economia anual estimada de US$ 6.240 em licenciamento",
           "Planejei a arquitetura de animações utilizada em mais de 650 pontos do aplicativo, com uma base compartilhada para implementação e evolução, contribuindo para modernizar a experiência visual e melhorar o desempenho"
         ],
         "en": [
           "Implemented accessibility across more than 250 components following WCAG guidelines and created a widget testing standard that helped reduce support requests by 40% per sprint",
           "Planned and implemented, in partnership with another developer, a charting library for the Design System, creating a reusable foundation for more consistent and evolvable visualizations",
-          "Conceived, planned, and developed Morphix, a tool that generates previews, compares component versions in each pull request, and exposes Flutter semantics nodes, with estimated annual licensing savings of US$6,240",
           "Planned the animation architecture used across more than 650 points in the application, providing a shared foundation for implementation and evolution while improving the visual experience and performance"
         ]
       },
@@ -222,11 +220,10 @@
       }
     },
     {
-      "value": "US$ 6.240",
-      "valueEn": "US$ 6,240",
+      "value": "3",
       "label": {
-        "pt": "economizados por ano com o Morphix",
-        "en": "saved per year with Morphix"
+        "pt": "plataformas de CI no Morphix",
+        "en": "CI platforms supported by Morphix"
       }
     },
     {
@@ -243,33 +240,31 @@
       "name": "Morphix",
       "kind": "tool",
       "description": {
-        "pt": "Ferramenta para visualizar e comparar componentes de Design System pelo navegador, inspirada no Widgetbook. Gera previews por branch e componente no GitHub Pages, compara lado a lado a versão base e a da pull request e se integra ao fluxo de PRs para apontar o que mudou antes do merge. No SOMA, a versão evoluída também revisa os nós de semântica para acessibilidade e permite que design e produto aprovem ou peçam ajustes na PR.",
-        "en": "A browser tool to preview and compare Design System components, inspired by Widgetbook. It publishes previews per branch and component to GitHub Pages, shows the base and pull request versions side by side, and plugs into the PR flow to flag what changed before merge. Inside SOMA, the evolved version also reviews semantics nodes for accessibility and lets design and product approve or request changes on the PR."
+        "pt": "Catálogo Flutter, revisão visual e análise de impacto para equipes e agentes de IA.",
+        "en": "Flutter catalog, visual review and impact analysis for teams and AI agents."
       },
       "category": {
-        "pt": "Ferramenta interna",
-        "en": "Internal tool"
+        "pt": "Ferramenta para Flutter",
+        "en": "Flutter tooling"
       },
       "period": {
-        "pt": "junho de 2026 — setembro de 2026",
-        "en": "June 2026 — September 2026"
+        "pt": "junho de 2026 — presente",
+        "en": "June 2026 — present"
       },
       "startedOn": "2026-06",
-      "finishedOn": "2026-09",
-      "company": "XP Inc.",
-      "url": "https://github.com/pablostefan/morphix",
+      "url": "/morphix",
       "links": {
-        "github": "https://github.com/pablostefan/morphix"
+        "web": "/morphix"
       },
       "tags": [
         "Flutter",
         "Dart",
-        "GitHub Actions",
-        "GitHub Pages",
-        "Acessibilidade"
+        "MCP",
+        "CI/CD",
+        "Design Systems"
       ],
       "featured": true,
-      "linkedinTitle": "Morphix — Preview e comparação visual de componentes"
+      "linkedinTitle": "Morphix — Catálogo, revisão visual e análise de impacto"
     },
     {
       "slug": "gta-vi-hud",

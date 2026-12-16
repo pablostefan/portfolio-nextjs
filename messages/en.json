@@ -85,14 +85,15 @@
       "portfolio": "Portfolio",
       "studio": "Studio",
       "features": "Features",
-      "install": "Install",
-      "label": "Main"
+      "install": "How it works",
+      "label": "Main",
+      "presentation": "View presentation"
     },
     "index": {
       "studio": "Studio",
       "gallery": "Gallery",
       "features": "Features",
-      "install": "Install"
+      "install": "How it works"
     },
     "scroll_hint": "Scroll to compare",
     "links": {
@@ -146,10 +147,10 @@
       "eyebrow": "Features"
     },
     "install": {
-      "eyebrow": "Install"
+      "eyebrow": "How it works"
     },
     "footer": {
-      "license": "Open source · MIT",
+      "license": "Flutter · Design system",
       "back": "Back to portfolio"
     },
     "cta": {
