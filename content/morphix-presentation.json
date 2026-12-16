@@ -40,9 +40,9 @@
         "id": "ia",
         "number": "04",
         "tag": "IA + MCP",
-        "title": "Contexto para agentes de IA.",
-        "body": "O servidor MCP dá ao agente acesso de leitura aos relatórios do Morphix. As skills orientam a configuração, a análise de uma PR e a preparação de um plano de testes com base nas evidências disponíveis.",
-        "detail": "“Quais componentes foram afetados e o que devo testar?”"
+        "title": "Como a IA ajuda a priorizar testes?",
+        "body": "As skills do plugin orientam a revisão da PR. Pelo servidor MCP, o agente consulta os relatórios em modo somente leitura. O grafo indica quais telas usam o botão. Se a comparação visual mostra que o texto agora ocupa duas linhas no cadastro, o modelo de linguagem (LLM) do assistente pode sugerir testar o cadastro primeiro em uma tela estreita.",
+        "detail": "“A PR mudou o espaçamento do DsButton. Em quais telas o texto deixou de caber em uma linha?”"
       },
       {
         "id": "integracao",
@@ -98,9 +98,9 @@
         "id": "ia",
         "number": "04",
         "tag": "AI + MCP",
-        "title": "Context for AI agents.",
-        "body": "The MCP server gives your agent read-only access to Morphix reports. Skills guide setup, PR analysis and test planning based on the available evidence.",
-        "detail": "“Which components were affected and what should I test?”"
+        "title": "How can AI help prioritize tests?",
+        "body": "The plugin’s skills guide the PR review. The MCP server gives the agent read-only access to reports. The dependency graph shows which screens use the button. If the visual comparison shows that the label now wraps on the sign-up screen, the assistant’s large language model (LLM) can suggest testing that screen first on a narrow phone.",
+        "detail": "“This PR changed the spacing in DsButton. On which screens does the label now wrap?”"
       },
       {
         "id": "integracao",
