@@ -10,9 +10,8 @@ import { ShotViewer } from './ShotViewer';
 import { StudioDemo, type StudioLabels } from './StudioDemo';
 
 type L = { pt: string; en: string };
-type Link = keyof typeof mx.links;
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
-const links = mx.links as Record<string, string>;
+const links = mx.links;
 
 const KEYWORDS: Record<string, string> = {
   dart: 'class|extends|const|required|this|super|final|false|true|null|import|void|return|static|new',
@@ -115,7 +114,7 @@ export async function MxHeader({ locale }: { locale: Locale }) {
 
 export async function MxChapter({ locale, i }: { locale: Locale; i: number }) {
   const tr = await getTranslations('morphix');
-  const c = mx.chapters[i] as (typeof mx.chapters)[number] & { code?: string; codeFile?: string; codeLang?: string; outputs?: string[]; stats?: { value: string; valueEn?: string; label: L }[]; links?: string[] };
+  const c = mx.chapters[i] as (typeof mx.chapters)[number] & { code?: string; codeFile?: string; codeLang?: string; outputs?: string[]; stats?: { value: string; valueEn?: string; label: L }[] };
   const lastIdx = mx.chapters.length - 1;
   return (
     <section className="ch" id={c.id} data-chapter data-reveal aria-labelledby={`${c.id}-t`}>
@@ -137,18 +136,17 @@ export async function MxChapter({ locale, i }: { locale: Locale; i: number }) {
         {c.stats && (
           <dl className="stats">
             {c.stats.map((s) => (
-              <div key={s.value}>
+              <div key={s.label.en}>
                 <dt className="mono">{pick(s.label, locale)}</dt>
                 <dd>{locale === 'en' && s.valueEn ? s.valueEn : s.value}</dd>
               </div>
             ))}
           </dl>
         )}
-        {c.links && (
+        {c.showLinks && (
           <p className="links mono">
-            {c.links.map((k, j) => (
-              <a key={k} className={j === 0 ? 'p' : undefined} href={links[k]} {...ext}>{tr(`links.${k}`)} ↗</a>
-            ))}
+            <a className="p" href={`/morphix/${locale}/presentation`}>{tr('nav.presentation')} →</a>
+            <a href={links.studio} {...ext}>{tr('links.studio')} ↗</a>
             {i === lastIdx && <a className="mx-back" href={`/${locale}`}>{tr('cta.portfolio')}</a>}
           </p>
         )}
@@ -168,7 +166,7 @@ export async function MxStudio({ locale }: { locale: Locale }) {
     modeLabel: tr('studio.mode_label'), themeLabel: tr('studio.theme_label'), storyLabel: tr('studio.story_label'),
     changedTpl: tr('studio.changed', { pct: '{pct}' }), unchanged: tr('studio.unchanged'),
     reviewed: tr('studio.reviewed'), approve: tr('studio.approve'), approved: tr('studio.approved'), opacity: tr('studio.opacity'),
-    hint: tr('studio.hint'), note: tr('studio.note'), open: tr('studio.open'), openHref: links.demo, locale,
+    hint: tr('studio.hint'), note: tr('studio.note'), open: tr('studio.open'), openHref: links.studio, locale,
   };
   return (
     <section className="block" id="studio" aria-labelledby="studio-t" data-reveal>
@@ -235,8 +233,8 @@ export async function MxSetup({ locale }: { locale: Locale }) {
         ))}
       </ol>
       <p className="links mono">
-        <a href={links.ci} {...ext}>{tr('links.docs')} ↗</a>
-        <a href={links.release} {...ext}>{tr('links.release')} ↗</a>
+        <a href={`/morphix/${locale}/presentation`}>{tr('nav.presentation')} →</a>
+        <a href={links.studio} {...ext}>{tr('links.studio')} ↗</a>
       </p>
     </section>
   );
@@ -246,7 +244,7 @@ export async function MxFooter({ locale }: { locale: Locale }) {
   const tr = await getTranslations('morphix');
   return (
     <footer className="foot mono">
-      <span>Morphix {mx.version} · {tr('footer.license')}</span>
+      <span>Morphix · {tr('footer.license')}</span>
       <a href={`/${locale}`}>{tr('footer.back')}</a>
       <a href="#top">↑</a>
     </footer>

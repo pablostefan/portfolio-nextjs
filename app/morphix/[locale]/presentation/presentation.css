@@ -1,0 +1,36 @@
+/* Morphix product presentation */
+.presentation { background: var(--bg); color: var(--ink); min-height: 100vh; }
+.presentation-header, .presentation-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px clamp(24px, 6vw, 96px); border-bottom: 1px solid var(--line); }
+.presentation-header nav { display: flex; gap: 24px; align-items: center; font-size: 13px; }
+.presentation a { text-decoration: none; }
+.presentation a:hover { color: var(--accent); }
+.presentation a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.presentation-hero { position: relative; overflow: hidden; min-height: 690px; padding: clamp(90px, 13vw, 180px) clamp(24px, 8vw, 128px); border-bottom: 1px solid var(--line); }
+.presentation-label { color: var(--accent); font: 11px var(--font-mono), monospace; letter-spacing: .15em; text-transform: uppercase; }
+.presentation-hero h1, .presentation-section h2, .presentation-end h2 { font-weight: 300; letter-spacing: -.05em; line-height: 1.02; margin: 24px 0; }
+.presentation-hero h1 { position: relative; z-index: 1; font-size: clamp(42px, 8vw, 112px); max-width: 720px; }
+.presentation-intro { position: relative; z-index: 1; max-width: 520px; color: var(--muted); font-size: clamp(18px, 2vw, 22px); line-height: 1.55; }
+.presentation-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.presentation-actions a { padding: 15px 20px; border: 1px solid var(--line); font-size: 14px; }
+.presentation-actions a:first-child { background: var(--accent); border-color: var(--accent); color: var(--onaccent); }
+.presentation-actions a:first-child:hover { background: var(--ink); border-color: var(--ink); }
+.presentation-orbit { position: absolute; right: 8%; top: 24%; width: min(33vw, 440px); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; display: flex; align-items: center; justify-content: center; gap: 20px; transform: rotate(-12deg); color: var(--muted); font: 12px monospace; }
+.presentation-orbit:before { content: ''; position: absolute; inset: 12%; border: 1px solid var(--accent); border-radius: 50%; opacity: .5; }
+.presentation-orbit b { font-size: clamp(60px, 10vw, 150px); font-weight: 300; color: var(--accent); }
+.presentation-orbit i { position: absolute; bottom: 10%; font-style: normal; }
+.presentation-index { display: flex; overflow-x: auto; border-bottom: 1px solid var(--line); padding: 0 clamp(24px, 8vw, 128px); }
+.presentation-index a { white-space: nowrap; padding: 22px 30px 22px 0; color: var(--muted); font: 10px monospace; letter-spacing: .08em; }
+.presentation-index span { color: var(--accent); margin-right: 8px; }
+.presentation-section { padding: clamp(70px, 10vw, 140px) clamp(24px, 8vw, 128px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 8vw, 120px); align-items: center; border-bottom: 1px solid var(--line); scroll-margin-top: 20px; }
+.presentation-section h2, .presentation-end h2 { font-size: clamp(40px, 5vw, 72px); max-width: 650px; }
+.presentation-section p:not(.presentation-label), .presentation-end > p:not(.presentation-label) { color: var(--muted); font-size: 18px; line-height: 1.6; max-width: 560px; }
+.presentation-visual { min-height: 300px; padding: 28px; border: 1px solid var(--line); border-left: 4px solid var(--accent); background: linear-gradient(140deg, rgba(255,255,255,.04), transparent); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.presentation-visual-label { color: var(--muted); font: 11px monospace; letter-spacing: .12em; }
+.presentation-visual strong { font-size: clamp(25px, 3vw, 42px); font-weight: 300; line-height: 1.2; overflow-wrap: anywhere; }
+.presentation-section img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+
+.presentation-end { padding: clamp(80px, 12vw, 160px) clamp(24px, 8vw, 128px); }
+.presentation-footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted); font-size: 13px; }
+@media (min-width: 801px) { .presentation-hero h1, .presentation-intro { width: 58%; } }
+@media (max-width: 800px) { .presentation-hero { min-height: auto; padding-top: 90px; padding-bottom: 90px; } .presentation-orbit { display: none; } .presentation-section { grid-template-columns: minmax(0, 1fr); } .presentation-visual { min-height: 230px; } }
+@media (max-width: 420px) { .presentation-header { padding: 20px 24px; } .presentation-header nav { gap: 12px; font-size: 12px; } .presentation-header .logo { font-size: 15px; } }

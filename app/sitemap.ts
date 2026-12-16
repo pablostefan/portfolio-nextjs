@@ -40,5 +40,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
       alternates: { languages: { pt: `${BASE_URL}/morphix/pt`, en: `${BASE_URL}/morphix/en` } },
     },
+    ...['pt', 'en'].map(locale => ({
+      url: `${BASE_URL}/morphix/${locale}/presentation`,
+      lastModified,
+      alternates: { languages: {
+        pt: `${BASE_URL}/morphix/pt/presentation`,
+        en: `${BASE_URL}/morphix/en/presentation`,
+      } },
+    })),
   ];
 }

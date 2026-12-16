@@ -85,14 +85,15 @@
       "portfolio": "Portfólio",
       "studio": "Studio",
       "features": "Recursos",
-      "install": "Instalar",
-      "label": "Principal"
+      "install": "Como funciona",
+      "label": "Principal",
+      "presentation": "Ver apresentação"
     },
     "index": {
       "studio": "Studio",
       "gallery": "Galeria",
       "features": "Recursos",
-      "install": "Instalar"
+      "install": "Como funciona"
     },
     "scroll_hint": "Role para comparar",
     "links": {
@@ -146,10 +147,10 @@
       "eyebrow": "Recursos"
     },
     "install": {
-      "eyebrow": "Instalar"
+      "eyebrow": "Como funciona"
     },
     "footer": {
-      "license": "Código aberto · MIT",
+      "license": "Flutter · Design system",
       "back": "Voltar ao portfólio"
     },
     "cta": {

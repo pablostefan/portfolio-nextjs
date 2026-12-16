@@ -48,15 +48,14 @@
     "githubUser": "pablostefan",
     "githubTopic": "portfolio",
     "githubFeatured": [
-      "morphix",
       "regex_pattern_text_field",
       "claude-copilot-delegate",
       "tractian"
     ],
     "githubNotes": {
       "morphix": {
-        "pt": "Design system em Flutter com catálogo web que publica um preview por branch e compara componentes lado a lado antes do merge.",
-        "en": "Flutter design system with a web catalog that publishes a preview per branch and compares components side by side before merge."
+        "pt": "Ferramenta Flutter que reúne catálogo, revisão visual, análise de impacto e contexto para agentes de IA.",
+        "en": "Flutter tooling bringing together a catalog, visual review, impact analysis and context for AI agents."
       },
       "regex_pattern_text_field": {
         "pt": "Pacote no pub.dev: um TextField que destaca padrões de regex enquanto a pessoa digita, para menções, hashtags e links.",
@@ -277,8 +276,8 @@
         ]
       },
       "body": {
-        "pt": "O **Morphix** compara cada PR na tela e no código. O revisor vê o que mudou de verdade. US$ 6.240 economizados por ano.",
-        "en": "**Morphix** compares every PR on screen and in code, so reviewers see what really changed. US$ 6,240 saved per year."
+        "pt": "O **Morphix** conecta catálogo Flutter, revisão visual e análise de impacto, com contexto para equipes e agentes de IA.",
+        "en": "**Morphix** connects a Flutter catalog, visual review and impact analysis, with context for teams and AI agents."
       },
       "project": "morphix"
     },
