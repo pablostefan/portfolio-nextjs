@@ -98,6 +98,18 @@ section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: 
 .block > * { transition: opacity 1s var(--ease), transform 1s var(--ease) }
 .js .block:not(.in) > .sec, .js .block:not(.in) > .lead { opacity: 0; transform: translateY(20px) }
 
+/* Items of the solid blocks arrive one by one, covers unmask as they land. */
+.rv { transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms) }
+.js .rv:not(.in) { opacity: 0; transform: translateY(36px) }
+.apps .cover { clip-path: inset(0 0 0 0); transition: clip-path 1.1s var(--ease) calc(var(--i, 0) * 90ms + .1s) }
+.js .apps li:not(.in) .cover { clip-path: inset(0 0 100% 0) }
+.career > li { transition: opacity .9s var(--ease), transform .9s var(--ease), padding .5s var(--ease), background .5s var(--ease); position: relative }
+.career > li::before { content: ''; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--accent); transition: width .8s var(--ease) }
+.career > li:hover::before { width: 100% }
+.career > li:hover h3 { transform: translateX(10px) }
+.career h3 { transition: transform .6s var(--ease) }
+.quotes figure { transition: opacity .9s var(--ease), transform .9s var(--ease), border-color .4s }
+
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; margin: 64px 0 80px; border-top: 1px solid var(--line); padding-top: 32px }
 .facts div { display: flex; flex-direction: column; gap: 8px }
 .facts dd { font-family: var(--display); font-weight: 300; font-size: clamp(30px, 3.4vw, 48px); letter-spacing: -.04em; line-height: 1; white-space: nowrap }
@@ -238,7 +250,7 @@ details[open] > summary::before { content: '− ' }
   html { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important; animation: none !important }
   .js [data-reveal] .line > span, .js .ch:not(.in) .body, .js .ch:not(.in) .stats, .js .ch:not(.in) .links,
-  .js .block:not(.in) > .sec, .js .block:not(.in) > .lead { transform: none !important; opacity: 1 !important }
+  .js .block:not(.in) > .sec, .js .block:not(.in) > .lead, .js .rv:not(.in) { transform: none !important; opacity: 1 !important; clip-path: none !important }
 }
 
 /* ─── Morphix page (/morphix/[locale]) ─────────────────── */
