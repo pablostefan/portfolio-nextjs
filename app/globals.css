@@ -155,8 +155,8 @@ details[open] > summary::before { content: '− ' }
 .certs a:hover { border-color: var(--ink) }
 
 .rows { list-style: none; margin-top: 56px; border-top: 1px solid var(--line) }
-.rows a { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .5s var(--ease) }
-.block > .rows:last-child > li:last-child a { border-bottom: none; padding-bottom: 0 }
+.rows a, .rows .still { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .5s var(--ease) }
+.block > .rows:last-child > li:last-child a, .block > .rows:last-child > li:last-child .still { border-bottom: none; padding-bottom: 0 }
 .rows a:hover { padding-left: 12px }
 .rows .n { font-family: var(--display); font-weight: 300; font-size: 30px; letter-spacing: -.02em; line-height: 1.1 }
 .rows .d { color: var(--muted); font-size: 16px }
@@ -197,7 +197,7 @@ details[open] > summary::before { content: '− ' }
   .career > li { grid-template-columns: 1fr; gap: 6px }
   .career .when { padding-top: 0 }
   .certs > li { grid-template-columns: 1fr; gap: 8px }
-  .rows a { grid-template-columns: 1fr; gap: 6px }
+  .rows a, .rows .still { grid-template-columns: 1fr; gap: 6px }
 }
 /* Stacked layout (portrait phones and tablets): the engine puts the phone in the top band,
    the copy sits in the bottom half over a fade. Same rule as layout() in engine.ts (aspect < 0.9). */

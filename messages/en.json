@@ -15,6 +15,7 @@
   },
   "index": {
     "work": "Apps",
+    "ai": "AI",
     "career": "Career",
     "open_source": "Code",
     "words": "Words",
@@ -30,6 +31,9 @@
     "apps": "Apps in the stores",
     "projects": "Tools and projects",
     "swipe": "Swipe to see more"
+  },
+  "ai": {
+    "eyebrow": "Artificial intelligence"
   },
   "career": {
     "eyebrow": "Career",

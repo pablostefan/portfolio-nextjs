@@ -1,5 +1,6 @@
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { AiWork } from '@/components/nucleo/AiWork';
 import { Career, Chapter, Footer, Header, OpenSource, Words, Work, Writing } from '@/components/nucleo/Sections';
 import { Stage } from '@/components/nucleo/Stage';
 import { ScrollShell } from '@/components/nucleo/ScrollShell';
@@ -37,6 +38,7 @@ async function HomePage({ params }: HomePageProps) {
         {content.chapters.slice(0, last).map((c, i) => <Chapter key={c.id} content={content} i={i} />)}
         <div className="solid" data-solid>
           <Work content={content} />
+          <AiWork content={content} />
           <Career content={content} />
           <OpenSource content={content} />
           <Words content={content} />

@@ -23,6 +23,7 @@ function indexIds({ chapters, profile, projects, posts }: SiteContent): string[]
   return [
     ...chapters.slice(0, last).map((c) => c.id),
     'trabalho',
+    'ia',
     'trajetoria',
     ...(hasOpenSource ? ['codigo'] : []),
     ...((profile.recommendations ?? []).length > 0 ? ['recomendacoes'] : []),
@@ -37,6 +38,7 @@ export async function Header({ content }: Props) {
   const other = locale === 'pt' ? 'en' : 'pt';
   const blockLabels: Record<string, string> = {
     trabalho: tr('index.work'),
+    ia: tr('index.ai'),
     trajetoria: tr('index.career'),
     codigo: tr('index.open_source'),
     recomendacoes: tr('index.words'),
