@@ -9,7 +9,7 @@ Guia prático para atualizar os dados do site a partir de PDFs do LinkedIn e cer
 O site usa **GitHub Actions** para processar PDFs automaticamente. O fluxo é:
 
 ```
-Upload de PDF → git push main → Action roda script → JSON atualizado → deploy automático
+Upload de PDF → merge na main → Action roda script → PR com o JSON atualizado → você aprova o CI e faz o merge → deploy automático
 ```
 
 Existem **dois pipelines independentes**:
@@ -35,11 +35,12 @@ Existem **dois pipelines independentes**:
    cp ~/Downloads/Profile.pdf uploads/linkedin/
    ```
 
-3. **Fazer push para main**
+3. **Levar o PDF para a main** (por PR, se a main exigir PR)
    ```bash
    git add uploads/linkedin/
+   git switch -c upload/linkedin
    git commit -m "chore: upload LinkedIn PDF for profile update"
-   git push
+   git push -u origin upload/linkedin   # abra o PR e faça o merge
    ```
 
 4. **O que acontece automaticamente:**
@@ -47,12 +48,12 @@ Existem **dois pipelines independentes**:
    - `parse-linkedin-pdf.js` extrai: resumo (about), experiências, skills
    - `enhance-profile-ai.js` melhora o texto PT e gera tradução EN com IA (GPT-4o)
    - `data/profile.json` é atualizado
-   - O PDF é **deletado** do repositório (privacidade)
-   - Commit automático: `"chore: update profile from LinkedIn PDF [skip ci]"`
-   - `deploy.yml` faz deploy na Vercel
+   - A Action abre um PR `bot/profile-pdf-…` que atualiza o JSON e **apaga** o PDF
+   - No PR, clique em **Approve workflows to run**, espere o CI e faça o merge
+   - O merge dispara o `deploy.yml`
 
 5. **Verificar resultado**
-   - Veja o diff no commit gerado pela Action
+   - Veja o diff no PR aberto pela Action
    - Acesse o site para confirmar as mudanças
 
 ### Opção: pular a IA
@@ -102,20 +103,23 @@ GITHUB_TOKEN=ghp_xxx npm run update-profile:ai
    cp ~/Downloads/"App Development with Swift.pdf" uploads/certs/
    ```
 
-3. **Fazer push para main**
+3. **Levar o PDF para a main** (por PR, se a main exigir PR)
    ```bash
    git add uploads/certs/
+   git switch -c upload/certs
    git commit -m "chore: upload certification PDFs"
-   git push
+   git push -u origin upload/certs   # abra o PR e faça o merge
    ```
 
 4. **O que acontece automaticamente:**
    - GitHub Action detecta PDFs em `uploads/certs/`
    - `parse-cert-pdfs.js` detecta o formato de cada PDF automaticamente
    - `data/certifications.json` é atualizado (merge com existentes)
-   - Os PDFs são **deletados** do repositório
-   - Commit automático: `"chore: update certifications from PDFs [skip ci]"`
-   - Deploy automático na Vercel
+   - A Action abre um PR `bot/certifications-…` que atualiza o JSON e **apaga** os PDFs
+   - No PR, clique em **Approve workflows to run**, espere o CI e faça o merge
+   - O merge dispara o deploy na Vercel
+
+> Para a Action abrir PRs, ligue **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
 
 ### Opção: rodar localmente
 
@@ -274,7 +278,8 @@ Se GitHub, Credly ou Medium estiverem fora do ar, a página continua funcionando
 | Profile não mudou | PDF não tem seção "Summary" ou "Experience" legível | Verificar o output da Action nos logs |
 | IA não rodou | `skip_ai` marcado ou GITHUB_TOKEN sem permissão `models:read` | Verificar permissions do workflow |
 | Certificado duplicado | Mesmo `credentialId` já existe | Normal — o parser faz merge e atualiza |
-| Deploy não aconteceu | Commit tem `[skip ci]` e deploy.yml ouve push | O push subsequente (da Action) dispara o deploy |
+| Deploy não aconteceu | O PR aberto pela Action ainda não recebeu merge | Fazer o merge do PR |
+| Action falhou ao abrir o PR | Permissão de criar PR desligada | Settings → Actions → General → Allow GitHub Actions to create and approve pull requests |
 | Texto em EN ficou igual ao PT | IA falhou silenciosamente | Rodar `npm run update-profile:ai` manualmente com token válido |
 
 ---
