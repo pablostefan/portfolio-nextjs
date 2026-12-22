@@ -54,7 +54,7 @@ export async function Header({ content }: Props) {
           {indexEntries.map((entry, i) => (
             <li key={entry.id} className="mono" data-index-item={entry.id}>
               <a href={`#${entry.id}`}>
-                {entry.label}
+                {String(i + 1).padStart(2, '0')} {entry.label}
               </a>
             </li>
           ))}
@@ -74,6 +74,10 @@ export async function Chapter({ content, i }: Props & { i: number }) {
   return (
     <section className="ch" id={c.id} data-chapter data-reveal aria-labelledby={`${c.id}-t`}>
       <div className="copy">
+        <div className="lbl mono">
+          <b>{String(i + 1).padStart(2, '0')}</b>
+          <span>{c.eyebrow === c.index ? c.index : `${c.index} · ${c.eyebrow}`}</span>
+        </div>
         <Title lines={c.title} as={i === 0 ? 'h1' : 'h2'} id={`${c.id}-t`} />
         <div className="body"><Rich text={c.body} /></div>
         {c.stats && (
@@ -120,13 +124,25 @@ export async function Work({ content }: Props) {
   const items = (profile.projects ?? [])
     .filter((p) => p.kind !== 'open-source')
     .sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
+  const facts = profile.facts ?? [];
   // Apps with store screenshots go in a gallery of whole square images; the rest are text cards.
   const apps = items.filter((p) => p.image);
   const others = items.filter((p) => !p.image);
   return (
     <section className="block" id="trabalho" aria-labelledby="trabalho-t" data-reveal>
+      <div className="lbl mono"><b>✦</b><span>{tr('work.eyebrow')}</span></div>
       <h2 className="sec" id="trabalho-t"><Inline text={pick(site.sections.work.title, locale)} /></h2>
       <p className="lead">{tr('work.lead')}</p>
+      {facts.length > 0 && (
+        <dl className="facts">
+          {facts.map((f) => (
+            <div key={f.label.pt}>
+              <dd>{locale === 'en' && f.valueEn ? f.valueEn : f.value}</dd>
+              <dt className="mono">{pick(f.label, locale)}</dt>
+            </div>
+          ))}
+        </dl>
+      )}
       {apps.length > 0 && (
         <>
           <h3 className="sub mono">{tr('work.apps')}<span className="swipe">{tr('work.swipe')} →</span></h3>
@@ -190,6 +206,7 @@ export async function Career({ content }: Props) {
   const { profile, locale } = content;
   return (
     <section className="block" id="trajetoria" aria-labelledby="trajetoria-t" data-reveal>
+      <div className="lbl mono"><b>✦</b><span>{tr('career.eyebrow')}</span></div>
       <h2 className="sec" id="trajetoria-t"><Inline text={tr('career.title')} /></h2>
       <ol className="career">
         {profile.experience.map((e, i) => (
@@ -231,6 +248,7 @@ export async function OpenSource({ content }: Props) {
   if (rows.length === 0) return null;
   return (
     <section className="block" id="codigo" aria-labelledby="codigo-t" data-reveal>
+      <div className="lbl mono"><b>✦</b><span>{tr('open_source.eyebrow')}</span></div>
       <h2 className="sec" id="codigo-t"><Inline text={pick(site.sections.openSource.title, locale)} /></h2>
       <ul className="rows">
         {rows.map((r) => {
@@ -297,6 +315,7 @@ export async function Words({ content }: Props) {
     (r.lang ?? 'pt') === 'pt' ? tr('words.original_pt') : tr('words.original_en');
   return (
     <section className="block" id="recomendacoes" aria-labelledby="recomendacoes-t" data-reveal>
+      <div className="lbl mono"><b>✦</b><span>{tr('words.eyebrow')}</span></div>
       <h2 className="sec" id="recomendacoes-t"><Inline text={pick(site.sections.words.title, locale)} /></h2>
       <div className="quotes">
         {top.map((r) => <Quote key={r.author} r={r} locale={locale} big originalLabel={originalLabel(r)} />)}
@@ -311,7 +330,7 @@ export async function Words({ content }: Props) {
       )}
       {highlights.length > 0 && (
         <>
-          <div className="lbl mono hl-lbl"><span>{tr('highlights.eyebrow')}</span></div>
+          <div className="lbl mono hl-lbl"><b>✦</b><span>{tr('highlights.eyebrow')}</span></div>
           <ul className="highlights">
             {highlights.map((h) => (
               <li key={h.title.pt}>
@@ -334,6 +353,7 @@ export async function Writing({ content }: Props) {
   const fmt = new Intl.DateTimeFormat(locale === 'pt' ? 'pt-BR' : 'en-US', { month: 'short', year: 'numeric' });
   return (
     <section className="block" id="escritos" aria-labelledby="escritos-t" data-reveal>
+      <div className="lbl mono"><b>✦</b><span>{tr('writing.eyebrow')}</span></div>
       <h2 className="sec" id="escritos-t"><Inline text={pick(site.sections.writing.title, locale)} /></h2>
       <ul className="rows">
         {posts.map((p) => (
@@ -355,7 +375,8 @@ export async function Footer({ content }: Props) {
   const { site, locale } = content;
   return (
     <footer className="foot mono">
-      <span>{site.brand.name}</span>
+      <span>{site.brand.name} · {pick(site.brand.edition, locale)}</span>
+      <span>{tr('footer.built')}</span>
       <a href="#top">{tr('footer.top')} ↑</a>
     </footer>
   );
