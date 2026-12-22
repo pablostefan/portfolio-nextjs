@@ -23,7 +23,7 @@ img { display: block; max-width: 100% }
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px }
 ::selection { background: var(--accent); color: var(--onaccent) }
 
-.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; line-height: 1.5 }
+.mono { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.5 }
 .skip { position: fixed; left: 16px; top: -60px; z-index: 20; background: var(--ink); color: var(--bg); padding: 10px 14px; text-decoration: none }
 .skip:focus { top: 16px }
 
@@ -64,9 +64,7 @@ section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: 
 .lbl { color: var(--muted); display: flex; gap: 14px; margin-bottom: 26px }
 .lbl b { color: var(--accent); font-weight: 400 }
 .big { font-family: var(--display); font-weight: 300; font-size: var(--h1); line-height: .92; letter-spacing: -.055em }
-.big em, .sec em { font-style: normal }
-/* The accent word stays only on the first and last screens of each page. */
-#pecas .big em, #contato .big em, #inicio .big em, #comece .big em { color: var(--accent) }
+.big em, .sec em { font-style: normal; color: var(--accent) }
 .line { display: block; overflow: hidden; padding-bottom: .2em; margin-bottom: -.14em }
 .line > span { display: block; transition: transform 1.1s var(--ease) }
 .js [data-reveal] .line > span { transform: translateY(108%) rotate(3deg); transform-origin: left top }
@@ -97,6 +95,18 @@ section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: 
 .lead { color: var(--muted); margin-top: 22px; max-width: 520px }
 .block > * { transition: opacity 1s var(--ease), transform 1s var(--ease) }
 .js .block:not(.in) > .sec, .js .block:not(.in) > .lead { opacity: 0; transform: translateY(20px) }
+
+/* Items of the solid blocks arrive one by one, covers unmask as they land. */
+.rv { transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms) }
+.js .rv:not(.in) { opacity: 0; transform: translateY(36px) }
+.apps .cover { clip-path: inset(0 0 0 0); transition: clip-path 1.1s var(--ease) calc(var(--i, 0) * 90ms + .1s) }
+.js .apps li:not(.in) .cover { clip-path: inset(0 0 100% 0) }
+.career > li { transition: opacity .9s var(--ease), transform .9s var(--ease), padding .5s var(--ease), background .5s var(--ease); position: relative }
+.career > li::before { content: ''; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--accent); transition: width .8s var(--ease) }
+.career > li:hover::before { width: 100% }
+.career > li:hover h3 { transform: translateX(10px) }
+.career h3 { transition: transform .6s var(--ease) }
+.quotes figure { transition: opacity .9s var(--ease), transform .9s var(--ease), border-color .4s }
 
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; margin: 64px 0 80px; border-top: 1px solid var(--line); padding-top: 32px }
 .facts div { display: flex; flex-direction: column; gap: 8px }
@@ -135,6 +145,14 @@ summary { cursor: pointer; color: var(--ink); list-style: none; width: fit-conte
 summary::-webkit-details-marker { display: none }
 summary::before { content: '+ '; }
 details[open] > summary::before { content: '− ' }
+
+.certs { list-style: none }
+.certs > li { display: grid; grid-template-columns: 260px 1fr; gap: 32px; padding: 0 0 26px }
+.certs > li:last-child { padding-bottom: 0 }
+.certs .when { color: var(--muted); padding-top: 3px }
+.certs ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 16px; color: var(--muted) }
+.certs a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px }
+.certs a:hover { border-color: var(--ink) }
 
 .rows { list-style: none; margin-top: 56px; border-top: 1px solid var(--line) }
 .rows a { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .5s var(--ease) }
@@ -178,6 +196,7 @@ details[open] > summary::before { content: '− ' }
   .block { padding: 110px 22px 90px }
   .career > li { grid-template-columns: 1fr; gap: 6px }
   .career .when { padding-top: 0 }
+  .certs > li { grid-template-columns: 1fr; gap: 8px }
   .rows a { grid-template-columns: 1fr; gap: 6px }
 }
 /* Stacked layout (portrait phones and tablets): the engine puts the phone in the top band,
@@ -238,7 +257,7 @@ details[open] > summary::before { content: '− ' }
   html { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important; animation: none !important }
   .js [data-reveal] .line > span, .js .ch:not(.in) .body, .js .ch:not(.in) .stats, .js .ch:not(.in) .links,
-  .js .block:not(.in) > .sec, .js .block:not(.in) > .lead { transform: none !important; opacity: 1 !important }
+  .js .block:not(.in) > .sec, .js .block:not(.in) > .lead, .js .rv:not(.in) { transform: none !important; opacity: 1 !important; clip-path: none !important }
 }
 
 /* ─── Morphix page (/morphix/[locale]) ─────────────────── */

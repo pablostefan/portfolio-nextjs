@@ -36,7 +36,8 @@
     "title": "Where I've *worked*.",
     "current": "Present",
     "more": "Details",
-    "education": "Education"
+    "education": "Education",
+    "certifications": "Certifications"
   },
   "open_source": {
     "eyebrow": "Open source",
