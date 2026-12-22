@@ -131,28 +131,12 @@
       "credentialUrl": "https://certificados.xpeducacao.com.br"
     },
     {
-      "id": "coodesh-flutter",
-      "name": "Flutter",
-      "issuer": "Coodesh",
-      "issueDate": "2023-08",
-      "credentialId": "8639ab20-3c84-11ee-9234-83e79ee27e51",
-      "credentialUrl": "https://coodesh.com/share/certificate/8639ab20-3c84-11ee-9234-83e79ee27e51"
-    },
-    {
       "id": "udemy-kotlin",
       "name": "Desenvolvimento de Aplicativos Android usando Kotlin",
       "issuer": "Udemy",
       "issueDate": "2023-07",
       "credentialId": "UC-08e56b62-acf8-4a53-a9eb-b4ad2be4bddb",
       "credentialUrl": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-08e56b62-acf8-4a53-a9eb-b4ad2be4bddb.pdf"
-    },
-    {
-      "id": "udemy-flutter",
-      "name": "Aprenda Flutter e Desenvolva Apps Para Android e IOS 2022",
-      "issuer": "Udemy",
-      "issueDate": "2023-07",
-      "credentialId": "UC-2d0993dc-b188-4542-951d-570210fa40a3",
-      "credentialUrl": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-2d0993dc-b188-4542-951d-570210fa40a3.pdf"
     }
   ]
 }
