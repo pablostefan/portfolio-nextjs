@@ -84,8 +84,11 @@ export function ScrollShell() {
     const itemIo = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
         if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        itemIo.unobserve(e.target);
+        const el = e.target as HTMLElement;
+        el.classList.add('in');
+        itemIo.unobserve(el);
+        // A swipeable strip (apps on phones) reveals together, so nothing pops in while the finger drags it.
+        if (el.dataset.strip) el.parentElement?.querySelectorAll('.rv').forEach((s) => { s.classList.add('in'); itemIo.unobserve(s); });
       }),
       { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
     );
@@ -93,6 +96,9 @@ export function ScrollShell() {
       const sibs = el.parentElement ? Array.from(el.parentElement.children) : [];
       el.style.setProperty('--i', String(Math.max(0, sibs.indexOf(el)) % 3));
       el.classList.add('rv');
+      const strip = el.parentElement && /auto|scroll/.test(getComputedStyle(el.parentElement).overflowX);
+      if (strip && sibs.indexOf(el) > 0) return; // the first card of a strip speaks for all of them
+      if (strip) el.dataset.strip = '1';
       itemIo.observe(el);
     });
     document.documentElement.classList.add('js');
