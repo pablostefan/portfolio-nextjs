@@ -10,6 +10,9 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+        # three 0.x muda o render a cada versão: vem num PR próprio, para testar o 3D.
+        # 0.187 (dez/2026) deixou o painel de diff do Morphix bem mais claro no celular.
+        exclude-patterns: [three, "@types/three"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
