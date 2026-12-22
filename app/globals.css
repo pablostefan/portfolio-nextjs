@@ -77,7 +77,7 @@ section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: 
 .stats { display: flex; gap: 36px; margin-top: 34px; transition: opacity 1s var(--ease) .4s }
 .stats div { display: flex; flex-direction: column-reverse; gap: 6px }
 .stats dt { color: var(--muted) }
-.stats dd { font-family: var(--display); font-weight: 300; font-size: 34px; letter-spacing: -.03em; line-height: 1.1 }
+.stats dd { white-space: nowrap; font-family: var(--display); font-weight: 300; font-size: 34px; letter-spacing: -.03em; line-height: 1.1 }
 .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; transition: opacity 1s var(--ease) .4s }
 .links a { text-decoration: none; border: 1px solid var(--line); padding: 14px 20px; transition: background .4s var(--ease), color .4s var(--ease), border-color .4s }
 .links a:hover, .links a.p { background: var(--accent); color: var(--onaccent); border-color: var(--accent) }
@@ -217,7 +217,7 @@ details[open] > summary::before { content: '− ' }
   body { font-size: 17px }
   header nav { gap: 14px }
   header nav .hide-sm { display: none }
-  section.ch { padding: 96px 22px 56px }
+  section.ch { padding: 96px 22px 32px }
   .scrollhint { display: none }
   .stats { gap: 22px }
   .stats dd { font-size: 28px }

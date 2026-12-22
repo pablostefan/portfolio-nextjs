@@ -73,9 +73,12 @@ async function Code({ text, file, lang = 'dart' }: { text: string; file?: string
   );
 }
 
+const BLOCKS = 4;
+
 export async function MxHeader({ locale }: { locale: Locale }) {
   const tr = await getTranslations('morphix');
   const other = locale === 'pt' ? 'en' : 'pt';
+  // Studio, gallery, features and install sit between the last two chapters.
   const entries = [
     ...mx.chapters.slice(0, -1).map((c) => ({ id: c.id, label: pick(c.index, locale) })),
     { id: 'studio', label: tr('index.studio') },
@@ -95,7 +98,7 @@ export async function MxHeader({ locale }: { locale: Locale }) {
           <a className="hide-sm" href="#studio">{tr('nav.studio')}</a>
           <a className="hide-sm" href="#recursos">{tr('nav.features')}</a>
           <a href={`/${locale}`}>{tr('nav.portfolio')}</a>
-          <a href={`/morphix/${other}`} hrefLang={other} lang={other} aria-label={other === 'en' ? 'View this page in English' : 'Ver esta página em português'}>{other.toUpperCase()}</a>
+          <a href={`/morphix/${other}`} hrefLang={other} lang={other} aria-label={other === 'en' ? 'EN, view this page in English' : 'PT, ver esta página em português'}>{other.toUpperCase()}</a>
         </nav>
       </header>
       <nav className="index" aria-label={(await getTranslations('chapter'))('index_label')}>
@@ -116,10 +119,12 @@ export async function MxChapter({ locale, i }: { locale: Locale; i: number }) {
   const tr = await getTranslations('morphix');
   const c = mx.chapters[i] as (typeof mx.chapters)[number] & { code?: string; codeFile?: string; codeLang?: string; outputs?: string[]; stats?: { value: string; valueEn?: string; label: L }[] };
   const lastIdx = mx.chapters.length - 1;
+  // Same number as in the side index: the closing chapter comes after the four content blocks.
+  const number = i === lastIdx ? i + 1 + BLOCKS : i + 1;
   return (
     <section className="ch" id={c.id} data-chapter data-reveal aria-labelledby={`${c.id}-t`}>
       <div className="copy">
-        <div className="lbl mono"><b>{String(i + 1).padStart(2, '0')}</b><span>{pick(c.eyebrow, locale)}</span></div>
+        <div className="lbl mono"><b>{String(number).padStart(2, '0')}</b><span>{pick(c.eyebrow, locale)}</span></div>
         <Title lines={c.title[locale]} as={i === 0 ? 'h1' : 'h2'} id={`${c.id}-t`} />
         <div className="body"><Rich text={pick(c.body, locale)} /></div>
         {c.code && (

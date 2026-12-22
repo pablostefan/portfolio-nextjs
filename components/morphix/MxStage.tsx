@@ -34,10 +34,14 @@ export function MxStage({ config }: MxStageProps) {
     const onRestored = () => { if (!dispose) start(); };
     canvas.addEventListener('webglcontextlost', onLost);
     canvas.addEventListener('webglcontextrestored', onRestored);
-    start();
+    // Build the scene once the browser is idle, so text paints and taps respond first.
+    const idle = 'requestIdleCallback' in window;
+    const pending = idle ? requestIdleCallback(() => start(), { timeout: 800 }) : window.setTimeout(start, 200);
 
     return () => {
       cancelled = true;
+      if (idle) cancelIdleCallback(pending);
+      else clearTimeout(pending);
       canvas.removeEventListener('webglcontextlost', onLost);
       canvas.removeEventListener('webglcontextrestored', onRestored);
       dispose?.();
