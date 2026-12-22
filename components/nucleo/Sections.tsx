@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import type { SiteContent } from '@/lib/content';
 import { t as pick } from '@/lib/content';
 import type { ProfileProject, Recommendation } from '@/types';
+import { Certifications } from './Certifications';
 import { Inline, Rich, Title } from './Text';
 
 type Props = { content: SiteContent };
@@ -214,6 +215,7 @@ export async function Career({ content }: Props) {
           </li>
         ))}
       </ol>
+      <Certifications />
     </section>
   );
 }
