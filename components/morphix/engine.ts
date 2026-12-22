@@ -334,7 +334,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
   const col = new THREE.Color();
   const wp = new THREE.Vector3(), nrm = new THREE.Vector3();
   const clock = new THREE.Clock();
-  let s = scrollState.s, raf = 0;
+  let s = scrollState.s, raf = 0, disposed = false;
 
   function frame() {
     raf = requestAnimationFrame(frame);
@@ -455,9 +455,13 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
     cam.lookAt(0, 0, 0);
     renderer.render(scene, cam);
   }
-  frame();
+  // Compile shaders off the main thread where the browser supports it, then start drawing.
+  const begin = () => { if (!disposed) { clock.start(); frame(); } };
+  if (renderer.extensions.has('KHR_parallel_shader_compile')) renderer.compileAsync(scene, cam).then(begin, begin);
+  else begin();
 
   return () => {
+    disposed = true;
     cancelAnimationFrame(raf);
     removeEventListener('pointermove', onMove);
     removeEventListener('resize', resize);

@@ -13,7 +13,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const l = locale === 'en' ? 'en' : 'pt';
-  return { title: `${content[l].title} · Morphix`, description: content[l].intro,
+  return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://pablostefan.com.br'), title: `${content[l].title} · Morphix`, description: content[l].intro,
     alternates: { canonical: `/morphix/${l}/presentation`, languages: { pt: '/morphix/pt/presentation', en: '/morphix/en/presentation' } } };
 }
 

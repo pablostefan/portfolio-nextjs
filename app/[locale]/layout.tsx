@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Hanken_Grotesk, IBM_Plex_Mono } from 'next/font/google';
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import site from '@/content/site.json';
 import { locales, type Locale } from '@/i18n';
@@ -68,7 +67,6 @@ async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const { locale } = await params;
   if (!locales.includes(locale as Locale)) notFound();
   setRequestLocale(locale);
-  const messages = await getMessages();
 
   return (
     <html lang={locale === 'pt' ? 'pt-BR' : 'en'} className={`${sans.variable} ${mono.variable}`}>
@@ -76,7 +74,7 @@ async function LocaleLayout({ children, params }: LocaleLayoutProps) {
         <style dangerouslySetInnerHTML={{ __html: themeCss }} />
       </head>
       <body id="top">
-        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+        {children}
       </body>
     </html>
   );

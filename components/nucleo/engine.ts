@@ -42,18 +42,20 @@ const CHANGED = [1, 4, 9, 12]; // pieces that moved in the Morphix "new version"
  * - stacked (portrait phones and tablets): phone in the top band, text below it.
  * The camera distance is solved so the phone keeps the same share of the screen everywhere.
  */
-function layout(aspect: number) {
+function layout(aspect: number, height: number) {
   const stacked = aspect < 0.9;
   const tan = Math.tan(THREE.MathUtils.degToRad(16));
   // Phone height as a share of the viewport height.
-  const share = stacked ? (aspect < 0.6 ? 0.34 : 0.4) : 0.62;
+  // Short phones get a smaller, higher phone so long copy never climbs into it.
+  const short = stacked && height < 700;
+  const share = stacked ? (short ? 0.3 : aspect < 0.6 ? 0.34 : 0.4) : 0.62;
   const camZ = PH / (share * 2 * tan);
   const visH = 2 * camZ * tan, visW = visH * aspect;
   return {
     stacked,
     camZ,
-    // stacked: phone centre at 27% from the top; wide: phone centre at ~72% from the left
-    y: stacked ? visH * (0.5 - 0.27) : 0,
+    // stacked: phone centre at 27% from the top (24.5% on short phones); wide: phone centre at ~72% from the left
+    y: stacked ? visH * (0.5 - (short ? 0.245 : 0.27)) : 0,
     x: stacked ? 0 : Math.min(visW * 0.22, visW / 2 - PW * 0.75),
     spread: stacked ? Math.min(1, visW / 11) : 1,
     // Loose pieces stay off the copy: in the wide layout they scatter from the middle of the
@@ -212,7 +214,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
     mouse.ty = e.clientY / innerHeight - 0.5;
   };
   // Size from the canvas box (100lvh), not innerHeight: mobile toolbars change innerHeight on scroll.
-  let w = 0, h = 0, needsDraw = false, L = layout(1.6);
+  let w = 0, h = 0, needsDraw = false, L = layout(1.6, 900);
   const resize = () => {
     const cw = canvas.clientWidth || innerWidth, ch = canvas.clientHeight || innerHeight;
     if (cw === w && Math.abs(ch - h) < 2) return;
@@ -220,7 +222,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
     renderer.setSize(w, h, false);
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
-    L = layout(cam.aspect);
+    L = layout(cam.aspect, h);
     needsDraw = true;
   };
   addEventListener('pointermove', onMove, { passive: true });
@@ -229,7 +231,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
 
   const v = new THREE.Vector3(), qInv = new THREE.Quaternion(), qa = new THREE.Quaternion(), qh = new THREE.Quaternion(), eul = new THREE.Euler();
   const clock = new THREE.Clock();
-  let s = scrollState.s, raf = 0, splash = 0;
+  let s = scrollState.s, raf = 0, disposed = false, splash = 0;
 
   function frame() {
     raf = requestAnimationFrame(frame);
@@ -318,9 +320,13 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
     cam.lookAt(L.stacked ? 0 : 0.4, 0, 0);
     renderer.render(scene, cam);
   }
-  frame();
+  // Compile shaders off the main thread where the browser supports it, then start drawing.
+  const begin = () => { if (!disposed) { clock.start(); frame(); } };
+  if (renderer.extensions.has('KHR_parallel_shader_compile')) renderer.compileAsync(scene, cam).then(begin, begin);
+  else begin();
 
   return () => {
+    disposed = true;
     cancelAnimationFrame(raf);
     removeEventListener('pointermove', onMove);
     removeEventListener('resize', resize);
