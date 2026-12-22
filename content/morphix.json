@@ -146,7 +146,23 @@
       "body": {
         "pt": "Produto e Design podem pedir ajustes por texto, marcar um ponto ou selecionar uma região. A aprovação visual fica separada da revisão técnica da PR.",
         "en": "Product and Design can leave a note, pin a point or select an area. Visual approval stays separate from technical PR review."
-      }
+      },
+      "stats": [
+        {
+          "value": "3",
+          "label": {
+            "pt": "formas de pedir ajustes",
+            "en": "ways to request changes"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "pt": "CIs: GitHub, Azure, GitLab",
+            "en": "CIs: GitHub, Azure, GitLab"
+          }
+        }
+      ]
     },
     {
       "id": "comece",
@@ -177,8 +193,8 @@
   ],
   "studio": {
     "title": {
-      "pt": "Teste o *Studio*.",
-      "en": "Try the *Studio*."
+      "pt": "Compare *do seu jeito*.",
+      "en": "Compare *your way*."
     },
     "lead": {
       "pt": "É assim que o Studio mostra Base e Head. Teste aqui: troque o modo, o tema e a story, ou use as teclas 1 a 5.",
@@ -187,8 +203,8 @@
   },
   "gallery": {
     "title": {
-      "pt": "Capturas do *Studio*.",
-      "en": "Studio *screenshots*."
+      "pt": "O Studio, *por dentro*.",
+      "en": "Inside the *Studio*."
     },
     "lead": {
       "pt": "Capturas reais do Morphix Studio rodando o catálogo de exemplo do repositório. Escolha uma tela.",
@@ -284,8 +300,8 @@
   },
   "features": {
     "title": {
-      "pt": "*Recursos*.",
-      "en": "*Features*."
+      "pt": "O que vem *junto*.",
+      "en": "What comes *with it*."
     },
     "items": [
       {

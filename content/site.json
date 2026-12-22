@@ -17,17 +17,17 @@
     },
     "title": {
       "pt": [
-        "Design system",
-        "e animação em *escala*."
+        "Peças soltas",
+        "viram *produto*."
       ],
       "en": [
-        "Design systems",
-        "and motion at *scale*."
+        "Loose pieces",
+        "become *product*."
       ]
     },
     "alt": {
-      "pt": "Pablo Stefan: design system e animação em escala.",
-      "en": "Pablo Stefan: design systems and motion at scale."
+      "pt": "Pablo Stefan: peças soltas viram produto.",
+      "en": "Pablo Stefan: loose pieces become product."
     }
   },
   "brand": {
@@ -165,17 +165,17 @@
       },
       "title": {
         "pt": [
-          "Design system",
-          "e animação em *escala*."
+          "Peças soltas",
+          "viram *produto*."
         ],
         "en": [
-          "Design systems",
-          "and motion at *scale*."
+          "Loose parts",
+          "become *product*."
         ]
       },
       "body": {
-        "pt": "Sou **Pablo Stefan**, arquiteto de software mobile na XP Inc. Cuido da arquitetura do SOMA, o design system que 14 marcas da XP usam no dia a dia.",
-        "en": "I'm **Pablo Stefan**, mobile software architect at XP Inc. I own the architecture of SOMA, the design system 14 XP brands use every day."
+        "pt": "Sou **Pablo Stefan**, arquiteto de software mobile na XP Inc. Pego componentes, regras e animações espalhados e transformo num sistema que o time inteiro usa.",
+        "en": "I'm **Pablo Stefan**, mobile software architect at XP Inc. I take scattered components, rules and animations and turn them into a system the whole team uses."
       }
     },
     {
@@ -200,8 +200,8 @@
         ]
       },
       "body": {
-        "pt": "O **SOMA** é o design system do ecossistema XP: 14 marcas, como XP, Rico, Clear e Modal, usam os mesmos componentes. Implementei acessibilidade em mais de 250 deles e, com um padrão de testes, os chamados de suporte caíram 40% por sprint.",
-        "en": "**SOMA** is the design system of the XP ecosystem: 14 brands, such as XP, Rico, Clear and Modal, share the same components. I brought accessibility to 250+ of them and, with a widget-testing standard, support tickets per sprint fell 40%."
+        "pt": "O **SOMA** é o design system de todo o ecossistema XP: 14 marcas, como XP, Rico, Clear e Modal, usam as mesmas peças. Levei acessibilidade para cada uma delas.",
+        "en": "**SOMA** is the design system for the whole XP ecosystem: 14 brands, such as XP, Rico, Clear and Modal, share the same pieces. I brought accessibility to every one of them."
       },
       "stats": [
         {
@@ -250,8 +250,8 @@
         ]
       },
       "body": {
-        "pt": "Planejei a arquitetura de animações usada em mais de 650 pontos dos apps da XP. Todas as transições partem da mesma base.",
-        "en": "I designed the motion architecture used in 650+ places across the XP apps. Every transition starts from the same base."
+        "pt": "Desenhei a arquitetura de animações que roda em mais de 650 pontos do app da XP. Cada transição usa a mesma base, então o app inteiro se move do mesmo jeito.",
+        "en": "I designed the motion architecture running in 650+ places in the XP app. Every transition shares one base, so the whole app moves the same way."
       }
     },
     {
@@ -295,16 +295,16 @@
       "title": {
         "pt": [
           "Vamos",
-          "*conversar*."
+          "*construir*."
         ],
         "en": [
           "Let's",
-          "*talk*."
+          "*build*."
         ]
       },
       "body": {
-        "pt": "Design system, animação, Flutter: se o assunto for esse, escreva.",
-        "en": "Design systems, motion, Flutter: if it's about that, get in touch."
+        "pt": "Caju, Fiibo, Krykto, Forbes+, Foxbit Pay e Treineaqui vieram antes. O próximo pode ser o seu.",
+        "en": "Caju, Fiibo, Krykto, Forbes+, Foxbit Pay and Treineaqui came before. The next one could be yours."
       },
       "links": [
         "email",
@@ -331,8 +331,8 @@
     "$comment": "Blocos depois dos capítulos; o conteúdo vem de data/profile.json.",
     "work": {
       "title": {
-        "pt": "Apps e *projetos*.",
-        "en": "Apps and *projects*."
+        "pt": "Apps que *entreguei*.",
+        "en": "Apps I *shipped*."
       },
       "source": "profile.projects",
       "filter": {
@@ -345,15 +345,15 @@
     },
     "openSource": {
       "title": {
-        "pt": "No *GitHub*.",
-        "en": "On *GitHub*."
+        "pt": "Código *aberto*.",
+        "en": "Open *source*."
       },
       "source": "github"
     },
     "words": {
       "title": {
-        "pt": "Quem trabalhou *comigo*.",
-        "en": "Who's worked *with me*."
+        "pt": "O que dizem do *trabalho*.",
+        "en": "What people *say*."
       },
       "source": "profile.recommendations"
     },
