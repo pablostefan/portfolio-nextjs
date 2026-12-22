@@ -14,27 +14,40 @@ const isExternal = (href: string) => href.startsWith('http');
 
 // ─── Header, side index, progress ─────────────────────────────────────────────
 
-export async function Header({ content }: Props) {
-  const tr = await getTranslations();
-  const { site, locale, profile, projects, posts } = content;
-  const other = locale === 'pt' ? 'en' : 'pt';
-  const last = content.chapters.length - 1;
+/** Side index entries in page order: 3D chapters, the solid blocks that have content, then contact. */
+function indexIds({ chapters, profile, projects, posts }: SiteContent): string[] {
   const hasOpenSource =
     projects.length > 0 ||
     (profile.projects ?? []).some((p) => p.kind === 'open-source' && p.links?.github);
-  const hasRecommendations = (profile.recommendations ?? []).length > 0;
-  const hasWriting = posts.length > 0;
-
-  const indexEntries = [
-    ...content.chapters.slice(0, last).map((c) => ({ id: c.id, label: c.index })),
-    { id: 'trabalho', label: tr('index.work') },
-    { id: 'ia', label: tr('index.ai') },
-    { id: 'trajetoria', label: tr('index.career') },
-    ...(hasOpenSource ? [{ id: 'codigo', label: tr('index.open_source') }] : []),
-    ...(hasRecommendations ? [{ id: 'recomendacoes', label: tr('index.words') }] : []),
-    ...(hasWriting ? [{ id: 'escritos', label: tr('index.writing') }] : []),
-    { id: content.chapters[last].id, label: content.chapters[last].index },
+  const last = chapters.length - 1;
+  return [
+    ...chapters.slice(0, last).map((c) => c.id),
+    'trabalho',
+    'ia',
+    'trajetoria',
+    ...(hasOpenSource ? ['codigo'] : []),
+    ...((profile.recommendations ?? []).length > 0 ? ['recomendacoes'] : []),
+    ...(posts.length > 0 ? ['escritos'] : []),
+    chapters[last].id,
   ];
+}
+
+export async function Header({ content }: Props) {
+  const tr = await getTranslations();
+  const { site, locale, chapters } = content;
+  const other = locale === 'pt' ? 'en' : 'pt';
+  const blockLabels: Record<string, string> = {
+    trabalho: tr('index.work'),
+    ia: tr('index.ai'),
+    trajetoria: tr('index.career'),
+    codigo: tr('index.open_source'),
+    recomendacoes: tr('index.words'),
+    escritos: tr('index.writing'),
+  };
+  const indexEntries = indexIds(content).map((id) => ({
+    id,
+    label: chapters.find((c) => c.id === id)?.index ?? blockLabels[id],
+  }));
 
   return (
     <>
@@ -76,7 +89,7 @@ export async function Chapter({ content, i }: Props & { i: number }) {
     <section className="ch" id={c.id} data-chapter data-reveal aria-labelledby={`${c.id}-t`}>
       <div className="copy">
         <div className="lbl mono">
-          <b>{String(i + 1).padStart(2, '0')}</b>
+          <b>{String(indexIds(content).indexOf(c.id) + 1).padStart(2, '0')}</b>
           <span>{c.eyebrow === c.index ? c.index : `${c.index} · ${c.eyebrow}`}</span>
         </div>
         <Title lines={c.title} as={i === 0 ? 'h1' : 'h2'} id={`${c.id}-t`} />
@@ -240,12 +253,12 @@ export async function Career({ content }: Props) {
 
 export async function OpenSource({ content }: Props) {
   const tr = await getTranslations();
-  const { projects, profile, locale, site } = content;
+  const { projects, locale, site } = content;
   const notes: Record<string, L> = site.sources.githubNotes ?? {};
-  // Live GitHub data first; the curated list fills in when the API is down.
+  // Live GitHub data first; the same curated list, without stars or language, when the API is down.
   const rows = projects.length > 0
     ? projects.map((p) => ({ key: String(p.id), name: p.name, desc: notes[p.name] ? pick(notes[p.name], locale) : p.description ?? '', meta: [p.language, p.stargazers_count ? `★ ${p.stargazers_count}` : null].filter(Boolean).join(' · '), href: p.html_url }))
-    : (profile.projects ?? []).filter((p) => p.kind === 'open-source' && p.links?.github).map((p) => ({ key: p.name, name: p.name, desc: pick(p.description, locale), meta: (p.tags ?? []).join(' · '), href: p.links!.github! }));
+    : site.sources.githubFeatured.map((name) => ({ key: name, name, desc: notes[name] ? pick(notes[name], locale) : '', meta: 'GitHub', href: `https://github.com/${site.sources.githubUser}/${name}` }));
   if (rows.length === 0) return null;
   return (
     <section className="block" id="codigo" aria-labelledby="codigo-t" data-reveal>

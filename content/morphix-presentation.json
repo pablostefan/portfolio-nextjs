@@ -15,7 +15,7 @@
         "tag": "CATÁLOGO",
         "title": "Comece pelo que já existe.",
         "body": "Explore componentes, páginas e fluxos Flutter. Altere propriedades, temas e marcas. Injete dados de teste para simular carregamento, erro e sucesso.",
-        "image": "/morphix/catalog.png",
+        "image": "/morphix/catalog.webp",
         "alt": "Ds Notice com variantes e controles de propriedades no catálogo"
       },
       {
@@ -24,7 +24,7 @@
         "tag": "REVISÃO VISUAL",
         "title": "Revise mudanças e peça ajustes.",
         "body": "Compare cada etapa antes e depois da mudança. Confira a leitura simulada de acessibilidade e teste textos longos em telas estreitas. Na revisão compartilhada, peça ajustes por texto, ponto ou região.",
-        "image": "/morphix/flow.png",
+        "image": "/morphix/flow.webp",
         "alt": "Etapa de cadastro antes e depois da mudança"
       },
       {
@@ -33,7 +33,7 @@
         "tag": "CENTRAL DE IMPACTO",
         "title": "Entenda o alcance da mudança.",
         "body": "Siga o grafo do botão até as telas que o usam. Compare PRs e versões candidatas (RCs), incluindo acessibilidade e limites visuais quando disponíveis. Governança mostra adoção e usos depreciados. Analytics confere eventos e parâmetros dos fluxos Flutter.",
-        "image": "/morphix/graph.png",
+        "image": "/morphix/graph.webp",
         "alt": "Grafo de dependências do DsButton até páginas e fluxos"
       },
       {
@@ -50,7 +50,7 @@
         "tag": "NO SEU FLUXO",
         "title": "Integre revisão e suporte.",
         "body": "Execute a análise no GitHub Actions, Azure Pipelines ou GitLab CI. Vincule chamados do GitHub Issues ou Azure Boards aos componentes e configure avisos de PRs e RCs no Teams ou Slack.",
-        "image": "/morphix/cuts.png",
+        "image": "/morphix/cuts.webp",
         "alt": "Relatório da versão candidata com plano de testes e limites visuais"
       }
     ],
@@ -73,7 +73,7 @@
         "tag": "CATALOG",
         "title": "Start with what already exists.",
         "body": "Explore Flutter components, pages and flows. Change properties, themes and brands. Inject test data to simulate loading, failure and success.",
-        "image": "/morphix/catalog.png",
+        "image": "/morphix/catalog.webp",
         "alt": "Ds Notice with variants and property controls in the catalog"
       },
       {
@@ -82,7 +82,7 @@
         "tag": "VISUAL REVIEW",
         "title": "Review changes and request adjustments.",
         "body": "Compare each step before and after a change. Check simulated screen reader output and long text on narrow screens. In shared reviews, request changes with a note, pin or region.",
-        "image": "/morphix/flow.png",
+        "image": "/morphix/flow.webp",
         "alt": "Sign-up step before and after a change"
       },
       {
@@ -91,7 +91,7 @@
         "tag": "IMPACT CENTER",
         "title": "Understand the reach of a change.",
         "body": "Trace the button to the screens that use it. Compare PRs and release candidates (RCs), including accessibility and visual limits where available. Governance tracks adoption and deprecated usage. Analytics checks events and parameters in Flutter flows.",
-        "image": "/morphix/graph.png",
+        "image": "/morphix/graph.webp",
         "alt": "Dependency graph from DsButton to pages and flows"
       },
       {
@@ -108,7 +108,7 @@
         "tag": "YOUR WORKFLOW",
         "title": "Connect review and support.",
         "body": "Run checks in GitHub Actions, Azure Pipelines or GitLab CI. Link GitHub Issues or Azure Boards tickets to components and configure PR and RC notifications in Teams or Slack.",
-        "image": "/morphix/cuts.png",
+        "image": "/morphix/cuts.webp",
         "alt": "Release candidate report with a test plan and visual limits"
       }
     ],
