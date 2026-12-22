@@ -271,8 +271,8 @@
       "name": "GTA VI HUD",
       "kind": "side",
       "description": {
-        "pt": "Mostrador animado para relógios Garmin, uma homenagem ao GTA 6: cidade neon no fim de tarde, passos viram dinheiro, a bateria vira NOS e, quando o estresse sobe, as estrelas de procurado ficam vermelhas e uma viatura ronda o mapa. Tem cenas sazonais e fica dourado nas horas iguais, como 11:11. Feito em Monkey C com o Connect IQ SDK, com micro-camadas, dirty-check e lazy loading de temas para rodar fluido com pouca memória e bateria.",
-        "en": "An animated Garmin watch face that pays tribute to GTA 6: a neon city at sunset, steps shown as cash, battery as NOS, and when stress rises the wanted stars turn red and a police car patrols the map. It has seasonal scenes and turns gold on repeating times like 11:11. Built in Monkey C with the Connect IQ SDK, using micro-layers, dirty checks and lazy-loaded themes to stay smooth on little memory and battery."
+        "pt": "Mostrador animado para relógios Garmin, em homenagem ao GTA 6: os passos viram dinheiro, a bateria vira NOS e, com o estresse alto, as estrelas de procurado ficam vermelhas. Feito em Monkey C, com micro-camadas e dirty-check para rodar fluido com pouca memória e bateria.",
+        "en": "An animated Garmin watch face that pays tribute to GTA 6: steps turn into cash, the battery becomes NOS, and when stress runs high the wanted stars turn red. Built in Monkey C, with micro-layers and dirty checks to stay smooth on little memory and battery."
       },
       "category": {
         "pt": "Projeto pessoal",
@@ -423,8 +423,8 @@
       "name": "Krykto",
       "kind": "app",
       "description": {
-        "pt": "Rede social para investidores de criptomoedas.",
-        "en": "A social network for crypto investors."
+        "pt": "Carteira de criptomoedas e rede social para investidores, em Flutter. Fiz as telas a partir do Figma, com animações e gráficos dinâmicos.",
+        "en": "A crypto wallet and social network for investors, built in Flutter. I built the screens from Figma designs, with animations and dynamic charts."
       },
       "category": {
         "pt": "Criptomoedas",
@@ -825,8 +825,8 @@
         "en": "Merit recognition at XP Inc."
       },
       "description": {
-        "pt": "Com oito meses de casa.",
-        "en": "Eight months after joining."
+        "pt": "Recebido com oito meses na empresa.",
+        "en": "Received eight months after joining."
       }
     },
     {
@@ -836,8 +836,8 @@
         "en": "Apple certification: App Development with Swift"
       },
       "description": {
-        "pt": "Certified User, pela Certiport.",
-        "en": "Certified User, via Certiport."
+        "pt": "Certified User, emitida pela Certiport.",
+        "en": "Certified User, issued by Certiport."
       }
     },
     {
