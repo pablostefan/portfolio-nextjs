@@ -1,6 +1,112 @@
 {
   "certifications": [
     {
+      "id": "claude-101",
+      "name": "Claude 101",
+      "issuer": "Anthropic",
+      "issueDate": "2026-12",
+      "credentialId": "8600d5837fd8c6fb8b4e5516e5feec23",
+      "credentialUrl": "https://academy.claude.com/verify/8600d5837fd8c6fb8b4e5516e5feec23"
+    },
+    {
+      "id": "claude-code-101",
+      "name": "Claude Code 101",
+      "issuer": "Anthropic",
+      "issueDate": "2026-12",
+      "credentialId": "fd650bba2a1e019b1fd28cd6d52be91b",
+      "credentialUrl": "https://academy.claude.com/verify/fd650bba2a1e019b1fd28cd6d52be91b"
+    },
+    {
+      "id": "claude-platform-101",
+      "name": "Claude Platform 101",
+      "issuer": "Anthropic",
+      "issueDate": "2026-12",
+      "credentialId": "c234a66b446e0378094e5a6b32f24d4c",
+      "credentialUrl": "https://academy.claude.com/verify/c234a66b446e0378094e5a6b32f24d4c"
+    },
+    {
+      "id": "aws-ai-basics",
+      "name": "AWS Knowledge: AI Basics",
+      "issuer": "AWS",
+      "issueDate": "2026-12",
+      "credentialId": "ed4bb023-2f73-4fe6-94a6-1179b127bae6",
+      "credentialUrl": "https://www.credly.com/badges/ed4bb023-2f73-4fe6-94a6-1179b127bae6/public_url"
+    },
+    {
+      "id": "aws-amazon-q-developer",
+      "name": "AWS Knowledge: Amazon Q Developer Fundamentals",
+      "issuer": "AWS",
+      "issueDate": "2026-12",
+      "credentialId": "5bf441de-6d10-4320-abac-1cf8b1757094",
+      "credentialUrl": "https://www.credly.com/badges/5bf441de-6d10-4320-abac-1cf8b1757094/public_url"
+    },
+    {
+      "id": "aws-transform",
+      "name": "AWS Knowledge: AWS Transform Fundamentals",
+      "issuer": "AWS",
+      "issueDate": "2026-12",
+      "credentialId": "5f6620af-82da-41ca-953a-1e7ba6f254c3",
+      "credentialUrl": "https://www.credly.com/badges/5f6620af-82da-41ca-953a-1e7ba6f254c3/public_url"
+    },
+    {
+      "id": "aws-ai-for-everyone",
+      "name": "AI for Everyone: Your First Practical Steps",
+      "issuer": "AWS",
+      "issueDate": "2026-12"
+    },
+    {
+      "id": "google-30460760",
+      "name": "Introduction to Generative AI",
+      "issuer": "Google",
+      "issueDate": "2026-12",
+      "credentialId": "30460760",
+      "credentialUrl": "https://www.skills.google/public_profiles/ec9870cb-0e0d-497a-b9aa-58371ce6b79a/badges/30460760"
+    },
+    {
+      "id": "google-30460767",
+      "name": "Introduction to Large Language Models",
+      "issuer": "Google",
+      "issueDate": "2026-12",
+      "credentialId": "30460767",
+      "credentialUrl": "https://www.skills.google/public_profiles/ec9870cb-0e0d-497a-b9aa-58371ce6b79a/badges/30460767"
+    },
+    {
+      "id": "google-30460788",
+      "name": "Responsible AI for Digital Leaders with Google Cloud",
+      "issuer": "Google",
+      "issueDate": "2026-12",
+      "credentialId": "30460788",
+      "credentialUrl": "https://www.skills.google/public_profiles/ec9870cb-0e0d-497a-b9aa-58371ce6b79a/badges/30460788"
+    },
+    {
+      "id": "kaggle-intro-to-machine-learning",
+      "name": "Intro to Machine Learning",
+      "issuer": "Kaggle",
+      "issueDate": "2026-12",
+      "credentialUrl": "https://www.kaggle.com/learn/certification/pablostefan/intro-to-machine-learning"
+    },
+    {
+      "id": "kaggle-intermediate-machine-learning",
+      "name": "Intermediate Machine Learning",
+      "issuer": "Kaggle",
+      "issueDate": "2026-12",
+      "credentialUrl": "https://www.kaggle.com/learn/certification/pablostefan/intermediate-machine-learning"
+    },
+    {
+      "id": "kaggle-machine-learning-explainability",
+      "name": "Machine Learning Explainability",
+      "issuer": "Kaggle",
+      "issueDate": "2026-12",
+      "credentialUrl": "https://www.kaggle.com/learn/certification/pablostefan/machine-learning-explainability"
+    },
+    {
+      "id": "kaggle-intro-to-ai-ethics",
+      "name": "Intro to AI Ethics",
+      "issuer": "Kaggle",
+      "issueDate": "2026-12",
+      "credentialUrl": "https://www.kaggle.com/learn/certification/pablostefan/intro-to-ai-ethics"
+    },
+    {
       "id": "app-development-with-swift-certified-user",
       "name": "App Development with Swift Certified User",
       "issuer": "Certiport",
@@ -23,6 +129,30 @@
       "issueDate": "2024-09",
       "credentialId": "181c5a7fea2f132b76fb4e79a5826dda",
       "credentialUrl": "https://certificados.xpeducacao.com.br"
+    },
+    {
+      "id": "coodesh-flutter",
+      "name": "Flutter",
+      "issuer": "Coodesh",
+      "issueDate": "2023-08",
+      "credentialId": "8639ab20-3c84-11ee-9234-83e79ee27e51",
+      "credentialUrl": "https://coodesh.com/share/certificate/8639ab20-3c84-11ee-9234-83e79ee27e51"
+    },
+    {
+      "id": "udemy-kotlin",
+      "name": "Desenvolvimento de Aplicativos Android usando Kotlin",
+      "issuer": "Udemy",
+      "issueDate": "2023-07",
+      "credentialId": "UC-08e56b62-acf8-4a53-a9eb-b4ad2be4bddb",
+      "credentialUrl": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-08e56b62-acf8-4a53-a9eb-b4ad2be4bddb.pdf"
+    },
+    {
+      "id": "udemy-flutter",
+      "name": "Aprenda Flutter e Desenvolva Apps Para Android e IOS 2022",
+      "issuer": "Udemy",
+      "issueDate": "2023-07",
+      "credentialId": "UC-2d0993dc-b188-4542-951d-570210fa40a3",
+      "credentialUrl": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-2d0993dc-b188-4542-951d-570210fa40a3.pdf"
     }
   ]
 }

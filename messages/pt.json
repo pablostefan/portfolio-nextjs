@@ -36,7 +36,8 @@
     "title": "Onde eu *trabalhei*.",
     "current": "Atual",
     "more": "Ver detalhes",
-    "education": "Formação"
+    "education": "Formação",
+    "certifications": "Certificações"
   },
   "open_source": {
     "eyebrow": "Código aberto",
