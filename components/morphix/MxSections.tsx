@@ -119,7 +119,6 @@ export async function MxChapter({ locale, i }: { locale: Locale; i: number }) {
   return (
     <section className="ch" id={c.id} data-chapter data-reveal aria-labelledby={`${c.id}-t`}>
       <div className="copy">
-        <div className="lbl mono"><b>{String(i + 1).padStart(2, '0')}</b><span>{pick(c.eyebrow, locale)}</span></div>
         <Title lines={c.title[locale]} as={i === 0 ? 'h1' : 'h2'} id={`${c.id}-t`} />
         <div className="body"><Rich text={pick(c.body, locale)} /></div>
         {c.code && (
@@ -170,7 +169,6 @@ export async function MxStudio({ locale }: { locale: Locale }) {
   };
   return (
     <section className="block" id="studio" aria-labelledby="studio-t" data-reveal>
-      <div className="lbl mono"><b>✦</b><span>{tr('studio.eyebrow')}</span></div>
       <h2 className="sec" id="studio-t"><Inline text={pick(mx.studio.title, locale)} /></h2>
       <p className="lead">{pick(mx.studio.lead, locale)}</p>
       <StudioDemo labels={labels} />
@@ -182,7 +180,6 @@ export async function MxGallery({ locale }: { locale: Locale }) {
   const tr = await getTranslations('morphix');
   return (
     <section className="block" id="galeria" aria-labelledby="galeria-t" data-reveal>
-      <div className="lbl mono"><b>✦</b><span>{tr('gallery.eyebrow')}</span></div>
       <h2 className="sec" id="galeria-t"><Inline text={pick(mx.gallery.title, locale)} /></h2>
       <p className="lead">{pick(mx.gallery.lead, locale)}</p>
       <ShotViewer
@@ -199,7 +196,6 @@ export async function MxFeatures({ locale }: { locale: Locale }) {
   const tr = await getTranslations('morphix');
   return (
     <section className="block" id="recursos" aria-labelledby="recursos-t" data-reveal>
-      <div className="lbl mono"><b>✦</b><span>{tr('features.eyebrow')}</span></div>
       <h2 className="sec" id="recursos-t"><Inline text={pick(mx.features.title, locale)} /></h2>
       <ul className="feats">
         {mx.features.items.map((f, i) => (
@@ -218,7 +214,6 @@ export async function MxSetup({ locale }: { locale: Locale }) {
   const tr = await getTranslations('morphix');
   return (
     <section className="block" id="instalar" aria-labelledby="instalar-t" data-reveal>
-      <div className="lbl mono"><b>✦</b><span>{tr('install.eyebrow')}</span></div>
       <h2 className="sec" id="instalar-t"><Inline text={pick(mx.setup.title, locale)} /></h2>
       <ol className="steps">
         {mx.setup.steps.map((s, i) => (

@@ -6,8 +6,8 @@
       "en": "Pablo Stefan · Mobile software architect"
     },
     "description": {
-      "pt": "Arquiteto de software mobile na XP Inc. Design systems, animação e ferramentas que deixam interfaces fluidas.",
-      "en": "Mobile software architect at XP Inc. Design systems, motion and tooling for fluid interfaces."
+      "pt": "Arquiteto de software mobile na XP Inc. Flutter, design system e animação.",
+      "en": "Mobile software architect at XP Inc. Flutter, design systems and motion."
     }
   },
   "og": {
@@ -17,17 +17,17 @@
     },
     "title": {
       "pt": [
-        "Peças soltas",
-        "viram *produto*."
+        "Design system",
+        "e animação em *escala*."
       ],
       "en": [
-        "Loose pieces",
-        "become *product*."
+        "Design systems",
+        "and motion at *scale*."
       ]
     },
     "alt": {
-      "pt": "Pablo Stefan: peças soltas viram produto.",
-      "en": "Pablo Stefan: loose pieces become product."
+      "pt": "Pablo Stefan: design system e animação em escala.",
+      "en": "Pablo Stefan: design systems and motion at scale."
     }
   },
   "brand": {
@@ -78,7 +78,7 @@
     "$comment": "Núcleo: escuro, vidro preto e cromo, um laranja de acento. Cores do site e materiais 3D.",
     "bg": "#0A0C10",
     "ink": "#ECEBE6",
-    "muted": "#8A93A1",
+    "muted": "#A3ABB8",
     "line": "#2A2F38",
     "accent": "#FF5A1F",
     "onaccent": "#0A0C10",
@@ -165,17 +165,17 @@
       },
       "title": {
         "pt": [
-          "Peças soltas",
-          "viram *produto*."
+          "Design system",
+          "e animação em *escala*."
         ],
         "en": [
-          "Loose parts",
-          "become *product*."
+          "Design systems",
+          "and motion at *scale*."
         ]
       },
       "body": {
-        "pt": "Sou **Pablo Stefan**, arquiteto de software mobile na XP Inc. Pego componentes, regras e animações espalhados e transformo num sistema que o time inteiro usa.",
-        "en": "I'm **Pablo Stefan**, mobile software architect at XP Inc. I take scattered components, rules and animations and turn them into a system the whole team uses."
+        "pt": "Sou **Pablo Stefan**, arquiteto de software mobile na XP Inc. Cuido da arquitetura do SOMA, o design system que 14 marcas da XP usam no dia a dia.",
+        "en": "I'm **Pablo Stefan**, mobile software architect at XP Inc. I own the architecture of SOMA, the design system 14 XP brands use every day."
       }
     },
     {
@@ -200,8 +200,8 @@
         ]
       },
       "body": {
-        "pt": "O **SOMA** é o design system de todo o ecossistema XP: 14 marcas, como XP, Rico, Clear e Modal, usam as mesmas peças. Levei acessibilidade para cada uma delas.",
-        "en": "**SOMA** is the design system for the whole XP ecosystem: 14 brands, such as XP, Rico, Clear and Modal, share the same pieces. I brought accessibility to every one of them."
+        "pt": "O **SOMA** é o design system do ecossistema XP: 14 marcas, como XP, Rico, Clear e Modal, usam os mesmos componentes. Implementei acessibilidade em mais de 250 deles e, com um padrão de testes, os chamados de suporte caíram 40% por sprint.",
+        "en": "**SOMA** is the design system of the XP ecosystem: 14 brands, such as XP, Rico, Clear and Modal, share the same components. I brought accessibility to 250+ of them and, with a widget-testing standard, support tickets per sprint fell 40%."
       },
       "stats": [
         {
@@ -250,8 +250,8 @@
         ]
       },
       "body": {
-        "pt": "Desenhei a arquitetura de animações que roda em mais de 650 pontos do app da XP. Cada transição usa a mesma base, então o app inteiro se move do mesmo jeito.",
-        "en": "I designed the motion architecture running in 650+ places in the XP app. Every transition shares one base, so the whole app moves the same way."
+        "pt": "Planejei a arquitetura de animações usada em mais de 650 pontos dos apps da XP. Todas as transições partem da mesma base.",
+        "en": "I designed the motion architecture used in 650+ places across the XP apps. Every transition starts from the same base."
       }
     },
     {
@@ -295,16 +295,16 @@
       "title": {
         "pt": [
           "Vamos",
-          "*construir*."
+          "*conversar*."
         ],
         "en": [
           "Let's",
-          "*build*."
+          "*talk*."
         ]
       },
       "body": {
-        "pt": "Caju, Fiibo, Krykto, Forbes+, Foxbit Pay e Treineaqui vieram antes. O próximo pode ser o seu.",
-        "en": "Caju, Fiibo, Krykto, Forbes+, Foxbit Pay and Treineaqui came before. The next one could be yours."
+        "pt": "Design system, animação, Flutter: se o assunto for esse, escreva.",
+        "en": "Design systems, motion, Flutter: if it's about that, get in touch."
       },
       "links": [
         "email",
@@ -331,8 +331,8 @@
     "$comment": "Blocos depois dos capítulos; o conteúdo vem de data/profile.json.",
     "work": {
       "title": {
-        "pt": "Apps que *entreguei*.",
-        "en": "Apps I *shipped*."
+        "pt": "Apps e *projetos*.",
+        "en": "Apps and *projects*."
       },
       "source": "profile.projects",
       "filter": {
@@ -345,15 +345,15 @@
     },
     "openSource": {
       "title": {
-        "pt": "Código *aberto*.",
-        "en": "Open *source*."
+        "pt": "No *GitHub*.",
+        "en": "On *GitHub*."
       },
       "source": "github"
     },
     "words": {
       "title": {
-        "pt": "O que dizem do *trabalho*.",
-        "en": "What people *say*."
+        "pt": "Quem trabalhou *comigo*.",
+        "en": "Who's worked *with me*."
       },
       "source": "profile.recommendations"
     },

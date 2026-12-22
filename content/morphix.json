@@ -66,7 +66,7 @@
         "pt": "Coloque **@Morphix** na classe do widget. O construtor vira uma story por valor do enum, uma por **bool**, **Disabled** para callbacks nulos e um **Playground** com knobs. Sem build_runner.",
         "en": "Put **@Morphix** on the widget class. The constructor becomes one story per enum value, one per **bool**, **Disabled** for nullable callbacks and a **Playground** with knobs. No build_runner."
       },
-      "code": "/// Botão de ação principal do design system.\n@Morphix(\n  args: {'label': 'Continuar'},\n  figmaUrl: 'https://figma.com/design/…',\n)\nclass DsButton extends StatelessWidget {\n  const DsButton({\n    required this.label,\n    required this.onPressed,\n    this.variant = DsButtonVariant.primary,\n    this.isLoading = false,\n  });",
+      "code": "/// Primary action button of the design system.\n@Morphix(\n  args: {'label': 'Continue'},\n  figmaUrl: 'https://figma.com/design/…',\n)\nclass DsButton extends StatelessWidget {\n  const DsButton({\n    required this.label,\n    required this.onPressed,\n    this.variant = DsButtonVariant.primary,\n    this.isLoading = false,\n  });",
       "codeFile": "lib/widgets/actions/ds_button.dart",
       "codeLang": "dart",
       "outputs": [
@@ -146,23 +146,7 @@
       "body": {
         "pt": "Produto e Design podem pedir ajustes por texto, marcar um ponto ou selecionar uma região. A aprovação visual fica separada da revisão técnica da PR.",
         "en": "Product and Design can leave a note, pin a point or select an area. Visual approval stays separate from technical PR review."
-      },
-      "stats": [
-        {
-          "value": "3",
-          "label": {
-            "pt": "formas de pedir ajustes",
-            "en": "ways to request changes"
-          }
-        },
-        {
-          "value": "3",
-          "label": {
-            "pt": "CIs: GitHub, Azure, GitLab",
-            "en": "CIs: GitHub, Azure, GitLab"
-          }
-        }
-      ]
+      }
     },
     {
       "id": "comece",
@@ -193,8 +177,8 @@
   ],
   "studio": {
     "title": {
-      "pt": "Compare *do seu jeito*.",
-      "en": "Compare *your way*."
+      "pt": "Teste o *Studio*.",
+      "en": "Try the *Studio*."
     },
     "lead": {
       "pt": "É assim que o Studio mostra Base e Head. Teste aqui: troque o modo, o tema e a story, ou use as teclas 1 a 5.",
@@ -203,8 +187,8 @@
   },
   "gallery": {
     "title": {
-      "pt": "O Studio, *por dentro*.",
-      "en": "Inside the *Studio*."
+      "pt": "Capturas do *Studio*.",
+      "en": "Studio *screenshots*."
     },
     "lead": {
       "pt": "Capturas reais do Morphix Studio rodando o catálogo de exemplo do repositório. Escolha uma tela.",
@@ -250,16 +234,16 @@
         "w": 1920,
         "h": 1200,
         "label": {
-          "pt": "Captura de diff anterior",
-          "en": "Earlier diff capture"
+          "pt": "Modo diff",
+          "en": "Diff mode"
         },
         "alt": {
           "pt": "Captura de uma versão anterior do modo diff, com áreas alteradas coloridas sobre fundo preto",
           "en": "Capture of an earlier diff view, with changed areas coloured over a black background"
         },
         "desc": {
-          "pt": "Esta captura mostra uma versão anterior da visualização de diferenças.",
-          "en": "This screenshot shows an earlier version of the differences view."
+          "pt": "Áreas alteradas em cor sobre fundo preto.",
+          "en": "Changed areas in colour over a black background."
         }
       },
       {
@@ -300,8 +284,8 @@
   },
   "features": {
     "title": {
-      "pt": "O que vem *junto*.",
-      "en": "What comes *with it*."
+      "pt": "*Recursos*.",
+      "en": "*Features*."
     },
     "items": [
       {

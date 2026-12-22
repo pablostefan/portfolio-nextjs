@@ -103,7 +103,7 @@ portfolio-nextjs/
 
 Protótipo de referência: `docs/design/cinematico/1-nucleo.html` (+ `tiles.js`, `phone.js`). Cromo (direção anterior) segue em `docs/design/` apenas como histórico.
 
-- **Cores**: vêm de `content/site.json` → `theme` (`bg #0A0C10`, `ink #ECEBE6`, `muted #8A93A1`, `line #2A2F38`, `accent #FF5A1F`, `onaccent #0A0C10`) e são injetadas como variáveis CSS no layout. Materiais 3D em `theme.scene`. Não hardcodar cores em componentes. Tema único (escuro).
+- **Cores**: vêm de `content/site.json` → `theme` (`bg #0A0C10`, `ink #ECEBE6`, `muted #A3ABB8`, `line #2A2F38`, `accent #FF5A1F`, `onaccent #0A0C10`) e são injetadas como variáveis CSS no layout. Materiais 3D em `theme.scene`. Não hardcodar cores em componentes. Tema único (escuro).
 - **Tipografia**: Hanken Grotesk 300 (display, palavra de destaque em laranja, sem itálico) e 400/500 (corpo), IBM Plex Mono (rótulos 11px, caixa alta).
 - **Layout por formato de tela** (mesma regra no CSS e no `layout()` do engine): proporção `< 0.9` = empilhado (celular no topo, texto embaixo); senão = largo (texto à esquerda, celular no terço direito). Peças soltas nunca passam por cima do texto.
 - **Índice lateral**: lista todos os capítulos 3D e blocos sólidos visíveis (Trabalho/Apps, Trajetória, Código aberto, Recomendações, Escritos e Contato), ocultando-se automaticamente em `max-width: 1080px` ou `max-aspect-ratio: 9/10` para nunca sobrepor o texto.
