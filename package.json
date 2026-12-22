@@ -16,9 +16,9 @@
   "dependencies": {
     "next": "16.5.3",
     "next-intl": "^4.9.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "three": "^0.170.0"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -26,7 +26,7 @@
     "@types/pdf-parse": "^1.1.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.170.0",
+    "@types/three": "^0.187.0",
     "pdf-parse": "^2.4.5",
     "tailwindcss": "^4",
     "typescript": "^7"
