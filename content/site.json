@@ -363,6 +363,97 @@
         "en": "*Writing*."
       },
       "source": "medium"
+    },
+    "ai": {
+      "title": {
+        "pt": "Onde uso *IA*.",
+        "en": "Where I use *AI*."
+      },
+      "lead": {
+        "pt": "No fluxo de PR e em ferramentas que construí.",
+        "en": "In the PR flow and in tools I built."
+      },
+      "certificates": {
+        "issuers": [
+          "Anthropic",
+          "AWS",
+          "Google",
+          "Kaggle"
+        ],
+        "name": {
+          "pt": "{count} cursos de IA",
+          "en": "{count} AI courses"
+        },
+        "description": {
+          "pt": "Concluídos em 2026, na Anthropic, AWS, Google e Kaggle: agentes, IA generativa, machine learning e uso responsável.",
+          "en": "Completed in 2026 with Anthropic, AWS, Google and Kaggle: agents, generative AI, machine learning and responsible use."
+        },
+        "link": {
+          "pt": "Ver certificados",
+          "en": "See certificates"
+        }
+      },
+      "items": [
+        {
+          "name": {
+            "pt": "Agente de acessibilidade",
+            "en": "Accessibility agent"
+          },
+          "description": {
+            "pt": "Participei da criação, na XP, de um agente com GitHub Copilot que revisa componentes pela WCAG na PR e abre issues com ajustes e testes. Foi apresentado no GitHub Day da XP.",
+            "en": "At XP I helped create a GitHub Copilot agent that reviews components against WCAG on each PR and opens issues with fixes and tests. Presented at XP's GitHub Day."
+          },
+          "meta": {
+            "pt": "XP Inc.",
+            "en": "XP Inc."
+          }
+        },
+        {
+          "name": {
+            "pt": "Morphix",
+            "en": "Morphix"
+          },
+          "description": {
+            "pt": "Plugin e servidor MCP somente leitura: agentes de IA consultam o catálogo Flutter, o risco de uma mudança e as prévias de uma PR.",
+            "en": "Plugin and read-only MCP server: AI agents query the Flutter catalog, the risk of a change and a PR's previews."
+          },
+          "href": "/morphix/{locale}",
+          "meta": {
+            "pt": "Página do produto",
+            "en": "Product page"
+          }
+        },
+        {
+          "name": {
+            "pt": "claude-copilot-delegate",
+            "en": "claude-copilot-delegate"
+          },
+          "description": {
+            "pt": "Plugin do Claude Code: o Claude planeja e revisa, o GitHub Copilot CLI escreve o código, para gastar menos tokens.",
+            "en": "Claude Code plugin: Claude plans and reviews, the GitHub Copilot CLI writes the code, to spend fewer tokens."
+          },
+          "href": "https://github.com/pablostefan/claude-copilot-delegate",
+          "meta": {
+            "pt": "GitHub",
+            "en": "GitHub"
+          }
+        },
+        {
+          "name": {
+            "pt": "Este portfólio",
+            "en": "This portfolio"
+          },
+          "description": {
+            "pt": "Refeito em Next.js com agentes de IA no desenvolvimento e cada decisão revisada por mim.",
+            "en": "Rebuilt in Next.js with AI agents doing the development and me reviewing every decision."
+          },
+          "href": "https://github.com/pablostefan/portfolio-nextjs",
+          "meta": {
+            "pt": "GitHub",
+            "en": "GitHub"
+          }
+        }
+      ]
     }
   }
 }

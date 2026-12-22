@@ -28,6 +28,7 @@ export async function Header({ content }: Props) {
   const indexEntries = [
     ...content.chapters.slice(0, last).map((c) => ({ id: c.id, label: c.index })),
     { id: 'trabalho', label: tr('index.work') },
+    { id: 'ia', label: tr('index.ai') },
     { id: 'trajetoria', label: tr('index.career') },
     ...(hasOpenSource ? [{ id: 'codigo', label: tr('index.open_source') }] : []),
     ...(hasRecommendations ? [{ id: 'recomendacoes', label: tr('index.words') }] : []),

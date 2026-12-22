@@ -15,6 +15,7 @@
   },
   "index": {
     "work": "Apps",
+    "ai": "IA",
     "career": "Carreira",
     "open_source": "Código",
     "words": "Pessoas",
@@ -30,6 +31,9 @@
     "apps": "Apps nas lojas",
     "projects": "Ferramentas e projetos",
     "swipe": "Arraste para ver mais"
+  },
+  "ai": {
+    "eyebrow": "Inteligência artificial"
   },
   "career": {
     "eyebrow": "Trajetória",
