@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
       models: read   # GitHub Models API (gpt-4o free with Copilot)
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -41,32 +42,44 @@ jobs:
           PDF=$(find uploads/linkedin -name '*.pdf' | head -1)
           if [ -z "$PDF" ]; then
             echo "Nenhum PDF encontrado em uploads/linkedin/"
+            # No push (ex.: merge do PR que apaga o PDF) não há nada a fazer; no disparo manual é erro.
+            [ "$GITHUB_EVENT_NAME" = "push" ] && exit 0
             exit 1
           fi
           echo "pdf=$PDF" >> $GITHUB_OUTPUT
           echo "✅ PDF encontrado: $PDF ($(wc -c < "$PDF") bytes)"
 
       - name: Parse and update profile.json
+        if: steps.find_pdf.outputs.pdf != ''
         run: node scripts/parse-linkedin-pdf.js "${{ steps.find_pdf.outputs.pdf }}"
 
       - name: Enhance with AI (PT polish + EN translations)
-        if: ${{ !inputs.skip_ai }}
+        if: ${{ steps.find_pdf.outputs.pdf != '' && !inputs.skip_ai }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/enhance-profile-ai.js
 
       - name: Show diff
+        if: steps.find_pdf.outputs.pdf != ''
         run: git diff data/profile.json || echo "(sem alterações)"
 
-      - name: Remove PDF (privacidade) e commitar
+      - name: Remove PDF (privacidade) e abrir PR
+        if: steps.find_pdf.outputs.pdf != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          rm -f "${{ steps.find_pdf.outputs.pdf }}"
           git config user.name  "GitHub Actions"
           git config user.email "actions@github.com"
-          rm -f "${{ steps.find_pdf.outputs.pdf }}"
           git add data/profile.json uploads/linkedin/
-          git diff --staged --quiet \
-            && echo "Nenhuma alteração para commitar" \
-            || git commit -m "chore: update profile from LinkedIn PDF [skip ci]"
-
-      - name: Push changes
-        run: git push
+          if git diff --staged --quiet; then
+            echo "Nenhuma alteração para commitar"
+            exit 0
+          fi
+          branch="bot/profile-pdf-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git commit -m "chore: update profile from LinkedIn PDF"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "chore: update profile from LinkedIn PDF" \
+            --body "Gerado automaticamente. Revise o diff, clique em Approve workflows to run para rodar o CI e faça o merge."
