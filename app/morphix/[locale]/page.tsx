@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const title = t(mx.meta.title, l);
   const description = t(mx.meta.description, l);
   return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? 'https://pablostefan.com.br'),
     title: { absolute: title },
     description,
     alternates: { canonical: `/morphix/${l}`, languages: { pt: '/morphix/pt', en: '/morphix/en', 'x-default': '/morphix/pt' } },
