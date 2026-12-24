@@ -197,9 +197,9 @@ details[open] > summary::before { content: '− ' }
 .block .links { margin-top: 40px }
 
 .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 56px 64px; margin-top: 64px }
-.q blockquote { font-size: 13.5px; line-height: 1.55; color: var(--muted) }
+.q blockquote { font-size: 15px; line-height: 1.55; color: var(--muted) }
 .q blockquote p + p { margin-top: 12px }
-.big-q blockquote { font-family: var(--display); font-weight: 300; font-size: 14px; line-height: 1.5; color: var(--ink); letter-spacing: -.01em }
+.big-q blockquote { font-family: var(--display); font-weight: 300; font-size: 16px; line-height: 1.5; color: var(--ink); letter-spacing: -.01em }
 .big-q blockquote p:first-child::before { content: '“'; }
 .big-q blockquote p:last-child::after { content: '”'; }
 .q figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 18px; font-size: 13px; color: var(--muted); border-left: 1px solid var(--accent); padding-left: 14px }
@@ -210,9 +210,13 @@ details[open] > summary::before { content: '− ' }
 .qmore { margin-top: 12px }
 .qmore summary { cursor: pointer; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); list-style: none }
 .qmore summary::-webkit-details-marker { display: none }
-.qmore[open] summary { color: var(--muted) }
+.qmore[open] { display: flex; flex-direction: column }
+.qmore[open] > summary { order: 2; margin-top: 12px }
+.qmore[open] > p { order: 1 }
+.qmore[open] summary { color: var(--accent) }
 .qmore p { margin-top: 12px }
 .q-lead { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+blockquote:has(> .qmore[open]) .q-lead { display: block; overflow: visible }
 .quotes.small { margin-top: 40px }
 .hl-lbl { margin-top: 110px }
 .highlights { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; border-top: 1px solid var(--line); padding-top: 32px }
@@ -263,7 +267,7 @@ details[open] > summary::before { content: '− ' }
   .stats { gap: 22px }
   .stats dd { font-size: 28px }
   .quotes { grid-template-columns: 1fr }
-  .big-q blockquote { font-size: 14px }
+  .big-q blockquote { font-size: 15px }
   .work { grid-template-columns: 1fr }
   .facts { grid-template-columns: repeat(2, 1fr) }
   /* Phones: the apps become a swipeable strip of whole square screenshots. */
