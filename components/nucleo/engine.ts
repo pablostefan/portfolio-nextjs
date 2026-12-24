@@ -1,6 +1,6 @@
 // Núcleo engine: loose UI pieces fly in and lock into a phone, the screen pulses, a ghost
 // outline shows the Morphix diff, and the phone comes apart again for the contact chapter.
-// Port of docs/design/cinematico/tiles.js + phone.js, laid out for every screen shape.
+// Tiles and phone, laid out for every screen shape.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
