@@ -166,6 +166,7 @@ NEXT_PUBLIC_APP_URL=https://pablostefan.com.br
 - Fazer requests ao LinkedIn no client-side
 - Adicionar bibliotecas de UI externas (shadcn, MUI, Chakra)
 - Alterar a paleta de cores da seção 4 sem aprovação explícita
+- Sobre o SOMA e o trabalho atual na XP, publicar só o que a própria XP já divulgou (soma.xpi.com.br, blog medium.com/xp-inc, imprensa da XP). Nada de números internos, ferramentas internas ou ligação do SOMA com uma tecnologia que a XP não citou, mesmo depois de reimportar o LinkedIn
 
 ### Convenções de Código
 - Componentes: **named export** (exceto rotas/layouts especiais do Next.js)
