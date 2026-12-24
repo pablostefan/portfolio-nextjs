@@ -324,7 +324,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
     // Living light: reflections slide over the metal and glass, on their own and with the scroll.
     scene.environmentRotation.y = t * 0.16 + s * 0.9;
     // Opening shot: the camera settles in from further back.
-    const intro = reduced ? 1 : 1 - Math.pow(1 - clamp(elapsed / 3.2), 4);
+    const intro = reduced ? 1 : 1 - Math.pow(1 - clamp(elapsed / 1.8), 3);
     const zoom = lerp(1.12, 1, a) + (1 - intro) * 0.45 + diff * (L.stacked ? 0.12 : 0.16) + end * 0.08;
     cam.position.set(mouse.x * -1.2, mouse.y * 0.8 + 0.3, L.camZ * zoom);
     cam.lookAt(L.stacked ? 0 : 0.4, 0, 0);

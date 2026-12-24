@@ -31,10 +31,7 @@ export function ScrollShell() {
       let s = 0;
       chapters.forEach((el, i) => {
         const r = el.getBoundingClientRect();
-        if (r.top > mid) return;
-        // A pinned chapter plays its whole step while it holds still; the next one takes over from there.
-        if (el.dataset.pin) s = i + clamp(-r.top / (r.height - innerHeight));
-        else s = Math.max(s, i + Math.min(1, (mid - r.top) / r.height) - 0.5);
+        if (r.top <= mid) s = i + Math.min(1, (mid - r.top) / r.height) - 0.5;
       });
       // Ease into the last chapter as the page bottoms out, so it always reaches it.
       const maxY = document.documentElement.scrollHeight - innerHeight;
@@ -80,8 +77,8 @@ export function ScrollShell() {
         io.unobserve(e.target);
       }),
       // Ratio thresholds never fire for blocks taller than the screen (the Work list is ~5 screens),
-      // so reveal when the top enters the lower part of the viewport instead.
-      { threshold: 0, rootMargin: '0px 0px -18% 0px' },
+      // so reveal as soon as the top is in view.
+      { threshold: 0, rootMargin: '0px 0px -6% 0px' },
     );
     // Watch the words, not the section around them: sections start with a lot of empty space, so
     // titles used to finish rising before they were on screen.
@@ -92,7 +89,8 @@ export function ScrollShell() {
     }
     reveals.push(...document.querySelectorAll<HTMLElement>('.sec'));
     reveals.forEach((el) => io.observe(el));
-    // Cards, rows and quotes appear one by one as each reaches the viewport (small targets, so a plain ratio works).
+    // Cards, rows and quotes start to appear just before they reach the screen, so the scroll never
+    // runs into an empty space that fills in late.
     const itemIo = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
         if (!e.isIntersecting) return;
@@ -102,7 +100,7 @@ export function ScrollShell() {
         // A swipeable strip (apps on phones) reveals together, so nothing pops in while the finger drags it.
         if (el.dataset.strip) el.parentElement?.querySelectorAll('.rv').forEach((s) => { s.classList.add('in'); itemIo.unobserve(s); });
       }),
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      { threshold: 0, rootMargin: '0px 0px 4% 0px' },
     );
     document.querySelectorAll<HTMLElement>('.apps > li, .work > li, .career > li, .issuers > li, .rows > li, .quotes > figure, .quotes figure, .highlights > *').forEach((el, i, all) => {
       const sibs = el.parentElement ? Array.from(el.parentElement.children) : [];

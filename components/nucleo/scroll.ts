@@ -14,7 +14,7 @@ export const scrollState = {
  * Critically damped spring towards the scroll position. Unlike a plain ease-out, its speed never
  * jumps, so mouse-wheel notches and trackpad flicks reach the scene as one continuous movement.
  */
-export function createScrollSpring(rate = 8) {
+export function createScrollSpring(rate = 11) {
   let x = scrollState.s, v = 0;
   return (dt: number) => {
     const target = scrollState.s;

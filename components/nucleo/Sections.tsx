@@ -87,54 +87,45 @@ export async function Chapter({ content, i }: Props & { i: number }) {
   const tr = await getTranslations();
   const c = content.chapters[i];
   const links = content.site.links as Record<string, string>;
-  // The first chapter holds still on screen while the scroll assembles the phone beside it.
-  const pinned = i === 0;
-  const copy = (
-    <div className="copy">
-      <div className="lbl mono">
-        <b>{String(indexIds(content).indexOf(c.id) + 1).padStart(2, '0')}</b>
-        <span>{c.eyebrow === c.index ? c.index : `${c.index} · ${c.eyebrow}`}</span>
-      </div>
-      <Title lines={c.title} as={i === 0 ? 'h1' : 'h2'} id={`${c.id}-t`} />
-      <div className="body"><Rich text={c.body} /></div>
-      {c.stats && (
-        <dl className="stats">
-          {c.stats.map((s) => (
-            <div key={s.value}>
-              <dt className="mono">{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      {c.project?.html_url && (
-        <p className="links mono">
-          <a href={c.project.html_url} {...ext}>{c.project.name} ↗</a>
-          {c.id === 'diferenca' && <a className="p" href={`/morphix/${content.locale}`}>{tr('chapter.morphix_page')} →</a>}
-        </p>
-      )}
-      {!c.project?.html_url && c.id === 'diferenca' && (
-        <p className="links mono"><a className="p" href={`/morphix/${content.locale}`}>{tr('chapter.morphix_page')} →</a></p>
-      )}
-      {c.links && (
-        <p className="links mono">
-          {c.links.map((l, j) => (
-            <a key={l.key} className={j === 0 ? 'p' : undefined} href={links[l.key]} {...(isExternal(l.href) ? ext : {})}>
-              {tr(`contact.${l.key}`)}{isExternal(l.href) ? ' ↗' : ''}
-            </a>
-          ))}
-        </p>
-      )}
-    </div>
-  );
   return (
-    <section className={pinned ? 'ch pin' : 'ch'} id={c.id} data-chapter data-pin={pinned || undefined} data-reveal aria-labelledby={`${c.id}-t`}>
-      {pinned ? (
-        <div className="hold">
-          {copy}
-          <div className="scrollhint mono" aria-hidden="true"><i />{tr('chapter.scroll_hint')}</div>
+    <section className="ch" id={c.id} data-chapter data-reveal aria-labelledby={`${c.id}-t`}>
+      <div className="copy">
+        <div className="lbl mono">
+          <b>{String(indexIds(content).indexOf(c.id) + 1).padStart(2, '0')}</b>
+          <span>{c.eyebrow === c.index ? c.index : `${c.index} · ${c.eyebrow}`}</span>
         </div>
-      ) : copy}
+        <Title lines={c.title} as={i === 0 ? 'h1' : 'h2'} id={`${c.id}-t`} />
+        <div className="body"><Rich text={c.body} /></div>
+        {c.stats && (
+          <dl className="stats">
+            {c.stats.map((s) => (
+              <div key={s.value}>
+                <dt className="mono">{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {c.project?.html_url && (
+          <p className="links mono">
+            <a href={c.project.html_url} {...ext}>{c.project.name} ↗</a>
+            {c.id === 'diferenca' && <a className="p" href={`/morphix/${content.locale}`}>{tr('chapter.morphix_page')} →</a>}
+          </p>
+        )}
+        {!c.project?.html_url && c.id === 'diferenca' && (
+          <p className="links mono"><a className="p" href={`/morphix/${content.locale}`}>{tr('chapter.morphix_page')} →</a></p>
+        )}
+        {c.links && (
+          <p className="links mono">
+            {c.links.map((l, j) => (
+              <a key={l.key} className={j === 0 ? 'p' : undefined} href={links[l.key]} {...(isExternal(l.href) ? ext : {})}>
+                {tr(`contact.${l.key}`)}{isExternal(l.href) ? ' ↗' : ''}
+              </a>
+            ))}
+          </p>
+        )}
+      </div>
+      {i === 0 && <div className="scrollhint mono" aria-hidden="true"><i />{tr('chapter.scroll_hint')}</div>}
     </section>
   );
 }

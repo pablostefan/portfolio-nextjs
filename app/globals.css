@@ -58,10 +58,7 @@ header nav a:hover { opacity: 1 }
 
 /* ─── Chapters ────────────────────────────────────────── */
 main { position: relative; z-index: 2 }
-section.ch:not(.pin), .pin > .hold { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 8vw 120px max(17vw, 224px); position: relative }
-/* Pinned chapter: 1.3 screens of scroll while the copy stays put and the pieces come together. */
-section.ch.pin { height: 230vh; height: 230svh }
-.ch.pin > .hold { position: sticky; top: 0 }
+section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 8vw 120px max(17vw, 224px); position: relative }
 /* Wide screens: the copy owns the left half, the phone the right third. */
 .copy { max-width: min(620px, 46vw) }
 .lbl { color: var(--muted); display: flex; gap: 14px; margin-bottom: 26px }
@@ -97,40 +94,24 @@ section.ch.pin { height: 230vh; height: 230svh }
 .sec { font-family: var(--display); font-weight: 300; font-size: clamp(44px, 5.6vw, 96px); line-height: .95; letter-spacing: -.05em; max-width: 14ch }
 .lead { color: var(--muted); margin-top: 22px; max-width: 520px }
 .block > * { transition: opacity 1s var(--ease), transform 1s var(--ease) }
-.js .block:not(.in) > .lead { opacity: 0; transform: translateY(20px) }
+.js .block:not(.in) > .lead { opacity: 0 }
 .sec .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .06em .2em 0; margin: -.06em -.06em -.2em 0 }
-.sec .w > span { display: inline-block; transition: transform 1.1s var(--ease) calc(var(--w) * 70ms) }
-.js .sec:not(.in) .w > span { transform: translateY(125%) rotate(3deg) }
+.sec .w > span { display: inline-block; transition: transform .8s var(--ease) calc(var(--w) * 45ms) }
+.js .sec:not(.in) .w > span { transform: translateY(125%) }
 
-/* Items of the solid blocks arrive one by one. */
-.rv { transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms) }
-.js .rv:not(.in) { opacity: 0; transform: translateY(36px) }
-/* App and project cards are tied to the scroll itself, not to a timer: they rise into place as the page
-   moves, each column a little behind the last, and stop when it stops. Only translate, scale and opacity
-   change, so the browser can run it off the main thread. Phones (swipe strip) and browsers without scroll
-   timelines keep the plain fade above. */
-@supports (animation-timeline: view()) {
-  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-    .js .apps > li.rv, .js .work > li.rv {
-      transform: none; transition: none;
-      animation: card-in linear both; animation-timeline: view();
-      animation-range: entry calc(var(--i, 0) * 7%) entry calc(62% + var(--i, 0) * 7%);
-    }
-    .apps .cover img { animation: cover-in linear both; animation-timeline: view(); animation-range: entry 0% cover 52% }
-  }
-}
-@keyframes card-in {
-  from { opacity: 0; translate: 0 72px; animation-timing-function: cubic-bezier(.3, .6, .4, 1) }
-  55% { opacity: 1 }
-  to { opacity: 1; translate: 0 0 }
-}
-@keyframes cover-in { from { scale: 1.16 } to { scale: 1 } }
-.career > li { transition: opacity .9s var(--ease), transform .9s var(--ease), padding .5s var(--ease), background .5s var(--ease); position: relative }
+/* Items of the solid blocks fade in where they stand. They never travel: a card that moves while the page
+   moves under the finger goes at another speed than everything around it, and reads as stutter at any
+   frame rate. Only the picture settles, inside a frame that stays still. */
+.rv { transition: opacity .7s ease-out calc(var(--i, 0) * 60ms) }
+.js .rv:not(.in) { opacity: 0 }
+.apps .cover img { transition: transform 1.2s var(--ease), scale 1.4s var(--ease) calc(var(--i, 0) * 60ms) }
+.js .apps .rv:not(.in) .cover img { scale: 1.07 }
+.career > li { transition: opacity .7s ease-out, padding .5s var(--ease), background .5s var(--ease); position: relative }
 .career > li::before { content: ''; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--accent); transition: width .8s var(--ease) }
 .career > li:hover::before { width: 100% }
 .career > li:hover h3 { transform: translateX(10px) }
 .career h3 { transition: transform .6s var(--ease) }
-.quotes figure { transition: opacity .9s var(--ease), transform .9s var(--ease), border-color .4s }
+.quotes figure { transition: opacity .7s ease-out, border-color .4s }
 
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; margin: 64px 0 80px; border-top: 1px solid var(--line); padding-top: 32px }
 .facts div { display: flex; flex-direction: column; gap: 8px }
@@ -143,7 +124,7 @@ section.ch.pin { height: 230vh; height: 230svh }
 .apps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 32px }
 .apps li { display: flex; flex-direction: column; gap: 10px; min-width: 0 }
 .apps .cover { position: relative; aspect-ratio: 1; overflow: hidden; background: #12151b; margin-bottom: 8px }
-.apps .cover img { object-fit: contain; transition: transform 1.2s var(--ease) }
+.apps .cover img { object-fit: contain }
 .apps li:hover .cover img { transform: scale(1.03) }
 .apps h4 { font-family: var(--display); font-weight: 300; font-size: 34px; letter-spacing: -.03em; line-height: 1 }
 .apps p:not(.row) { color: var(--muted); font-size: 15px }
@@ -232,7 +213,7 @@ blockquote:has(> .qmore[open]) .q-lead { display: block; overflow: visible }
 /* ─── Mobile ──────────────────────────────────────────── */
 @media (max-width: 1080px) {
   .index, .progress { display: none }
-  section.ch:not(.pin), .pin > .hold { padding: 112px 7vw 96px }
+  section.ch { padding: 112px 7vw 96px }
   .scrollhint { left: 7vw }
   .block { padding: 120px 7vw 100px }
 }
@@ -248,7 +229,7 @@ blockquote:has(> .qmore[open]) .q-lead { display: block; overflow: visible }
    the copy sits in the bottom half over a fade. Same rule as layout() in engine.ts (aspect < 0.9). */
 @media (max-aspect-ratio: 9/10) {
   .index, .progress { display: none }
-  section.ch:not(.pin), .pin > .hold { padding: 96px 7vw 64px; align-items: flex-end }
+  section.ch { padding: 96px 7vw 64px; align-items: flex-end }
   .copy { max-width: min(620px, 100%) }
   .scrollhint { left: 7vw; bottom: 24px }
   header.top { background: linear-gradient(to bottom, var(--bg) 55%, transparent) }
@@ -262,7 +243,7 @@ blockquote:has(> .qmore[open]) .q-lead { display: block; overflow: visible }
   body { font-size: 17px }
   header nav { gap: 14px }
   header nav .hide-sm { display: none }
-  section.ch:not(.pin), .pin > .hold { padding: 96px 22px 32px }
+  section.ch { padding: 96px 22px 32px }
   .scrollhint { display: none }
   .stats { gap: 22px }
   .stats dd { font-size: 28px }
@@ -291,7 +272,7 @@ blockquote:has(> .qmore[open]) .q-lead { display: block; overflow: visible }
 /* Landscape phones: wide layout but very little height. */
 @media (min-aspect-ratio: 9/10) and (max-height: 520px) {
   :root { --h1: clamp(36px, 7vw, 56px) }
-  section.ch:not(.pin), .pin > .hold { padding: 72px 6vw 40px 8vw }
+  section.ch { padding: 72px 6vw 40px 8vw }
   .index, .progress, .scrollhint { display: none }
   .ch .body { margin-top: 14px; font-size: 15px }
   .stats, .links { margin-top: 18px }
