@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { impulses, scrollState } from './scroll';
+import { createFrameClock, createScrollSpring, impulses, pixelRatioFor, scrollState } from './scroll';
 
 type Mat = Partial<THREE.MeshPhysicalMaterialParameters> & { color?: string; emissive?: string };
 
@@ -34,6 +34,7 @@ const follow = (rate: number, dt: number) => 1 - Math.exp(-rate * dt);
 // Phone size (world units) and the 4x8 grid of interface pieces on its screen: [col, row, w, h].
 const PW = 3.3, PH = 6.6, PD = 0.4;
 const GRID = [[0, 0, 4, 2], [0, 2, 2, 2], [2, 2, 1, 1], [3, 2, 1, 1], [2, 3, 2, 1], [0, 4, 1, 1], [1, 4, 1, 1], [2, 4, 1, 1], [3, 4, 1, 1], [0, 5, 4, 1], [0, 6, 3, 1], [3, 6, 1, 1], [0, 7, 2, 1], [2, 7, 2, 1]];
+const IDENTITY = new THREE.Quaternion();
 const CHANGED = [1, 4, 9, 12]; // pieces that moved in the Morphix "new version"
 
 /**
@@ -72,7 +73,6 @@ function layout(aspect: number, height: number) {
 export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => void {
   const small = Math.min(innerWidth, innerHeight) < 760;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = cfg.exposure;
 
@@ -159,9 +159,9 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
     const m = new THREE.Mesh(geo(new RoundedBoxGeometry(W, H, D, seg - 1, Math.min(W, H) * 0.22)), tm);
     const home = new THREE.Vector3(x0 + c * P + W / 2, y0 - r * P - H / 2, 0.3);
     const away = new THREE.Vector3(rnd(), (rnd() - 0.5) * 8, (rnd() - 0.5) * 6 - 1);
-    const rot = new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6);
+    const turn = new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6));
     phone.add(m);
-    return { m, home, away, rot, r, i, spin: (rnd() - 0.5) * 0.6, em: tm.emissiveIntensity };
+    return { m, home, away, turn, r, i, spin: (rnd() - 0.5) * 0.6, em: tm.emissiveIntensity };
   });
 
   // ── Loose parts orbiting (buttons, switches, rings) ──────
@@ -219,6 +219,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
     const cw = canvas.clientWidth || innerWidth, ch = canvas.clientHeight || innerHeight;
     if (cw === w && Math.abs(ch - h) < 2) return;
     w = cw; h = ch;
+    renderer.setPixelRatio(pixelRatioFor(w, h, small));
     renderer.setSize(w, h, false);
     cam.aspect = w / h;
     cam.updateProjectionMatrix();
@@ -229,29 +230,32 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
   addEventListener('resize', resize);
   resize();
 
-  const v = new THREE.Vector3(), qInv = new THREE.Quaternion(), qa = new THREE.Quaternion(), qh = new THREE.Quaternion(), eul = new THREE.Euler();
-  const clock = new THREE.Clock();
-  let s = scrollState.s, raf = 0, disposed = false, splash = 0;
+  const v = new THREE.Vector3(), qInv = new THREE.Quaternion(), qa = new THREE.Quaternion(), eul = new THREE.Euler();
+  const tick = createFrameClock(), follower = createScrollSpring();
+  let s = scrollState.s, raf = 0, disposed = false, splash = 0, orbit = 0;
 
-  function frame() {
+  function frame(now: number) {
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(clock.getDelta(), 0.1);
+    const { dt, elapsed } = tick(now);
     const reduced = scrollState.reduced;
     // Keep following the scroll even while hidden, so nothing jumps when the scene reappears.
-    s = reduced ? scrollState.s : lerp(s, scrollState.s, follow(3.4, dt));
+    s = follower(dt);
     mouse.x = lerp(mouse.x, mouse.tx, follow(2.5, dt));
     mouse.y = lerp(mouse.y, mouse.ty, follow(2.5, dt));
     splash = lerp(splash, impulses.splash, follow(8, dt));
     impulses.splash *= Math.exp(-2.4 * dt);
     impulses.frenzy *= Math.exp(-0.9 * dt);
+    orbit += dt * (1 + impulses.frenzy * 6);
     const goldT = document.documentElement.dataset.gold === '1' ? 1 : 0;
     const goldMoving = Math.abs(goldT - goldK) > 0.002;
     if ((scrollState.covered || document.hidden) && !needsDraw && !goldMoving) return;
     needsDraw = false;
 
-    const t = reduced ? 0 : clock.elapsedTime;
+    const t = reduced ? 0 : elapsed;
     // 0 → 1 assembles the phone; it comes apart again for the contact chapter.
     const a = ss(0.1, 1.05, s) * (1 - ss(3.4, 4, s) * 0.85);
+    // Pieces ease once each, on linear progress: easing an already eased value made them bolt mid-scroll.
+    const join = clamp((s - 0.02) / 1.03), part = clamp((s - 3.4) / 0.6);
     const pulse = bump(s, 2, 0.8), diff = bump(s, 3, 0.75), end = ss(3.4, 4, s);
     const out = 1 - ss(3.35, 3.9, s);
 
@@ -261,7 +265,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
     world.scale.setScalar(L.stacked ? 1 - end * 0.25 : 1 - diff * 0.22);
     // Stacked: in the contact chapter the parts lift and shrink to leave room for the links.
     world.position.y = L.y + (L.stacked ? end * L.camZ * 0.05 : 0);
-    phone.rotation.y = lerp(-3.4, -0.32, ss(0.25, 1.1, s)) + pulse * 0.32 + Math.sin(t * 0.3) * 0.06 + mouse.x * 0.3 + diff * 0.05 + impulses.frenzy * clock.elapsedTime * 4;
+    phone.rotation.y = lerp(-3.4, -0.32, ss(0.02, 1.15, s)) + pulse * 0.32 + Math.sin(t * 0.3) * 0.06 + mouse.x * 0.3 + diff * 0.05 + impulses.frenzy * Math.PI * 6;
     phone.rotation.x = lerp(0.3, 0.06, a) - pulse * 0.02 + mouse.y * 0.15;
     phone.rotation.z = lerp(0.2, 0.04, a) - pulse * 0.04;
     body.scale.setScalar(Math.max(0.001, ss(0.35, 1, s) * out));
@@ -275,22 +279,23 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
     // so undo the phone's turn (it starts half a turn around, which mirrored them onto the copy).
     qInv.copy(phone.quaternion).invert();
     tiles.forEach((o) => {
-      const k = clamp(ss(o.i * 0.035, o.i * 0.035 + 0.55, a) - splash * 0.25);
+      const k = clamp(ss(o.i * 0.025, o.i * 0.025 + 0.67, join) * (1 - ss(o.i * 0.015, o.i * 0.015 + 0.8, part)) - splash * 0.25);
       v.set(L.awayX(o.away.x), o.away.y, o.away.z).applyQuaternion(qInv).lerp(o.home, k);
       v.z += Math.sin(t * 2.6 - o.r * 0.55) * 0.16 * pulse + (1 - k) * Math.sin(t + o.i) * 0.3;
       v.y += (1 - k) * Math.sin(t * 0.7 + o.i) * 0.25;
       o.m.position.copy(v);
-      qa.setFromEuler(eul.set(o.rot.x + t * o.spin, o.rot.y + t * o.spin, o.rot.z));
-      qh.identity();
-      o.m.quaternion.copy(qa).slerp(qh, k);
+      // The loose turn unwinds along one fixed arc and the idle sway is bounded: a piece that kept
+      // spinning would have a different (and ever longer) way home each time the page is scrolled.
+      const sway = Math.sin(t * o.spin * 2 + o.i) * 0.5 * (1 - k);
+      o.m.quaternion.copy(o.turn).slerp(IDENTITY, k).multiply(qa.setFromEuler(eul.set(sway, sway, 0)));
       (o.m.material as THREE.MeshPhysicalMaterial).emissiveIntensity = o.em + pulse * Math.max(0, Math.sin(t * 2.6 - o.r * 0.55)) * 1.4;
     });
 
     extras.forEach((o, i) => {
-      const ang = o.a + t * o.sp * (1 + impulses.frenzy * 6);
-      const ox = Math.cos(ang) * o.rad * sp;
-      // Wide: the orbit is squashed on the copy side so parts never sweep over the text.
-      v.set(L.stacked || ox > 0 ? ox : ox * 0.25, o.y * (L.stacked ? 0.7 : 1) + Math.sin(t * 0.8 + o.ph) * 0.3, Math.sin(ang) * o.rad * 0.6 - 1);
+      const ang = o.a + (reduced ? 0 : orbit) * o.sp;
+      // Wide: the orbit is shifted off the copy side (reaching 1/4 as far) so parts never sweep over the text.
+      const c = Math.cos(ang), ox = (L.stacked ? c : 0.375 + c * 0.625) * o.rad * sp;
+      v.set(ox, o.y * (L.stacked ? 0.7 : 1) + Math.sin(t * 0.8 + o.ph) * 0.3, Math.sin(ang) * o.rad * 0.6 - 1);
       const k = ss(0.2, 1.2, s) * (1 - ss(3.3, 4, s));
       o.m.position.set(L.awayX(o.away.x), o.away.y, o.away.z).lerp(v, k);
       o.m.position.y += Math.sin(t * 0.9 + o.ph) * 0.4 * (1 - k);
@@ -321,7 +326,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
     renderer.render(scene, cam);
   }
   // Compile shaders off the main thread where the browser supports it, then start drawing.
-  const begin = () => { if (!disposed) { clock.start(); frame(); } };
+  const begin = () => { if (!disposed) raf = requestAnimationFrame(frame); };
   if (renderer.extensions.has('KHR_parallel_shader_compile')) renderer.compileAsync(scene, cam).then(begin, begin);
   else begin();
 

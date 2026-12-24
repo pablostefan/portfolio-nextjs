@@ -24,6 +24,7 @@ export function ScrollShell() {
     });
     const bar = document.querySelector<HTMLElement>('[data-progress]');
     const last = chapters.length - 1;
+    let shownIndex = -1;
 
     const update = () => {
       const mid = innerHeight * 0.5;
@@ -50,7 +51,7 @@ export function ScrollShell() {
       });
       if (maxY > 0 && scrollY >= maxY - 24) activeIndex = index.length - 1;
 
-      index.forEach((li, i) => {
+      if (activeIndex !== shownIndex) index.forEach((li, i) => {
         const isActive = i === activeIndex;
         li.classList.toggle('on', isActive);
         const link = li.querySelector('a');
@@ -59,13 +60,13 @@ export function ScrollShell() {
           else link.removeAttribute('aria-current');
         }
       });
+      shownIndex = activeIndex;
       if (bar) bar.style.transform = `scaleY(${maxY > 0 ? scrollY / maxY : 0})`;
     };
-    // At most one layout read per frame, however many scroll events the phone fires.
-    let queued = 0;
-    const schedule = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; update(); }); };
-    addEventListener('scroll', schedule, { passive: true });
-    addEventListener('resize', schedule);
+    // Browsers fire scroll and resize once per frame, right before the animation callbacks. Updating
+    // here, and not in another callback, lets the 3D engine draw this frame's scroll position.
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
     update();
 
     const io = new IntersectionObserver(
@@ -104,9 +105,8 @@ export function ScrollShell() {
     document.documentElement.classList.add('js');
 
     return () => {
-      cancelAnimationFrame(queued);
-      removeEventListener('scroll', schedule);
-      removeEventListener('resize', schedule);
+      removeEventListener('scroll', update);
+      removeEventListener('resize', update);
       motion.removeEventListener('change', onMotion);
       io.disconnect();
       itemIo.disconnect();
