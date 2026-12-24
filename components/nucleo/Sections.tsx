@@ -360,9 +360,9 @@ export async function Words({ content }: Props) {
   if (recs.length === 0) return null;
   const top = recs.filter((r) => r.highlight);
   const rest = recs.filter((r) => !r.highlight);
-  // Só os dois primeiros aparecem; o resto fica em "Ver as outras"
-  const lead = top.slice(0, 2);
-  const folded = [...top.slice(2), ...rest];
+  // Os quatro primeiros aparecem; o resto fica em "Ver as outras"
+  const lead = top.slice(0, 4);
+  const folded = [...top.slice(4), ...rest];
   const highlights = profile.highlights ?? [];
   const originalLabel = (r: Recommendation) =>
     (r.lang ?? 'pt') === 'pt' ? tr('words.original_pt') : tr('words.original_en');
