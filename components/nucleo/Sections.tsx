@@ -303,12 +303,13 @@ function Quote({
   const showOriginal = quoteLang !== locale && originalLabel;
   const [first, ...rest] = r.text.split(/\n+/);
   const collapse = rest.length > 0 && r.text.length > QUOTE_COLLAPSE_CHARS;
+  const firstClass = collapse ? 'q-lead' : undefined;
   return (
     <figure className={big ? 'q big-q' : 'q'}>
       <blockquote lang={quoteLang}>
         {collapse ? (
           <>
-            <p>{first}</p>
+            <p className={firstClass}>{first}</p>
             <details className="qmore">
               <summary className="mono">{readMoreLabel}</summary>
               {rest.map((p, i) => <p key={i}>{p}</p>)}
@@ -346,6 +347,9 @@ export async function Words({ content }: Props) {
   if (recs.length === 0) return null;
   const top = recs.filter((r) => r.highlight);
   const rest = recs.filter((r) => !r.highlight);
+  // Só os dois primeiros aparecem; o resto fica em "Ver as outras"
+  const lead = top.slice(0, 2);
+  const folded = [...top.slice(2), ...rest];
   const highlights = profile.highlights ?? [];
   const originalLabel = (r: Recommendation) =>
     (r.lang ?? 'pt') === 'pt' ? tr('words.original_pt') : tr('words.original_en');
@@ -354,13 +358,13 @@ export async function Words({ content }: Props) {
       <div className="lbl mono"><b>✦</b><span>{tr('words.eyebrow')}</span></div>
       <h2 className="sec" id="recomendacoes-t"><Inline text={pick(site.sections.words.title, locale)} /></h2>
       <div className="quotes">
-        {top.map((r) => <Quote key={r.author} r={r} locale={locale} big originalLabel={originalLabel(r)} readMoreLabel={tr('words.read_more')} />)}
+        {lead.map((r) => <Quote key={r.author} r={r} locale={locale} big originalLabel={originalLabel(r)} readMoreLabel={tr('words.read_more')} />)}
       </div>
-      {rest.length > 0 && (
+      {folded.length > 0 && (
         <details className="more">
-          <summary className="mono">{tr('words.more', { count: rest.length })}</summary>
+          <summary className="mono">{tr('words.more', { count: folded.length })}</summary>
           <div className="quotes small">
-            {rest.map((r) => <Quote key={r.author} r={r} locale={locale} originalLabel={originalLabel(r)} readMoreLabel={tr('words.read_more')} />)}
+            {folded.map((r) => <Quote key={r.author} r={r} locale={locale} originalLabel={originalLabel(r)} readMoreLabel={tr('words.read_more')} />)}
           </div>
         </details>
       )}
