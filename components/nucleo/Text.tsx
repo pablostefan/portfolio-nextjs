@@ -13,13 +13,16 @@ export function Title({ lines, as: Tag = 'h2', className = 'big', id }: TitlePro
   return (
     <Tag className={className} id={id}>
       {lines.map((line, i) => (
-        <span className="line" key={i}>
-          <span>
-            {parseEmphasis(line).map((part, j) =>
-              part.em ? <em key={j}>{part.text}</em> : <Fragment key={j}>{part.text}</Fragment>,
-            )}
+        <Fragment key={i}>
+          {i > 0 && ' '}
+          <span className="line">
+            <span>
+              {parseEmphasis(line).map((part, j) =>
+                part.em ? <em key={j}>{part.text}</em> : <Fragment key={j}>{part.text}</Fragment>,
+              )}
+            </span>
           </span>
-        </span>
+        </Fragment>
       ))}
     </Tag>
   );
