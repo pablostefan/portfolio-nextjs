@@ -17,6 +17,7 @@
     "work": "Apps",
     "ai": "IA",
     "career": "Carreira",
+    "certifications": "Certificados",
     "open_source": "Código",
     "words": "Pessoas",
     "writing": "Escritos"
@@ -41,7 +42,8 @@
     "current": "Atual",
     "more": "Ver detalhes",
     "education": "Formação",
-    "certifications": "Certificações"
+    "certifications": "Certificações",
+    "certifications_lead": "{count} concluídos. Cada ↗ abre o certificado."
   },
   "open_source": {
     "eyebrow": "Código aberto",

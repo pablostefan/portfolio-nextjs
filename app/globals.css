@@ -146,13 +146,22 @@ summary::-webkit-details-marker { display: none }
 summary::before { content: '+ '; }
 details[open] > summary::before { content: '− ' }
 
-.certs { list-style: none }
-.certs > li { display: grid; grid-template-columns: 260px 1fr; gap: 32px; padding: 0 0 26px }
-.certs > li:last-child { padding-bottom: 0 }
-.certs .when { color: var(--muted); padding-top: 3px }
-.certs ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 16px; color: var(--muted) }
-.certs a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px }
-.certs a:hover { border-color: var(--ink) }
+/* Certifications: one row per issuer, one certificate per line. */
+.issuers { list-style: none; margin-top: 56px; border-top: 1px solid var(--line) }
+.issuers > li { display: grid; grid-template-columns: 260px 1fr; gap: 32px; padding: 32px 0; border-bottom: 1px solid var(--line) }
+.issuers > li:last-child { border-bottom: none; padding-bottom: 0 }
+.issuers h3 { font-family: var(--display); font-weight: 300; font-size: 34px; letter-spacing: -.03em; line-height: 1.1 }
+.issuers .when { color: var(--muted); margin-top: 8px }
+.issuers ul { list-style: none }
+.issuers ul li + li { border-top: 1px solid var(--line) }
+.issuers ul a, .issuers ul span { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 12px 0; text-decoration: none }
+.issuers ul span { color: var(--muted) }
+.issuers ul a { transition: padding .5s var(--ease), color .3s }
+.issuers ul a i { font-style: normal; color: var(--muted); transition: color .3s }
+.issuers ul a:hover { padding-left: 12px }
+.issuers ul a:hover i { color: var(--accent) }
+.issuers ul li:first-child > * { padding-top: 4px }
+.issuers ul li:last-child > * { padding-bottom: 0 }
 
 .rows { list-style: none; margin-top: 56px; border-top: 1px solid var(--line) }
 .rows a, .rows .still { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .5s var(--ease) }
@@ -196,7 +205,7 @@ details[open] > summary::before { content: '− ' }
   .block { padding: 110px 22px 90px }
   .career > li { grid-template-columns: 1fr; gap: 6px }
   .career .when { padding-top: 0 }
-  .certs > li { grid-template-columns: 1fr; gap: 8px }
+  .issuers > li { grid-template-columns: 1fr; gap: 14px; padding: 28px 0 }
   .rows a, .rows .still { grid-template-columns: 1fr; gap: 6px }
 }
 /* Stacked layout (portrait phones and tablets): the engine puts the phone in the top band,

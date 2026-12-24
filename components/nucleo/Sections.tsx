@@ -25,6 +25,7 @@ function indexIds({ chapters, profile, projects, posts }: SiteContent): string[]
     'trabalho',
     'ia',
     'trajetoria',
+    'certificacoes',
     ...(hasOpenSource ? ['codigo'] : []),
     ...((profile.recommendations ?? []).length > 0 ? ['recomendacoes'] : []),
     ...(posts.length > 0 ? ['escritos'] : []),
@@ -40,6 +41,7 @@ export async function Header({ content }: Props) {
     trabalho: tr('index.work'),
     ia: tr('index.ai'),
     trajetoria: tr('index.career'),
+    certificacoes: tr('index.certifications'),
     codigo: tr('index.open_source'),
     recomendacoes: tr('index.words'),
     escritos: tr('index.writing'),
@@ -219,35 +221,37 @@ export async function Career({ content }: Props) {
   const tr = await getTranslations();
   const { profile, locale } = content;
   return (
-    <section className="block" id="trajetoria" aria-labelledby="trajetoria-t" data-reveal>
-      <div className="lbl mono"><b>✦</b><span>{tr('career.eyebrow')}</span></div>
-      <h2 className="sec" id="trajetoria-t"><Inline text={tr('career.title')} /></h2>
-      <ol className="career">
-        {profile.experience.map((e, i) => (
-          <li key={i}>
-            <div className="when mono">{pick(e.period as L, locale)}</div>
-            <div>
-              <h3>{e.company} <span>· {pick(e.title, locale)}</span></h3>
-              <details>
-                <summary className="mono">{tr('career.more')}</summary>
-                <p>{pick(e.description, locale)}</p>
-                {e.bullets && (
-                  <ul>{(e.bullets[locale] ?? e.bullets.pt).map((b, j) => <li key={j}>{b}</li>)}</ul>
-                )}
-              </details>
-            </div>
-          </li>
-        ))}
-        {/* Education sits quietly at the end; notes (e.g. unfinished) stay in profile.json, off the page. */}
-        {(profile.education ?? []).map((ed) => (
-          <li key={ed.school}>
-            <div className="when mono">{tr('career.education')}</div>
-            <div><h3>{ed.school} <span>· {pick(ed.degree, locale)}</span></h3></div>
-          </li>
-        ))}
-      </ol>
-      <Certifications />
-    </section>
+    <>
+      <section className="block" id="trajetoria" aria-labelledby="trajetoria-t" data-reveal>
+        <div className="lbl mono"><b>✦</b><span>{tr('career.eyebrow')}</span></div>
+        <h2 className="sec" id="trajetoria-t"><Inline text={tr('career.title')} /></h2>
+        <ol className="career">
+          {profile.experience.map((e, i) => (
+            <li key={i}>
+              <div className="when mono">{pick(e.period as L, locale)}</div>
+              <div>
+                <h3>{e.company} <span>· {pick(e.title, locale)}</span></h3>
+                <details>
+                  <summary className="mono">{tr('career.more')}</summary>
+                  <p>{pick(e.description, locale)}</p>
+                  {e.bullets && (
+                    <ul>{(e.bullets[locale] ?? e.bullets.pt).map((b, j) => <li key={j}>{b}</li>)}</ul>
+                  )}
+                </details>
+              </div>
+            </li>
+          ))}
+          {/* Education sits quietly at the end; notes (e.g. unfinished) stay in profile.json, off the page. */}
+          {(profile.education ?? []).map((ed) => (
+            <li key={ed.school}>
+              <div className="when mono">{tr('career.education')}</div>
+              <div><h3>{ed.school} <span>· {pick(ed.degree, locale)}</span></h3></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <Certifications content={content} />
+    </>
   );
 }
 

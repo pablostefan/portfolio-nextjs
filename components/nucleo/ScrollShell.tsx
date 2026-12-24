@@ -92,7 +92,7 @@ export function ScrollShell() {
       }),
       { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
     );
-    document.querySelectorAll<HTMLElement>('.apps > li, .work > li, .career > li, .rows > li, .quotes > figure, .quotes figure, .highlights > *').forEach((el, i, all) => {
+    document.querySelectorAll<HTMLElement>('.apps > li, .work > li, .career > li, .issuers > li, .rows > li, .quotes > figure, .quotes figure, .highlights > *').forEach((el, i, all) => {
       const sibs = el.parentElement ? Array.from(el.parentElement.children) : [];
       el.style.setProperty('--i', String(Math.max(0, sibs.indexOf(el)) % 3));
       el.classList.add('rv');

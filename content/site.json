@@ -343,6 +343,12 @@
         ]
       }
     },
+    "certifications": {
+      "title": {
+        "pt": "Cursos e *certificações*.",
+        "en": "Courses and *certifications*."
+      }
+    },
     "openSource": {
       "title": {
         "pt": "Código *aberto*.",
