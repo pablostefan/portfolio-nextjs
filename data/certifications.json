@@ -129,14 +129,6 @@
       "issueDate": "2024-09",
       "credentialId": "181c5a7fea2f132b76fb4e79a5826dda",
       "credentialUrl": "https://certificados.xpeducacao.com.br"
-    },
-    {
-      "id": "udemy-kotlin",
-      "name": "Desenvolvimento de Aplicativos Android usando Kotlin",
-      "issuer": "Udemy",
-      "issueDate": "2023-07",
-      "credentialId": "UC-08e56b62-acf8-4a53-a9eb-b4ad2be4bddb",
-      "credentialUrl": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-08e56b62-acf8-4a53-a9eb-b4ad2be4bddb.pdf"
     }
   ]
 }
