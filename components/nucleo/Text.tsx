@@ -1,4 +1,4 @@
-import { Fragment } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import { parseEmphasis } from '@/lib/content';
 
 interface TitleProps {
@@ -13,13 +13,16 @@ export function Title({ lines, as: Tag = 'h2', className = 'big', id }: TitlePro
   return (
     <Tag className={className} id={id}>
       {lines.map((line, i) => (
-        <span className="line" key={i}>
-          <span>
-            {parseEmphasis(line).map((part, j) =>
-              part.em ? <em key={j}>{part.text}</em> : <Fragment key={j}>{part.text}</Fragment>,
-            )}
+        <Fragment key={i}>
+          {i > 0 && ' '}
+          <span className="line">
+            <span>
+              {parseEmphasis(line).map((part, j) =>
+                part.em ? <em key={j}>{part.text}</em> : <Fragment key={j}>{part.text}</Fragment>,
+              )}
+            </span>
           </span>
-        </span>
+        </Fragment>
       ))}
     </Tag>
   );
@@ -44,11 +47,29 @@ export function Rich({ text }: RichProps) {
   );
 }
 
-/** Single-line inline title (sections): plain text with `*word*` italic. */
+/**
+ * Section title with `*word*` emphasis. Its lines break wherever the screen decides, so the mask
+ * is per word: each one rises from behind its own edge, a beat after the previous.
+ */
 export function Inline({ text }: RichProps) {
+  const words: { text: string; em?: boolean }[][] = [[]];
+  parseEmphasis(text).forEach((part) =>
+    part.text.split(/( +)/).forEach((bit) => {
+      if (!bit) return;
+      if (bit.trim()) words[words.length - 1].push({ text: bit, em: part.em });
+      else words.push([]);
+    }),
+  );
   return (
     <>
-      {parseEmphasis(text).map((part, j) => (part.em ? <em key={j}>{part.text}</em> : <Fragment key={j}>{part.text}</Fragment>))}
+      {words.filter((w) => w.length).map((bits, i) => (
+        <Fragment key={i}>
+          {i > 0 && ' '}
+          <span className="w" style={{ '--w': i } as CSSProperties}>
+            <span>{bits.map((b, j) => (b.em ? <em key={j}>{b.text}</em> : <Fragment key={j}>{b.text}</Fragment>))}</span>
+          </span>
+        </Fragment>
+      ))}
     </>
   );
 }

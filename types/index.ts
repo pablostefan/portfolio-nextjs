@@ -82,6 +82,8 @@ export interface EducationEntry {
 
 export interface Recommendation {
   author: string;
+  /** LinkedIn profile of the author, as linked from the recommendation */
+  linkedin?: string;
   role: string;
   company: string;
   /** How they worked together, as LinkedIn shows it */

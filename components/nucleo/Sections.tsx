@@ -25,6 +25,7 @@ function indexIds({ chapters, profile, projects, posts }: SiteContent): string[]
     'trabalho',
     'ia',
     'trajetoria',
+    'certificacoes',
     ...(hasOpenSource ? ['codigo'] : []),
     ...((profile.recommendations ?? []).length > 0 ? ['recomendacoes'] : []),
     ...(posts.length > 0 ? ['escritos'] : []),
@@ -40,6 +41,7 @@ export async function Header({ content }: Props) {
     trabalho: tr('index.work'),
     ia: tr('index.ai'),
     trajetoria: tr('index.career'),
+    certificacoes: tr('index.certifications'),
     codigo: tr('index.open_source'),
     recomendacoes: tr('index.words'),
     escritos: tr('index.writing'),
@@ -219,35 +221,37 @@ export async function Career({ content }: Props) {
   const tr = await getTranslations();
   const { profile, locale } = content;
   return (
-    <section className="block" id="trajetoria" aria-labelledby="trajetoria-t" data-reveal>
-      <div className="lbl mono"><b>✦</b><span>{tr('career.eyebrow')}</span></div>
-      <h2 className="sec" id="trajetoria-t"><Inline text={tr('career.title')} /></h2>
-      <ol className="career">
-        {profile.experience.map((e, i) => (
-          <li key={i}>
-            <div className="when mono">{pick(e.period as L, locale)}</div>
-            <div>
-              <h3>{e.company} <span>· {pick(e.title, locale)}</span></h3>
-              <details>
-                <summary className="mono">{tr('career.more')}</summary>
-                <p>{pick(e.description, locale)}</p>
-                {e.bullets && (
-                  <ul>{(e.bullets[locale] ?? e.bullets.pt).map((b, j) => <li key={j}>{b}</li>)}</ul>
-                )}
-              </details>
-            </div>
-          </li>
-        ))}
-        {/* Education sits quietly at the end; notes (e.g. unfinished) stay in profile.json, off the page. */}
-        {(profile.education ?? []).map((ed) => (
-          <li key={ed.school}>
-            <div className="when mono">{tr('career.education')}</div>
-            <div><h3>{ed.school} <span>· {pick(ed.degree, locale)}</span></h3></div>
-          </li>
-        ))}
-      </ol>
-      <Certifications />
-    </section>
+    <>
+      <section className="block" id="trajetoria" aria-labelledby="trajetoria-t" data-reveal>
+        <div className="lbl mono"><b>✦</b><span>{tr('career.eyebrow')}</span></div>
+        <h2 className="sec" id="trajetoria-t"><Inline text={tr('career.title')} /></h2>
+        <ol className="career">
+          {profile.experience.map((e, i) => (
+            <li key={i}>
+              <div className="when mono">{pick(e.period as L, locale)}</div>
+              <div>
+                <h3>{e.company} <span>· {pick(e.title, locale)}</span></h3>
+                <details>
+                  <summary className="mono">{tr('career.more')}</summary>
+                  <p>{pick(e.description, locale)}</p>
+                  {e.bullets && (
+                    <ul>{(e.bullets[locale] ?? e.bullets.pt).map((b, j) => <li key={j}>{b}</li>)}</ul>
+                  )}
+                </details>
+              </div>
+            </li>
+          ))}
+          {/* Education sits quietly at the end; notes (e.g. unfinished) stay in profile.json, off the page. */}
+          {(profile.education ?? []).map((ed) => (
+            <li key={ed.school}>
+              <div className="when mono">{tr('career.education')}</div>
+              <div><h3>{ed.school} <span>· {pick(ed.degree, locale)}</span></h3></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <Certifications content={content} />
+    </>
   );
 }
 
@@ -284,26 +288,49 @@ export async function OpenSource({ content }: Props) {
   );
 }
 
+const QUOTE_COLLAPSE_CHARS = 280;
+
 function Quote({
   r,
   locale,
   big,
   originalLabel,
+  readMoreLabel,
 }: {
   r: Recommendation;
   locale: 'pt' | 'en';
   big?: boolean;
   originalLabel?: string;
+  readMoreLabel: string;
 }) {
   const quoteLang = r.lang ?? 'pt';
   const showOriginal = quoteLang !== locale && originalLabel;
+  const [first, ...rest] = r.text.split(/\n+/);
+  const collapse = rest.length > 0 && r.text.length > QUOTE_COLLAPSE_CHARS;
+  const firstClass = collapse ? 'q-lead' : undefined;
   return (
     <figure className={big ? 'q big-q' : 'q'}>
       <blockquote lang={quoteLang}>
-        {r.text.split(/\n+/).map((p, i) => <p key={i}>{p}</p>)}
+        {collapse ? (
+          <>
+            <p className={firstClass}>{first}</p>
+            <details className="qmore">
+              <summary className="mono">{readMoreLabel}</summary>
+              {rest.map((p, i) => <p key={i}>{p}</p>)}
+            </details>
+          </>
+        ) : (
+          r.text.split(/\n+/).map((p, i) => <p key={i}>{p}</p>)
+        )}
       </blockquote>
       <figcaption>
-        <b>{r.author}</b>
+        <b>
+          {r.linkedin ? (
+            <a href={r.linkedin} {...ext} aria-label={`${r.author} no LinkedIn`}>{r.author}</a>
+          ) : (
+            r.author
+          )}
+        </b>
         <span>{r.role}</span>
         {(r.relation || showOriginal) && (
           <span className="mono">
@@ -324,6 +351,9 @@ export async function Words({ content }: Props) {
   if (recs.length === 0) return null;
   const top = recs.filter((r) => r.highlight);
   const rest = recs.filter((r) => !r.highlight);
+  // Os quatro primeiros aparecem; o resto fica em "Ver as outras"
+  const lead = top.slice(0, 4);
+  const folded = [...top.slice(4), ...rest];
   const highlights = profile.highlights ?? [];
   const originalLabel = (r: Recommendation) =>
     (r.lang ?? 'pt') === 'pt' ? tr('words.original_pt') : tr('words.original_en');
@@ -332,13 +362,13 @@ export async function Words({ content }: Props) {
       <div className="lbl mono"><b>✦</b><span>{tr('words.eyebrow')}</span></div>
       <h2 className="sec" id="recomendacoes-t"><Inline text={pick(site.sections.words.title, locale)} /></h2>
       <div className="quotes">
-        {top.map((r) => <Quote key={r.author} r={r} locale={locale} big originalLabel={originalLabel(r)} />)}
+        {lead.map((r) => <Quote key={r.author} r={r} locale={locale} big originalLabel={originalLabel(r)} readMoreLabel={tr('words.read_more')} />)}
       </div>
-      {rest.length > 0 && (
+      {folded.length > 0 && (
         <details className="more">
-          <summary className="mono">{tr('words.more', { count: rest.length })}</summary>
+          <summary className="mono">{tr('words.more', { count: folded.length })}</summary>
           <div className="quotes small">
-            {rest.map((r) => <Quote key={r.author} r={r} locale={locale} originalLabel={originalLabel(r)} />)}
+            {folded.map((r) => <Quote key={r.author} r={r} locale={locale} originalLabel={originalLabel(r)} readMoreLabel={tr('words.read_more')} />)}
           </div>
         </details>
       )}

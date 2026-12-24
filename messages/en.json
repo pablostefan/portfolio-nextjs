@@ -17,6 +17,7 @@
     "work": "Apps",
     "ai": "AI",
     "career": "Career",
+    "certifications": "Certificates",
     "open_source": "Code",
     "words": "Words",
     "writing": "Writing"
@@ -41,7 +42,8 @@
     "current": "Present",
     "more": "Details",
     "education": "Education",
-    "certifications": "Certifications"
+    "certifications": "Certifications",
+    "certifications_lead": "{count} completed. Each ↗ opens the certificate."
   },
   "open_source": {
     "eyebrow": "Open source",
@@ -52,6 +54,7 @@
   "words": {
     "eyebrow": "Recommendations",
     "more": "Read {count} more",
+    "read_more": "Read the full text",
     "linkedin": "All on LinkedIn",
     "original_pt": "Original in Portuguese",
     "original_en": "Original in English"

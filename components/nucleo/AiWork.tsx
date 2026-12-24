@@ -25,7 +25,7 @@ export async function AiWork({ content }: { content: SiteContent }) {
     name: pick(certificates.name, locale).replace('{count}', String(count)),
     description: pick(certificates.description, locale),
     meta: pick(certificates.link, locale),
-    href: '#trajetoria',
+    href: '#certificacoes',
   });
 
   return (

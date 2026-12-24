@@ -24,6 +24,7 @@ export function ScrollShell() {
     });
     const bar = document.querySelector<HTMLElement>('[data-progress]');
     const last = chapters.length - 1;
+    let shownIndex = -1;
 
     const update = () => {
       const mid = innerHeight * 0.5;
@@ -50,7 +51,7 @@ export function ScrollShell() {
       });
       if (maxY > 0 && scrollY >= maxY - 24) activeIndex = index.length - 1;
 
-      index.forEach((li, i) => {
+      if (activeIndex !== shownIndex) index.forEach((li, i) => {
         const isActive = i === activeIndex;
         li.classList.toggle('on', isActive);
         const link = li.querySelector('a');
@@ -59,28 +60,37 @@ export function ScrollShell() {
           else link.removeAttribute('aria-current');
         }
       });
+      shownIndex = activeIndex;
       if (bar) bar.style.transform = `scaleY(${maxY > 0 ? scrollY / maxY : 0})`;
     };
-    // At most one layout read per frame, however many scroll events the phone fires.
-    let queued = 0;
-    const schedule = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; update(); }); };
-    addEventListener('scroll', schedule, { passive: true });
-    addEventListener('resize', schedule);
+    // Browsers fire scroll and resize once per frame, right before the animation callbacks. Updating
+    // here, and not in another callback, lets the 3D engine draw this frame's scroll position.
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
     update();
 
     const io = new IntersectionObserver(
       // Reveal once: replaying titles on every pass read as the page restarting.
       (entries) => entries.forEach((e) => {
         if (!e.isIntersecting) return;
-        e.target.classList.add('in');
+        (e.target.closest('.ch') ?? e.target).classList.add('in');
         io.unobserve(e.target);
       }),
       // Ratio thresholds never fire for blocks taller than the screen (the Work list is ~5 screens),
-      // so reveal when the top enters the lower part of the viewport instead.
-      { threshold: 0, rootMargin: '0px 0px -18% 0px' },
+      // so reveal as soon as the top is in view.
+      { threshold: 0, rootMargin: '0px 0px -6% 0px' },
     );
-    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-    // Cards, rows and quotes appear one by one as each reaches the viewport (small targets, so a plain ratio works).
+    // Watch the words, not the section around them: sections start with a lot of empty space, so
+    // titles used to finish rising before they were on screen.
+    const reveals = [...document.querySelectorAll<HTMLElement>('[data-reveal]')].map((el) => (el.matches('.ch') ? el.querySelector('.copy') ?? el : el));
+    // Coming from the other page through a view transition, the opening title is already on screen.
+    if ('onpagereveal' in window && document.referrer.startsWith(location.origin)) {
+      reveals.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.closest('.ch')?.classList.add('in'); });
+    }
+    reveals.push(...document.querySelectorAll<HTMLElement>('.sec'));
+    reveals.forEach((el) => io.observe(el));
+    // Cards, rows and quotes start to appear just before they reach the screen, so the scroll never
+    // runs into an empty space that fills in late.
     const itemIo = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
         if (!e.isIntersecting) return;
@@ -90,9 +100,9 @@ export function ScrollShell() {
         // A swipeable strip (apps on phones) reveals together, so nothing pops in while the finger drags it.
         if (el.dataset.strip) el.parentElement?.querySelectorAll('.rv').forEach((s) => { s.classList.add('in'); itemIo.unobserve(s); });
       }),
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      { threshold: 0, rootMargin: '0px 0px 4% 0px' },
     );
-    document.querySelectorAll<HTMLElement>('.apps > li, .work > li, .career > li, .rows > li, .quotes > figure, .quotes figure, .highlights > *').forEach((el, i, all) => {
+    document.querySelectorAll<HTMLElement>('.apps > li, .work > li, .career > li, .issuers > li, .rows > li, .quotes > figure, .quotes figure, .highlights > *').forEach((el, i, all) => {
       const sibs = el.parentElement ? Array.from(el.parentElement.children) : [];
       el.style.setProperty('--i', String(Math.max(0, sibs.indexOf(el)) % 3));
       el.classList.add('rv');
@@ -104,9 +114,8 @@ export function ScrollShell() {
     document.documentElement.classList.add('js');
 
     return () => {
-      cancelAnimationFrame(queued);
-      removeEventListener('scroll', schedule);
-      removeEventListener('resize', schedule);
+      removeEventListener('scroll', update);
+      removeEventListener('resize', update);
       motion.removeEventListener('change', onMotion);
       io.disconnect();
       itemIo.disconnect();

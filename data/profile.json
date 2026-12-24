@@ -1,7 +1,7 @@
 {
   "about": {
-    "pt": "Arquiteto de Software e desenvolvedor mobile, com mais de 5 anos em Flutter e Dart e certificação Apple em desenvolvimento iOS com Swift. Na XP Inc., cuido da arquitetura do SOMA, o Design System usado pelas 14 marcas do ecossistema XP, como XP Investimentos, Rico, Clear e Modal, que atendem mais de 4,7 milhões de clientes. Defino padrões, documento decisões em RFCs e ADRs e desenvolvo os componentes que os times usam no dia a dia.\n\nEntre minhas entregas:\n• Implementei acessibilidade em mais de 250 componentes. Esse trabalho, junto com um padrão de testes de widgets, ajudou a reduzir em 40% os chamados de suporte por sprint.\n• Criei o Morphix, uma ferramenta de comparação visual de componentes que permite a revisão por engenharia, design e produto antes do merge, com economia de cerca de US$ 6 mil por ano em licenças.\n• Planejei a arquitetura de animações utilizada em mais de 650 pontos dos apps e desenvolvi uma biblioteca de gráficos animados para o Design System.\n\nTambém uso IA no trabalho de engenharia: participei da criação de um agente de acessibilidade com GitHub Copilot que revisa componentes nas PRs, o Morphix dá contexto a agentes de IA por um servidor MCP e criei o claude-copilot-delegate, um plugin do Claude Code. Em 2026 concluí 14 cursos de IA na Anthropic, AWS, Google e Kaggle.\n\nAntes da XP, fui Feature Lead no app da Caju pela nav9, trabalhei com aplicações offline-first e white-label na Fiibo e liderei uma equipe de três desenvolvedores na Krykto, com orientação técnica e revisão de código.\n\nMinha experiência inclui Flutter, Dart, BLoC, Riverpod, Firebase, integrações REST e GraphQL, Clean Architecture, testes automatizados, CI/CD, monitoramento com Crashlytics e Datadog e publicação na App Store e no Google Play. No iOS uso Swift e Xcode. No Android, Kotlin e Platform Channels. Também já trabalhei com testes A/B e Amplitude, bancos SQL e NoSQL, em times com Scrum e Kanban.",
-    "en": "Software architect and mobile developer with 5+ years in Flutter and Dart and an Apple certification in iOS development with Swift. At XP Inc. I own the architecture of SOMA, the Design System used across the 14 brands of the XP ecosystem, such as XP Investimentos, Rico, Clear and Modal, serving more than 4.7 million clients. I set standards, document decisions in RFCs and ADRs, and build the components teams use every day.\n\nSome of my work:\n• Brought accessibility to 250+ components. Together with a widget-testing standard, this cut support tickets per sprint by 40%.\n• Created Morphix, a visual component comparison tool that lets engineering, design and product review changes before merge, saving about US$6k a year in licenses.\n• Designed the motion architecture used in 650+ places across the apps and built an animated charts library for the Design System.\n\nI also use AI in my engineering work: I helped create a GitHub Copilot accessibility agent that reviews components on PRs, Morphix gives AI agents context through an MCP server, and I built claude-copilot-delegate, a Claude Code plugin. In 2026 I completed 14 AI courses with Anthropic, AWS, Google and Kaggle.\n\nBefore XP I was Feature Lead on the Caju app at nav9, built offline-first and white-label apps at Fiibo, and led a team of three developers at Krykto, mentoring and reviewing code.\n\nI work with Flutter, Dart, BLoC, Riverpod, Firebase, REST and GraphQL, Clean Architecture, automated testing, CI/CD, Crashlytics and Datadog monitoring, and App Store and Google Play releases. On iOS I use Swift and Xcode; on Android, Kotlin and Platform Channels. I have also worked with A/B testing and Amplitude, SQL and NoSQL databases, in Scrum and Kanban teams."
+    "pt": "Arquiteto de Software e desenvolvedor mobile, com mais de 5 anos em Flutter e Dart e certificação Apple em desenvolvimento iOS com Swift. Na XP Inc., trabalho como arquiteto mobile no SOMA, o design system da XP, uma biblioteca de componentes codados e documentados para iOS, Android e Web, usada em marcas como XP, Rico e Clear.\n\nEntre os temas em que atuo:\n• Acessibilidade em componentes, com testes de widgets.\n• Arquitetura de animações e gráficos animados.\n• Criei o Morphix, uma ferramenta de comparação visual de componentes que permite a revisão por engenharia, design e produto antes do merge.\n\nTambém uso IA no trabalho de engenharia: o Morphix dá contexto a agentes de IA por um servidor MCP e criei o claude-copilot-delegate, um plugin do Claude Code. Em 2026 concluí 14 cursos de IA na Anthropic, AWS, Google e Kaggle.\n\nAntes da XP, fui Feature Lead no app da Caju pela nav9, trabalhei com aplicações offline-first e white-label na Fiibo e liderei uma equipe de três desenvolvedores na Krykto, com orientação técnica e revisão de código.\n\nMinha experiência inclui Flutter, Dart, BLoC, Riverpod, Firebase, integrações REST e GraphQL, Clean Architecture, testes automatizados, CI/CD, monitoramento com Crashlytics e Datadog e publicação na App Store e no Google Play. No iOS uso Swift e Xcode. No Android, Kotlin e Platform Channels. Também já trabalhei com testes A/B e Amplitude, bancos SQL e NoSQL, em times com Scrum e Kanban.",
+    "en": "Software architect and mobile developer with 5+ years in Flutter and Dart and an Apple certification in iOS development with Swift. At XP Inc. I work as a mobile architect on SOMA, the XP design system, a library of coded and documented components for iOS, Android and Web, used across brands such as XP, Rico and Clear.\n\nAreas I work in:\n• Component accessibility, with widget tests.\n• Motion architecture and animated charts.\n• I created Morphix, a visual component comparison tool that lets engineering, design and product review changes before merge.\n\nI also use AI in my engineering work: Morphix gives AI agents context through an MCP server, and I built claude-copilot-delegate, a Claude Code plugin. In 2026 I completed 14 AI courses with Anthropic, AWS, Google and Kaggle.\n\nBefore XP I was Feature Lead on the Caju app at nav9, built offline-first and white-label apps at Fiibo, and led a team of three developers at Krykto, mentoring and reviewing code.\n\nI work with Flutter, Dart, BLoC, Riverpod, Firebase, REST and GraphQL, Clean Architecture, automated testing, CI/CD, Crashlytics and Datadog monitoring, and App Store and Google Play releases. On iOS I use Swift and Xcode; on Android, Kotlin and Platform Channels. I have also worked with A/B testing and Amplitude, SQL and NoSQL databases, in Scrum and Kanban teams."
   },
   "experience": [
     {
@@ -15,23 +15,21 @@
         "en": "July 2025 — Present"
       },
       "description": {
-        "pt": "Sou arquiteto do SOMA, o Design System em Flutter da XP, e cuido do desenvolvimento e da evolução dos componentes. Estruturei a governança dos componentes, da criação à depreciação, e registro as decisões técnicas em RFCs e ADRs junto com as squads que usam o sistema. Também apoio essas squads na adoção e dou suporte técnico no dia a dia.",
-        "en": "I'm the architect of SOMA, XP's Flutter Design System, and own the development and evolution of its components. I set up component governance from creation through deprecation and record technical decisions in RFCs and ADRs with the squads that use the system. I also support those squads in adopting it and give day-to-day technical support."
+        "pt": "Trabalho no SOMA, o design system da XP Inc.: componentes codados e documentados para interfaces consistentes e acessíveis.",
+        "en": "I work on SOMA, the XP Inc. design system: coded, documented components for consistent, accessible interfaces."
       },
       "bullets": {
         "pt": [
-          "Participei da implementação de acessibilidade em mais de 250 componentes, seguindo as diretrizes da WCAG, e da criação de um padrão de testes de widgets que ajudou a reduzir em 40% os chamados de suporte por sprint",
-          "Construí uma biblioteca de gráficos animados para o Design System com CustomPainter e AnimatedBuilder, criando uma base reutilizável para visualizações consistentes e fáceis de evoluir",
-          "Idealizei, planejei e desenvolvi o Morphix, ferramenta de validação visual que gera previews e compara versões de componentes em cada PR, além de exibir os nós de semântica do Flutter, com economia anual estimada de US$ 6.240 em licenciamento",
-          "Planejei a arquitetura de animações utilizada em mais de 650 pontos do aplicativo, com uma base compartilhada para implementação e evolução, contribuindo para modernizar a experiência visual e melhorar o desempenho",
-          "Participei da criação de um agente de acessibilidade com GitHub Copilot integrado ao fluxo de PR, que analisa os componentes com base na WCAG e abre issues com os ajustes e testes recomendados"
+          "Acessibilidade em componentes seguindo as diretrizes da WCAG, com um padrão de testes de widgets",
+          "Biblioteca de gráficos animados com CustomPainter e AnimatedBuilder",
+          "Arquitetura de animações com uma base compartilhada para implementação e evolução",
+          "Registro de decisões técnicas e apoio aos times que usam o sistema"
         ],
         "en": [
-          "Took part in implementing accessibility across more than 250 components following WCAG guidelines and in creating a widget testing standard that helped reduce support requests by 40% per sprint",
-          "Built an animated charts library for the Design System with CustomPainter and AnimatedBuilder, a reusable foundation for consistent visualizations that are easy to evolve",
-          "Conceived, planned and built Morphix, a visual validation tool that generates previews, compares component versions on every PR and shows Flutter's semantics nodes, saving an estimated US$6,240 a year in licensing",
-          "Planned the animation architecture used across more than 650 points in the application, providing a shared foundation for implementation and evolution while improving the visual experience and performance",
-          "Helped create a GitHub Copilot accessibility agent built into the PR flow, which reviews components against WCAG and opens issues with the recommended fixes and tests"
+          "Component accessibility following WCAG guidelines, with a widget testing standard",
+          "Animated charts library built with CustomPainter and AnimatedBuilder",
+          "Motion architecture with a shared foundation for building and evolving animations",
+          "Recording technical decisions and supporting the teams that use the system"
         ]
       },
       "current": true
@@ -199,35 +197,6 @@
     "en": "São Paulo, Brazil"
   },
   "facts": [
-    {
-      "value": "4,7 mi",
-      "valueEn": "4.7M",
-      "label": {
-        "pt": "clientes no ecossistema XP",
-        "en": "clients across the XP ecosystem"
-      }
-    },
-    {
-      "value": "250+",
-      "label": {
-        "pt": "componentes com acessibilidade",
-        "en": "accessible components"
-      }
-    },
-    {
-      "value": "−40%",
-      "label": {
-        "pt": "chamados de suporte por sprint",
-        "en": "support tickets per sprint"
-      }
-    },
-    {
-      "value": "650+",
-      "label": {
-        "pt": "pontos com animação nos apps",
-        "en": "animated moments across the apps"
-      }
-    },
     {
       "value": "3",
       "label": {
@@ -621,6 +590,7 @@
   "recommendations": [
     {
       "author": "Lucas Reis",
+      "linkedin": "https://www.linkedin.com/in/lucasxr/",
       "role": "Lead Product Designer · AI Product Engineer · Former XP Inc., BTG Pactual & Santander",
       "relation": {
         "pt": "trabalhou na mesma equipe",
@@ -634,6 +604,7 @@
     },
     {
       "author": "Guilherme Muller Costa",
+      "linkedin": "https://www.linkedin.com/in/gmullerc/",
       "role": "Software Architect - Mobile/Flutter - @ XP Inc",
       "relation": {
         "pt": "trabalhou na mesma equipe",
@@ -647,6 +618,7 @@
     },
     {
       "author": "Iago Lima",
+      "linkedin": "https://www.linkedin.com/in/iago-lima-9884a5232/",
       "role": "Flutter Developer | BLoC · Clean Architecture · Firebase | CI/CD · Automated Tests | Remote",
       "relation": {
         "pt": "trabalhou na mesma equipe",
@@ -660,6 +632,7 @@
     },
     {
       "author": "Sérgio Tessaro",
+      "linkedin": "https://www.linkedin.com/in/sergio-tessaro/",
       "role": "Desenvolvedor Mobile | Flutter | Kotlin | Swift | React Native",
       "relation": {
         "pt": "trabalhou na mesma equipe",
@@ -673,6 +646,7 @@
     },
     {
       "author": "George Oliveira",
+      "linkedin": "https://www.linkedin.com/in/georgeoliveira629a4b11b/",
       "role": "Partner and Product Owner - Fiibo",
       "relation": {
         "pt": "supervisionava Pablo diretamente",
@@ -686,6 +660,7 @@
     },
     {
       "author": "Paulo Maciel",
+      "linkedin": "https://www.linkedin.com/in/paulo-capistrano/",
       "role": "Senior Digital Products Analyst | Product Owner | Agile Delivery & Process Specialist",
       "relation": {
         "pt": "supervisionava Pablo diretamente",
@@ -699,6 +674,7 @@
     },
     {
       "author": "Alex Flávio",
+      "linkedin": "https://www.linkedin.com/in/alexflavio/",
       "role": "Desenvolvedor Back-end Node",
       "relation": {
         "pt": "trabalhou com Pablo em equipes diferentes",
@@ -712,6 +688,7 @@
     },
     {
       "author": "Lais Barbosa",
+      "linkedin": "https://www.linkedin.com/in/lais-barbosaqa/",
       "role": "AI Solution Analyst da empresa Movecta",
       "relation": {
         "pt": "trabalhou na mesma equipe",
@@ -725,6 +702,7 @@
     },
     {
       "author": "Alisson Oliveira",
+      "linkedin": "https://www.linkedin.com/in/alissonoliveirafs/",
       "role": "Senior Software Engineer | Back-end Developer | Node.js | Nest.js | TypeScript | JavaScript | GCP | AWS",
       "relation": {
         "pt": "trabalhou na mesma equipe",
@@ -738,6 +716,7 @@
     },
     {
       "author": "Alex Maciel",
+      "linkedin": "https://www.linkedin.com/in/alex-maciel-dev/",
       "role": "Full Stack Sênior e Product Owner técnico | Flutter, Node.js e IA aplicada (RAG e agentes) | 17 anos em ERP, WMS e apps",
       "relation": {
         "pt": "trabalhou na mesma equipe",
@@ -751,6 +730,7 @@
     },
     {
       "author": "Guilherme Nunes Bento Peres",
+      "linkedin": "https://www.linkedin.com/in/guilhermebperes/",
       "role": "Product Owner | Product Manager | Project Manager | Product Builder",
       "relation": {
         "pt": "trabalhou com Pablo em empresas diferentes",
@@ -764,6 +744,7 @@
     },
     {
       "author": "Breno Soares",
+      "linkedin": "https://www.linkedin.com/in/breno-soares-2b3856211/",
       "role": "Software Engineer | Node.js & Ruby on Rails | AWS Ecosystem & CDK | AI-Driven (Cursor, Claude, MCP) | High-Volume Systems",
       "relation": {
         "pt": "trabalhou com Pablo em equipes diferentes",
@@ -777,6 +758,7 @@
     },
     {
       "author": "Guilherme Redi",
+      "linkedin": "https://www.linkedin.com/in/guilhermeredi/",
       "role": "Solutions Architect",
       "relation": {
         "pt": "supervisionava Pablo diretamente",
@@ -790,6 +772,7 @@
     },
     {
       "author": "Victor Rafael",
+      "linkedin": "https://www.linkedin.com/in/victor-rafaelsg/",
       "role": "Full Stack Developer | React, TypeScript, JavaScript, Next.js | Flutter & Dart | Node.js, Nest.js, API rest",
       "relation": {
         "pt": "trabalhou na mesma equipe",
@@ -803,6 +786,7 @@
     },
     {
       "author": "Maria Eduarda Watanabe Silva",
+      "linkedin": "https://www.linkedin.com/in/mewsdev/",
       "role": "Processos | Automação, Dados e IA Aplicada | Transformação Digital • Projetos • Soluções Corporativas",
       "relation": {
         "pt": "supervisionava Pablo diretamente",
@@ -816,17 +800,6 @@
     }
   ],
   "highlights": [
-    {
-      "kind": "talk",
-      "title": {
-        "pt": "Acessibilidade como qualidade de engenharia, no GitHub Day da XP",
-        "en": "Accessibility as engineering quality, at XP's GitHub Day"
-      },
-      "description": {
-        "pt": "Apresentei ao time do GitHub uma análise automática de acessibilidade integrada às PRs com GitHub Copilot e um agente de acessibilidade: ele revisa os componentes pela WCAG e já abre uma issue com os ajustes e os testes.",
-        "en": "Presented to the GitHub team an automated accessibility review built into PRs with GitHub Copilot and an accessibility agent: it checks components against WCAG and opens an issue with the fixes and tests."
-      }
-    },
     {
       "kind": "award",
       "title": {

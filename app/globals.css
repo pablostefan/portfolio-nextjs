@@ -94,19 +94,24 @@ section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: 
 .sec { font-family: var(--display); font-weight: 300; font-size: clamp(44px, 5.6vw, 96px); line-height: .95; letter-spacing: -.05em; max-width: 14ch }
 .lead { color: var(--muted); margin-top: 22px; max-width: 520px }
 .block > * { transition: opacity 1s var(--ease), transform 1s var(--ease) }
-.js .block:not(.in) > .sec, .js .block:not(.in) > .lead { opacity: 0; transform: translateY(20px) }
+.js .block:not(.in) > .lead { opacity: 0 }
+.sec .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .06em .2em 0; margin: -.06em -.06em -.2em 0 }
+.sec .w > span { display: inline-block; transition: transform .8s var(--ease) calc(var(--w) * 45ms) }
+.js .sec:not(.in) .w > span { transform: translateY(125%) }
 
-/* Items of the solid blocks arrive one by one, covers unmask as they land. */
-.rv { transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms) }
-.js .rv:not(.in) { opacity: 0; transform: translateY(36px) }
-.apps .cover { clip-path: inset(0 0 0 0); transition: clip-path 1.1s var(--ease) calc(var(--i, 0) * 90ms + .1s) }
-.js .apps li:not(.in) .cover { clip-path: inset(0 0 100% 0) }
-.career > li { transition: opacity .9s var(--ease), transform .9s var(--ease), padding .5s var(--ease), background .5s var(--ease); position: relative }
+/* Items of the solid blocks fade in where they stand. They never travel: a card that moves while the page
+   moves under the finger goes at another speed than everything around it, and reads as stutter at any
+   frame rate. Only the picture settles, inside a frame that stays still. */
+.rv { transition: opacity .7s ease-out calc(var(--i, 0) * 60ms) }
+.js .rv:not(.in) { opacity: 0 }
+.apps .cover img { transition: transform 1.2s var(--ease), scale 1.4s var(--ease) calc(var(--i, 0) * 60ms) }
+.js .apps .rv:not(.in) .cover img { scale: 1.07 }
+.career > li { transition: opacity .7s ease-out, padding .5s var(--ease), background .5s var(--ease); position: relative }
 .career > li::before { content: ''; position: absolute; left: 0; top: -1px; height: 1px; width: 0; background: var(--accent); transition: width .8s var(--ease) }
 .career > li:hover::before { width: 100% }
 .career > li:hover h3 { transform: translateX(10px) }
 .career h3 { transition: transform .6s var(--ease) }
-.quotes figure { transition: opacity .9s var(--ease), transform .9s var(--ease), border-color .4s }
+.quotes figure { transition: opacity .7s ease-out, border-color .4s }
 
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; margin: 64px 0 80px; border-top: 1px solid var(--line); padding-top: 32px }
 .facts div { display: flex; flex-direction: column; gap: 8px }
@@ -119,7 +124,7 @@ section.ch { min-height: 100vh; min-height: 100svh; display: flex; align-items: 
 .apps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 32px }
 .apps li { display: flex; flex-direction: column; gap: 10px; min-width: 0 }
 .apps .cover { position: relative; aspect-ratio: 1; overflow: hidden; background: #12151b; margin-bottom: 8px }
-.apps .cover img { object-fit: contain; transition: transform 1.2s var(--ease) }
+.apps .cover img { object-fit: contain }
 .apps li:hover .cover img { transform: scale(1.03) }
 .apps h4 { font-family: var(--display); font-weight: 300; font-size: 34px; letter-spacing: -.03em; line-height: 1 }
 .apps p:not(.row) { color: var(--muted); font-size: 15px }
@@ -146,13 +151,22 @@ summary::-webkit-details-marker { display: none }
 summary::before { content: '+ '; }
 details[open] > summary::before { content: '− ' }
 
-.certs { list-style: none }
-.certs > li { display: grid; grid-template-columns: 260px 1fr; gap: 32px; padding: 0 0 26px }
-.certs > li:last-child { padding-bottom: 0 }
-.certs .when { color: var(--muted); padding-top: 3px }
-.certs ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 16px; color: var(--muted) }
-.certs a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px }
-.certs a:hover { border-color: var(--ink) }
+/* Certifications: one row per issuer, one certificate per line. */
+.issuers { list-style: none; margin-top: 56px; border-top: 1px solid var(--line) }
+.issuers > li { display: grid; grid-template-columns: 260px 1fr; gap: 32px; padding: 32px 0; border-bottom: 1px solid var(--line) }
+.issuers > li:last-child { border-bottom: none; padding-bottom: 0 }
+.issuers h3 { font-family: var(--display); font-weight: 300; font-size: 34px; letter-spacing: -.03em; line-height: 1.1 }
+.issuers .when { color: var(--muted); margin-top: 8px }
+.issuers ul { list-style: none }
+.issuers ul li + li { border-top: 1px solid var(--line) }
+.issuers ul a, .issuers ul span { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 12px 0; text-decoration: none }
+.issuers ul span { color: var(--muted) }
+.issuers ul a { transition: padding .5s var(--ease), color .3s }
+.issuers ul a i { font-style: normal; color: var(--muted); transition: color .3s }
+.issuers ul a:hover { padding-left: 12px }
+.issuers ul a:hover i { color: var(--accent) }
+.issuers ul li:first-child > * { padding-top: 4px }
+.issuers ul li:last-child > * { padding-bottom: 0 }
 
 .rows { list-style: none; margin-top: 56px; border-top: 1px solid var(--line) }
 .rows a, .rows .still { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .5s var(--ease) }
@@ -164,14 +178,26 @@ details[open] > summary::before { content: '− ' }
 .block .links { margin-top: 40px }
 
 .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 56px 64px; margin-top: 64px }
-.q blockquote { font-size: 17px; color: var(--muted) }
+.q blockquote { font-size: 15px; line-height: 1.55; color: var(--muted) }
 .q blockquote p + p { margin-top: 12px }
-.big-q blockquote { font-family: var(--display); font-weight: 300; font-size: 20px; line-height: 1.45; color: var(--ink); letter-spacing: -.01em }
+.big-q blockquote { font-family: var(--display); font-weight: 300; font-size: 16px; line-height: 1.5; color: var(--ink); letter-spacing: -.01em }
 .big-q blockquote p:first-child::before { content: '“'; }
 .big-q blockquote p:last-child::after { content: '”'; }
-.q figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 22px; font-size: 14px; color: var(--muted); border-left: 1px solid var(--accent); padding-left: 14px }
-.q figcaption b { color: var(--ink); font-weight: 500; font-size: 16px }
+.q figcaption { display: flex; flex-direction: column; gap: 4px; margin-top: 18px; font-size: 13px; color: var(--muted); border-left: 1px solid var(--accent); padding-left: 14px }
+.q figcaption b { color: var(--ink); font-weight: 500; font-size: 14px }
+.q figcaption b a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line) }
+.q figcaption b a:hover, .q figcaption b a:focus-visible { border-color: var(--accent); color: var(--accent) }
 .more { margin-top: 56px }
+.qmore { margin-top: 12px }
+.qmore summary { cursor: pointer; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); list-style: none }
+.qmore summary::-webkit-details-marker { display: none }
+.qmore[open] { display: flex; flex-direction: column }
+.qmore[open] > summary { order: 2; margin-top: 12px }
+.qmore[open] > p { order: 1 }
+.qmore[open] summary { color: var(--accent) }
+.qmore p { margin-top: 12px }
+.q-lead { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+blockquote:has(> .qmore[open]) .q-lead { display: block; overflow: visible }
 .quotes.small { margin-top: 40px }
 .hl-lbl { margin-top: 110px }
 .highlights { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; border-top: 1px solid var(--line); padding-top: 32px }
@@ -196,7 +222,7 @@ details[open] > summary::before { content: '− ' }
   .block { padding: 110px 22px 90px }
   .career > li { grid-template-columns: 1fr; gap: 6px }
   .career .when { padding-top: 0 }
-  .certs > li { grid-template-columns: 1fr; gap: 8px }
+  .issuers > li { grid-template-columns: 1fr; gap: 14px; padding: 28px 0 }
   .rows a, .rows .still { grid-template-columns: 1fr; gap: 6px }
 }
 /* Stacked layout (portrait phones and tablets): the engine puts the phone in the top band,
@@ -222,7 +248,7 @@ details[open] > summary::before { content: '− ' }
   .stats { gap: 22px }
   .stats dd { font-size: 28px }
   .quotes { grid-template-columns: 1fr }
-  .big-q blockquote { font-size: 18px }
+  .big-q blockquote { font-size: 15px }
   .work { grid-template-columns: 1fr }
   .facts { grid-template-columns: repeat(2, 1fr) }
   /* Phones: the apps become a swipeable strip of whole square screenshots. */
@@ -253,11 +279,21 @@ details[open] > summary::before { content: '− ' }
   .ch .code-wrap { display: none }
 }
 
+/* Safari: entrances that play while the page scrolls look stepped there, and only there (frames hold 60 fps), so
+   text and cards are simply in place. Hover states and the 3D scene stay the same.
+   `font: -apple-system-body` is only supported by WebKit. */
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+  .js .ch.ch[data-reveal] .line > span, .js .ch.ch:not(.in) .body, .js .ch.ch:not(.in) .stats, .js .ch.ch:not(.in) .links,
+  .js .ch.ch:not(.in) .code-wrap, .js .sec.sec:not(.in) .w > span, .js .block.block:not(.in) > .lead,
+  .js .rv.rv:not(.in) { transform: none; opacity: 1 }
+  .js .apps .rv.rv:not(.in) .cover img { scale: none }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important; animation: none !important }
   .js [data-reveal] .line > span, .js .ch:not(.in) .body, .js .ch:not(.in) .stats, .js .ch:not(.in) .links,
-  .js .block:not(.in) > .sec, .js .block:not(.in) > .lead, .js .rv:not(.in) { transform: none !important; opacity: 1 !important; clip-path: none !important }
+  .js .sec:not(.in) .w > span, .js .block:not(.in) > .lead, .js .rv:not(.in) { transform: none !important; opacity: 1 !important; clip-path: none !important }
 }
 
 /* ─── Morphix page (/morphix/[locale]) ─────────────────── */
@@ -421,3 +457,15 @@ kbd { font: inherit; opacity: .5; margin-left: 6px }
 @keyframes drift { to { transform: translate(-3vw, 4vh) rotate(-12deg) } }
 @media (max-width: 760px) { .lost { padding: 120px 22px 64px } .lost-piece { right: 22px; top: 18% } }
 @media (prefers-reduced-motion: reduce) { .lost-piece { animation: none } }
+
+/* ─── Page to page (portfolio ↔ Morphix) ──────────────── */
+/* Native cross-document transition: the Morphix chapter title travels into the page's opening title. */
+@view-transition { navigation: auto }
+#diferenca-t, #inicio-t { view-transition-name: morphix-title }
+::view-transition-group(morphix-title) { animation-duration: .8s; animation-timing-function: var(--ease) }
+::view-transition-old(morphix-title), ::view-transition-new(morphix-title) { height: 100%; width: auto; object-fit: contain; object-position: left top }
+::view-transition-old(root) { animation: vt-out .5s var(--ease) both }
+::view-transition-new(root) { animation: vt-in .8s var(--ease) both }
+@keyframes vt-out { to { opacity: 0; transform: scale(1.06) } }
+@keyframes vt-in { from { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none } }

@@ -6,8 +6,8 @@
       "en": "Pablo Stefan · Mobile software architect"
     },
     "description": {
-      "pt": "Arquiteto de software mobile na XP Inc. Flutter, design system e animação.",
-      "en": "Mobile software architect at XP Inc. Flutter, design systems and motion."
+      "pt": "Pablo Stefan, arquiteto de software mobile em Flutter na XP Inc. Design system, animação e o app Morphix.",
+      "en": "Pablo Stefan, Flutter mobile software architect at XP Inc. Design systems, motion and the Morphix app."
     }
   },
   "og": {
@@ -174,8 +174,8 @@
         ]
       },
       "body": {
-        "pt": "Sou **Pablo Stefan**, arquiteto de software mobile na XP Inc. Pego componentes, regras e animações espalhados e transformo num sistema que o time inteiro usa.",
-        "en": "I'm **Pablo Stefan**, mobile software architect at XP Inc. I take scattered components, rules and animations and turn them into a system the whole team uses."
+        "pt": "Sou **Pablo Stefan**, arquiteto de software mobile em Flutter na XP Inc. Pego componentes, regras e animações espalhados e transformo num sistema que o time inteiro usa.",
+        "en": "I'm **Pablo Stefan**, Flutter mobile software architect at XP Inc. I take scattered components, rules and animations and turn them into a system the whole team uses."
       }
     },
     {
@@ -192,41 +192,17 @@
       "title": {
         "pt": [
           "Um sistema,",
-          "*14* marcas."
+          "várias *marcas*."
         ],
         "en": [
           "One system,",
-          "*14* brands."
+          "many *brands*."
         ]
       },
       "body": {
-        "pt": "O **SOMA** é o design system de todo o ecossistema XP: 14 marcas, como XP, Rico, Clear e Modal, usam as mesmas peças. Levei acessibilidade para cada uma delas.",
-        "en": "**SOMA** is the design system for the whole XP ecosystem: 14 brands, such as XP, Rico, Clear and Modal, share the same pieces. I brought accessibility to every one of them."
-      },
-      "stats": [
-        {
-          "value": "4,7 mi",
-          "valueEn": "4.7M",
-          "label": {
-            "pt": "clientes nos apps",
-            "en": "clients across the apps"
-          }
-        },
-        {
-          "value": "250+",
-          "label": {
-            "pt": "componentes acessíveis",
-            "en": "accessible components"
-          }
-        },
-        {
-          "value": "−40%",
-          "label": {
-            "pt": "chamados por sprint",
-            "en": "tickets per sprint"
-          }
-        }
-      ]
+        "pt": "O **SOMA** é o design system da XP Inc.: componentes codados e documentados para iOS, Android e Web, em marcas como XP, Rico e Clear. É nele que eu trabalho.",
+        "en": "**SOMA** is the XP Inc. design system: coded, documented components for iOS, Android and Web, across brands such as XP, Rico and Clear. It is what I work on."
+      }
     },
     {
       "id": "movimento",
@@ -241,17 +217,17 @@
       },
       "title": {
         "pt": [
-          "650+",
-          "pontos em *movimento*."
+          "Um só",
+          "*movimento*."
         ],
         "en": [
-          "650+",
-          "moments in *motion*."
+          "One shared",
+          "*motion*."
         ]
       },
       "body": {
-        "pt": "Desenhei a arquitetura de animações que roda em mais de 650 pontos do app da XP. Cada transição usa a mesma base, então o app inteiro se move do mesmo jeito.",
-        "en": "I designed the motion architecture running in 650+ places in the XP app. Every transition shares one base, so the whole app moves the same way."
+        "pt": "Desenho arquiteturas de animação com uma base compartilhada. Cada transição segue o mesmo ritmo, e o app inteiro se move do mesmo jeito.",
+        "en": "I design motion architectures on a shared base. Every transition follows the same rhythm, so the whole app moves the same way."
       }
     },
     {
@@ -343,6 +319,12 @@
         ]
       }
     },
+    "certifications": {
+      "title": {
+        "pt": "Cursos e *certificações*.",
+        "en": "Courses and *certifications*."
+      }
+    },
     "openSource": {
       "title": {
         "pt": "Código *aberto*.",
@@ -370,8 +352,8 @@
         "en": "Where I use *AI*."
       },
       "lead": {
-        "pt": "No fluxo de PR e em ferramentas que construí.",
-        "en": "In the PR flow and in tools I built."
+        "pt": "Em ferramentas que construí.",
+        "en": "In tools I built."
       },
       "certificates": {
         "issuers": [
@@ -394,20 +376,6 @@
         }
       },
       "items": [
-        {
-          "name": {
-            "pt": "Agente de acessibilidade",
-            "en": "Accessibility agent"
-          },
-          "description": {
-            "pt": "Participei da criação, na XP, de um agente com GitHub Copilot que revisa componentes pela WCAG na PR e abre issues com ajustes e testes. Foi apresentado no GitHub Day da XP.",
-            "en": "At XP I helped create a GitHub Copilot agent that reviews components against WCAG on each PR and opens issues with fixes and tests. Presented at XP's GitHub Day."
-          },
-          "meta": {
-            "pt": "XP Inc.",
-            "en": "XP Inc."
-          }
-        },
         {
           "name": {
             "pt": "Morphix",
