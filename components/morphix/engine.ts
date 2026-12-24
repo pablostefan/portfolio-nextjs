@@ -442,7 +442,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
       const c = Math.cos(ang);
       const px = L.x + o.rad * (L.stacked ? c * Math.min(1, L.visW / 8) : 0.4 + c * 0.6);
       const bandY = L.stacked ? L.y + 0.5 + (o.y / 5.5) * 1.1 : L.y + o.y * 0.9;
-      home.set(px, bandY + Math.sin(t * 0.8 + o.ph) * 0.25, Math.sin(ang) * o.rad * 0.6 - 2);
+      home.set(px, bandY + Math.sin(t * 0.8 + o.ph) * 0.25, Math.sin(ang) * o.rad * 0.3 - 2.7);
       const k = (w0 * 0.9 + w3 * 0.3 + ss(3.4, 4, s)) * 0.9;
       away.set(L.awayX(o.away.x), L.stacked ? L.y + 0.5 + (o.away.y / 4.5) * 1.3 : o.away.y, o.away.z);
       o.m.position.copy(away).lerp(home, clamp(k));

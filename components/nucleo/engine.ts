@@ -294,8 +294,9 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
     extras.forEach((o, i) => {
       const ang = o.a + (reduced ? 0 : orbit) * o.sp;
       // Wide: the orbit is shifted off the copy side (reaching 1/4 as far) so parts never sweep over the text.
+      // The whole orbit stays behind the phone: parts used to cut through its glass and hide the screen.
       const c = Math.cos(ang), ox = (L.stacked ? c : 0.375 + c * 0.625) * o.rad * sp;
-      v.set(ox, o.y * (L.stacked ? 0.7 : 1) + Math.sin(t * 0.8 + o.ph) * 0.3, Math.sin(ang) * o.rad * 0.6 - 1);
+      v.set(ox, o.y * (L.stacked ? 0.7 : 1) + Math.sin(t * 0.8 + o.ph) * 0.3, Math.sin(ang) * o.rad * 0.3 - 2.9);
       const k = ss(0.2, 1.2, s) * (1 - ss(3.3, 4, s));
       o.m.position.set(L.awayX(o.away.x), o.away.y, o.away.z).lerp(v, k);
       o.m.position.y += Math.sin(t * 0.9 + o.ph) * 0.4 * (1 - k);
