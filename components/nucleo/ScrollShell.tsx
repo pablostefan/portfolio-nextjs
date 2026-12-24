@@ -31,7 +31,10 @@ export function ScrollShell() {
       let s = 0;
       chapters.forEach((el, i) => {
         const r = el.getBoundingClientRect();
-        if (r.top <= mid) s = i + Math.min(1, (mid - r.top) / r.height) - 0.5;
+        if (r.top > mid) return;
+        // A pinned chapter plays its whole step while it holds still; the next one takes over from there.
+        if (el.dataset.pin) s = i + clamp(-r.top / (r.height - innerHeight));
+        else s = Math.max(s, i + Math.min(1, (mid - r.top) / r.height) - 0.5);
       });
       // Ease into the last chapter as the page bottoms out, so it always reaches it.
       const maxY = document.documentElement.scrollHeight - innerHeight;
@@ -73,14 +76,22 @@ export function ScrollShell() {
       // Reveal once: replaying titles on every pass read as the page restarting.
       (entries) => entries.forEach((e) => {
         if (!e.isIntersecting) return;
-        e.target.classList.add('in');
+        (e.target.closest('.ch') ?? e.target).classList.add('in');
         io.unobserve(e.target);
       }),
       // Ratio thresholds never fire for blocks taller than the screen (the Work list is ~5 screens),
       // so reveal when the top enters the lower part of the viewport instead.
       { threshold: 0, rootMargin: '0px 0px -18% 0px' },
     );
-    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    // Watch the words, not the section around them: sections start with a lot of empty space, so
+    // titles used to finish rising before they were on screen.
+    const reveals = [...document.querySelectorAll<HTMLElement>('[data-reveal]')].map((el) => (el.matches('.ch') ? el.querySelector('.copy') ?? el : el));
+    // Coming from the other page through a view transition, the opening title is already on screen.
+    if ('onpagereveal' in window && document.referrer.startsWith(location.origin)) {
+      reveals.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.closest('.ch')?.classList.add('in'); });
+    }
+    reveals.push(...document.querySelectorAll<HTMLElement>('.sec'));
+    reveals.forEach((el) => io.observe(el));
     // Cards, rows and quotes appear one by one as each reaches the viewport (small targets, so a plain ratio works).
     const itemIo = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
