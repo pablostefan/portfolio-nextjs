@@ -101,7 +101,7 @@ portfolio-nextjs/
 
 ## 4. Design System — Núcleo
 
-Protótipo de referência: `docs/design/cinematico/1-nucleo.html` (+ `tiles.js`, `phone.js`). Cromo (direção anterior) segue em `docs/design/` apenas como histórico.
+A referência da direção é o próprio site (`components/nucleo/` e `app/globals.css`).
 
 - **Cores**: vêm de `content/site.json` → `theme` (`bg #0A0C10`, `ink #ECEBE6`, `muted #A3ABB8`, `line #2A2F38`, `accent #FF5A1F`, `onaccent #0A0C10`) e são injetadas como variáveis CSS no layout. Materiais 3D em `theme.scene`. Não hardcodar cores em componentes. Tema único (escuro).
 - **Tipografia**: Hanken Grotesk 300 (display, palavra de destaque em laranja, sem itálico) e 400/500 (corpo), IBM Plex Mono (rótulos 11px, caixa alta).
