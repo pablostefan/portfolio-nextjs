@@ -22,8 +22,40 @@ async function HomePage({ params }: HomePageProps) {
   const { site } = content;
   const last = content.chapters.length - 1;
 
+  const base = (process.env.NEXT_PUBLIC_APP_URL ?? 'https://pablostefan.com.br').trim().replace(/\/$/, '');
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': `${base}/#pablo`,
+        name: site.brand.name,
+        url: `${base}/${locale}`,
+        jobTitle: locale === 'pt' ? 'Arquiteto de Software Mobile (Flutter)' : 'Mobile Software Architect (Flutter)',
+        worksFor: { '@type': 'Organization', name: 'XP Inc.' },
+        knowsAbout: locale === 'pt'
+          ? ['Flutter', 'Dart', 'Design system', 'Arquitetura mobile', 'Animação']
+          : ['Flutter', 'Dart', 'Design systems', 'Mobile architecture', 'Motion'],
+        sameAs: Object.values(site.links).filter((href) => href.startsWith('https://') && !href.includes('wa.me')),
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${base}/#website`,
+        url: base,
+        name: site.brand.name,
+        description: t(site.meta.description, locale as Locale),
+        inLanguage: locale === 'pt' ? 'pt-BR' : 'en',
+        author: { '@id': `${base}/#pablo` },
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <Stage config={site.theme.scene} />
       <div className="grain" aria-hidden="true" />
       <ScrollShell />
