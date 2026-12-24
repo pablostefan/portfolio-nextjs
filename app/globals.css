@@ -279,6 +279,18 @@ blockquote:has(> .qmore[open]) .q-lead { display: block; overflow: visible }
   .ch .code-wrap { display: none }
 }
 
+/* Safari on a Mac: entrances that play while the trackpad scrolls look stepped there, and only there (the page
+   itself holds 60 fps). Everything after the opening is already in place; hover and the 3D scene stay the same.
+   `font: -apple-system-body` is only supported by WebKit. */
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+  @media (hover: hover) and (pointer: fine) {
+    .js .ch ~ .ch[data-reveal]:not(.in) .line > span, .js .ch ~ .ch:not(.in) .body, .js .ch ~ .ch:not(.in) .stats,
+    .js .ch ~ .ch:not(.in) .links, .js .ch ~ .ch:not(.in) .code-wrap, .js .sec.sec:not(.in) .w > span,
+    .js .block.block:not(.in) > .lead, .js .rv.rv:not(.in) { transform: none; opacity: 1 }
+    .js .apps .rv.rv:not(.in) .cover img { scale: none }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important; animation: none !important }
