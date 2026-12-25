@@ -183,8 +183,10 @@ npm install           # Instalar dependências
 npm run dev           # Dev local (http://localhost:3000)
 npm run build         # Build de produção
 npx tsc --noEmit      # Type-check
-vercel --prod         # Deploy manual (requer Vercel CLI)
 ```
+
+Antes de dizer que terminou: `npx tsc --noEmit && npm run build` (o CI do PR roda os dois).
+Deploy é automático no push para `main`. Deploys e logs da Vercel: skill `vercel`.
 
 ---
 
