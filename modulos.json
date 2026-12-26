@@ -1,0 +1,35 @@
+{
+  "modulos": {
+    "app": {
+      "pasta": ["app", "proxy.ts"],
+      "esconde": "rotas, metadados e idioma da URL",
+      "pode_usar": ["components", "i18n", "lib"]
+    },
+    "components": {
+      "pasta": "components",
+      "esconde": "aparência, animação e interação",
+      "pode_usar": ["i18n", "lib", "types"]
+    },
+    "lib": {
+      "pasta": "lib",
+      "esconde": "de onde vem o conteúdo: GitHub, LinkedIn, Medium e Credly",
+      "pode_usar": ["i18n", "types"]
+    },
+    "i18n": {
+      "pasta": "i18n.ts",
+      "esconde": "idiomas aceitos",
+      "pode_usar": []
+    },
+    "types": {
+      "pasta": "types",
+      "esconde": "formato do conteúdo",
+      "pode_usar": []
+    },
+    "scripts": {
+      "pasta": "scripts",
+      "esconde": "tarefas locais",
+      "pode_usar": []
+    }
+  },
+  "ignorar": [".agents/**", "docs/**", "design/**", "next.config.ts", "postcss.config.mjs"]
+}
