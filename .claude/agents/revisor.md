@@ -24,7 +24,7 @@ Revise uma mudança de código com olhos novos. Você não escreveu este código
 - Segredo com prefixo `NEXT_PUBLIC_` ou request ao LinkedIn no cliente.
 - Texto de UI fixo no componente, ou só em um dos idiomas (`pt` e `en`).
 - Cor fixa no componente, `"use client"` sem necessidade, animação sem `prefers-reduced-motion`.
-- SOMA ou XP: só o que a própria XP já divulgou (seção 9 do `AGENTS.md`).
+- SOMA ou XP: só o que a própria XP já divulgou (em "Não pode fazer" no `AGENTS.md`).
 
 ## O que conta como achado
 Só relate se conseguir mostrar as três coisas:
