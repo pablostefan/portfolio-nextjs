@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   check:
-    name: Type-check e build
+    name: Type-check, build e testes
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -27,3 +27,5 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- --trace off

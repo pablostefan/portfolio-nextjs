@@ -36,7 +36,7 @@ Portfólio de Pablo Stefan, bilíngue PT/EN: Next.js 16 (App Router), React 19, 
 - Acessibilidade: único `<h1>`, `aria-label` em navegações/ícones, `alt` descritivo em imagens, `target="_blank" rel="noopener noreferrer"` em links externos
 
 ## Antes de terminar
-- Rode `npx tsc --noEmit && npm run build` (o CI do PR roda os dois). Deploy é automático no push para `main`. Deploys e logs da Vercel: skill `vercel`.
+- Rode `npx tsc --noEmit && npm run build && npm run test:e2e` (o CI do PR roda os três). Deploy é automático no push para `main`. Deploys e logs da Vercel: skill `vercel`.
 - Mudou tela: valide em 375×667, 390×844, 844×390, 860×720, 1024×768, 1280×720, 1440×900 e 1920×1080, sem rolagem lateral, erro no console ou texto sobreposto.
 
 ## Comandos
@@ -46,4 +46,5 @@ npm install           # Instalar dependências
 npm run dev           # Dev local (http://localhost:3000)
 npm run build         # Build de produção
 npx tsc --noEmit      # Type-check
+npm run test:e2e      # Playwright + axe (depois do build; 1ª vez: npx playwright install chromium)
 ```
