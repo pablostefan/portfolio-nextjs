@@ -121,6 +121,7 @@ Para evitar ter que limpar o cache manualmente ao publicar uma nova versão:
 - **Locales**: `pt` (padrão), `en`
 - **URLs**: `/pt`, `/en`, `/` (redireciona pelo idioma do browser)
 - **SEO**: `generateMetadata` por locale com `canonical`, `alternates.languages` (`pt`, `en`, `x-default`), `app/sitemap.ts` e `app/robots.ts`.
+- **`/llms.txt`**: `app/llms.txt/route.ts` gera o resumo em Markdown a partir de `site.json` e `profile.json`, só com o que o site já publica.
 
 
 ## 7. Fontes de Dados
