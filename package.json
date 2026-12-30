@@ -11,7 +11,8 @@
     "update-profile:ai": "node scripts/enhance-profile-ai.js",
     "update-profile:linkedin": "node scripts/parse-linkedin.js",
     "update-profile:linkedin:ai": "node scripts/enhance-profile-ai.js --only-new",
-    "update-certs": "node scripts/parse-cert-pdfs.js"
+    "update-certs": "node scripts/parse-cert-pdfs.js",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -21,6 +22,8 @@
     "three": "^0.170.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26",
     "@types/pdf-parse": "^1.1.5",
