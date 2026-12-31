@@ -105,10 +105,17 @@
         {
           "color": "#1b1f27",
           "metalness": 0.1,
-          "roughness": 0.35,
-          "clearcoat": 1,
+          "roughness": 0.55,
+          "clearcoat": 0.5,
+          "clearcoatRoughness": 0.3,
           "emissive": "#FF5A1F",
           "emissiveIntensity": 0
+        },
+        {
+          "color": "#cfd3da",
+          "metalness": 1,
+          "roughness": 0.34,
+          "anisotropy": 0.7
         }
       ],
       "extras": [

@@ -3,8 +3,10 @@
 // Tiles and phone, laid out for every screen shape.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { buildPhone, layout, PD, PH, PW, type PhoneMats } from './phone';
+import { studioLight } from './light';
+import { buildPhone, layout, PD, PH, PW, roundedRect, slab, type PhoneMats } from './phone';
 import { createFrameClock, createScrollSpring, impulses, scrollState } from './scroll';
+import { contactShadows } from './shadows';
 import { clamp, createStudio, follow, lerp, mulberry, ss, type Mat, type StudioConfig } from './studio';
 
 export interface SceneConfig extends StudioConfig, PhoneMats {
@@ -17,11 +19,16 @@ const bump = (s: number, c: number, w = 0.7) => ss(c - w, c, s) * (1 - ss(c, c +
 
 // The 4x8 grid of interface pieces on its screen: [col, row, w, h].
 const GRID = [[0, 0, 4, 2], [0, 2, 2, 2], [2, 2, 1, 1], [3, 2, 1, 1], [2, 3, 2, 1], [0, 4, 1, 1], [1, 4, 1, 1], [2, 4, 1, 1], [3, 4, 1, 1], [0, 5, 4, 1], [0, 6, 3, 1], [3, 6, 1, 1], [0, 7, 2, 1], [2, 7, 2, 1]];
+const TILE_R = 0.14;
 const IDENTITY = new THREE.Quaternion();
 const CHANGED = [1, 4, 9, 12]; // pieces that moved in the Morphix "new version"
 
+/** Front and back outline of a rounded part, as line segments. */
+const outline = (w: number, h: number, depth: number, r: number) =>
+  new THREE.EdgesGeometry(new THREE.ExtrudeGeometry(roundedRect(w, h, r), { depth, bevelEnabled: false, curveSegments: 12 }).translate(0, 0, -depth / 2), 20);
+
 export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => void {
-  const studio = createStudio(canvas, cfg);
+  const studio = createStudio(canvas, cfg, studioLight(cfg.rim));
   const { small, renderer, scene, cam, rim, mouse, mat, keep } = studio;
   const geo = <G extends THREE.BufferGeometry>(g: G) => keep(g);
   const seg = small ? 4 : 6;
@@ -39,15 +46,19 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
   const tileMats = cfg.tiles.map(mat);
   const tiles = GRID.map(([c, r, w, h], i) => {
     const W = w * P - G, H = h * P - G;
-    const tm = tileMats[i % 7 === 3 ? 1 : i % 5 === 1 ? 2 : i % 3 === 2 ? 1 : 0].clone();
+    const tm = tileMats[i % 7 === 3 ? 1 : i % 5 === 1 ? 2 : i % 3 === 2 ? 3 : 0].clone();
     keep(tm);
-    const m = new THREE.Mesh(geo(new RoundedBoxGeometry(W, H, D, seg - 1, Math.min(W, H) * 0.22)), tm);
+    const m = new THREE.Mesh(geo(slab(W, H, D, TILE_R)), tm);
     const home = new THREE.Vector3(x0 + c * P + W / 2, y0 - r * P - H / 2, 0.3);
     const away = new THREE.Vector3(rnd(), (rnd() - 0.5) * 8, (rnd() - 0.5) * 6 - 1);
     const turn = new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6));
     phone.add(m);
     return { m, home, away, turn, r, i, spin: (rnd() - 0.5) * 0.6, em: tm.emissiveIntensity };
   });
+
+  const shadows = keep(contactShadows(GRID.map(([, , w, h]) => [w * P - G, h * P - G])));
+  shadows.mesh.position.z = PD / 2 + 0.025;
+  phone.add(shadows.mesh);
 
   // ── Loose parts orbiting (buttons, switches, rings) ──────
   const extraGeo = [
@@ -68,11 +79,11 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
   const ghost = new THREE.Group();
   world.add(ghost);
   const lineM = (o = 0) => { return keep(new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: o })); };
-  const gEdges = new THREE.LineSegments(geo(new THREE.EdgesGeometry(new RoundedBoxGeometry(PW, PH, PD, 2, 0.5), 20)), lineM());
+  const gEdges = new THREE.LineSegments(geo(outline(PW, PH, PD, 0.52)), lineM());
   ghost.add(gEdges);
   const gTiles = GRID.map(([c, r, w, h], i) => {
     const W = w * P - G, H = h * P - G;
-    const e = new THREE.LineSegments(geo(new THREE.EdgesGeometry(new RoundedBoxGeometry(W, H, D, 2, Math.min(W, H) * 0.22), 30)), lineM());
+    const e = new THREE.LineSegments(geo(outline(W, H, D, TILE_R)), lineM());
     const changed = CHANGED.includes(i);
     e.position.set(x0 + c * P + W / 2 + (changed ? 0.18 : 0), y0 - r * P - H / 2 - (changed ? 0.12 : 0), 0.3);
     ghost.add(e);
@@ -140,6 +151,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
     screen.visible = screen.scale.x > 0.01;
     screenM.emissiveIntensity = (cfg.screen.emissiveIntensity ?? 0) * (1 + pulse * 2);
 
+    const grounded = ss(0.9, 1, screen.scale.x);
     const sp = L.spread;
     // Tiles live inside the rotating phone; their scatter points are chosen in world space,
     // so undo the phone's turn (it starts half a turn around, which mirrored them onto the copy).
@@ -147,9 +159,11 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: SceneConfig): () => 
     tiles.forEach((o) => {
       const k = clamp(ss(o.i * 0.025, o.i * 0.025 + 0.67, join) * (1 - ss(o.i * 0.015, o.i * 0.015 + 0.8, part)) - splash * 0.25);
       v.set(L.awayX(o.away.x), o.away.y, o.away.z).applyQuaternion(qInv).lerp(o.home, k);
-      v.z += Math.sin(t * 2.6 - o.r * 0.55) * 0.16 * pulse + (1 - k) * Math.sin(t + o.i) * 0.3;
+      // The wave dips less than it rises: a deeper dip sank the piece into the glass.
+      v.z += Math.max(-0.6, Math.sin(t * 2.6 - o.r * 0.55)) * 0.16 * pulse + (1 - k) * Math.sin(t + o.i) * 0.3;
       v.y += (1 - k) * Math.sin(t * 0.7 + o.i) * 0.25;
       o.m.position.copy(v);
+      shadows.place(o.i, v.x, v.y, Math.max(0, v.z - o.home.z), 0.8 * grounded * ss(0.85, 1, k));
       // The loose turn unwinds along one fixed arc and the idle sway is bounded: a piece that kept
       // spinning would have a different (and ever longer) way home each time the page is scrolled.
       const sway = Math.sin(t * o.spin * 2 + o.i) * 0.5 * (1 - k);

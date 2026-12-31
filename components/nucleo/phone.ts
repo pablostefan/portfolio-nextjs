@@ -27,7 +27,7 @@ export function roundedRect(w: number, h: number, r: number) {
  * A slab whose corners stay round seen from the front. RoundedBoxGeometry caps the radius at half
  * the depth, so a thin box comes out almost square.
  */
-function slab(w: number, h: number, depth: number, radius: number) {
+export function slab(w: number, h: number, depth: number, radius: number) {
   const bevel = Math.min(0.06, depth / 3);
   const g = new THREE.ExtrudeGeometry(roundedRect(w, h, radius), {
     depth: depth - 2 * bevel, bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 3, curveSegments: 16,
@@ -70,27 +70,27 @@ export function layout(aspect: number, height: number) {
 
 /**
  * Body (frame, back, glass, buttons, camera) and the screen plane, both children of `group`.
- * `round` gives the body the same corners as a painted screen, which then draws its own island.
+ * A `paintedScreen` is a texture that draws its own corners and island.
  */
-export function buildPhone({ mat, keep, small }: Studio, cfg: PhoneMats, { round = false } = {}) {
+export function buildPhone({ mat, keep, small }: Studio, cfg: PhoneMats, { paintedScreen = false } = {}) {
   const geo = <G extends THREE.BufferGeometry>(g: G) => keep(g);
   const seg = small ? 4 : 6;
   const group = new THREE.Group();
   const body = new THREE.Group();
   group.add(body);
   const frameM = mat(cfg.frame);
-  const part = (w: number, h: number, d: number, s: number, r: number) => geo(round ? slab(w, h, d, r) : new RoundedBoxGeometry(w, h, d, s, r));
-  const rim3d = new THREE.Mesh(part(PW, PH, PD, seg + 4, 0.52), frameM);
-  const back = new THREE.Mesh(part(PW - 0.1, PH - 0.1, 0.04, seg, 0.46), mat(cfg.back));
+  const part = (w: number, h: number, d: number, r: number) => geo(slab(w, h, d, r));
+  const rim3d = new THREE.Mesh(part(PW, PH, PD, 0.52), frameM);
+  const back = new THREE.Mesh(part(PW - 0.1, PH - 0.1, 0.04, 0.46), mat(cfg.back));
   back.position.z = -PD / 2 - 0.005;
-  const glass = new THREE.Mesh(part(PW - 0.08, PH - 0.08, 0.03, seg, 0.47), mat({ color: '#050506', roughness: 0.05, clearcoat: 1 }));
+  const glass = new THREE.Mesh(part(PW - 0.08, PH - 0.08, 0.03, 0.47), mat({ color: '#050506', roughness: 0.05, clearcoat: 1 }));
   glass.position.z = PD / 2;
   const island = new THREE.Mesh(geo(new THREE.CapsuleGeometry(0.11, 0.5, 6, 20)), mat({ color: '#000000', roughness: 0.2 }));
   island.rotation.z = Math.PI / 2;
   island.position.set(0, PH / 2 - 0.38, PD / 2 + 0.03);
   island.scale.z = 0.3;
   body.add(rim3d, back, glass);
-  if (!round) body.add(island);
+  if (!paintedScreen) body.add(island);
   const btnGeo = geo(new RoundedBoxGeometry(0.08, 1, 0.14, 3, 0.035));
   ([[0.9, 1.3, 1], [0.55, 1.6, -1], [0.55, 0.9, -1], [0.28, 2.35, -1]] as const).forEach(([h, y, side]) => {
     const b = new THREE.Mesh(btnGeo, frameM);
@@ -100,7 +100,8 @@ export function buildPhone({ mat, keep, small }: Studio, cfg: PhoneMats, { round
   });
   body.add(cameraModule({ mat, geo }, cfg, seg));
   const screenM = mat(cfg.screen);
-  const screen = new THREE.Mesh(geo(new THREE.PlaneGeometry(PW - 0.34, PH - 0.34)), screenM);
+  const w = PW - 0.34, h = PH - 0.34;
+  const screen = new THREE.Mesh(geo(paintedScreen ? new THREE.PlaneGeometry(w, h) : new THREE.ShapeGeometry(roundedRect(w, h, 0.35), 12)), screenM);
   screen.position.z = PD / 2 + 0.02;
   group.add(screen);
   return { group, body, screen, screenM };

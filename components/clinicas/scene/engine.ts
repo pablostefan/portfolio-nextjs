@@ -124,7 +124,7 @@ export function startClinicsEngine(canvas: HTMLCanvasElement, cfg: ClinicsSceneC
   const palette = readPalette();
   const world = new THREE.Group();
   scene.add(world);
-  const phone = buildPhone(studio, cfg, { round: true });
+  const phone = buildPhone(studio, cfg, { paintedScreen: true });
   world.add(phone.group);
 
   const showScreen = buildScreens(studio, states, palette, phone.screen);
