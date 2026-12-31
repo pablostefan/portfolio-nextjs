@@ -62,8 +62,8 @@ portfolio-nextjs/
 │       ├── Stage.tsx                # Canvas WebGL com recovery de contexto
 │       ├── Text.tsx                 # Title, Rich e Inline
 │       ├── engine.ts                # Coreografia 3D da home por capítulo
-│       ├── light.ts                 # Estúdio de luz refletido pela cena da home
-│       ├── shadows.ts               # Sombras de contato das peças sobre a tela do celular
+│       ├── light.ts                 # Estúdio de luz refletido pelas cenas da home, do Morphix e de clínicas
+│       ├── shadows.ts               # Sombras de contato das peças (celular da home e cartões do Morphix)
 │       ├── phone.ts                 # Celular 3D e layout() por formato de tela (home e clínicas)
 │       ├── studio.ts                # Renderer, luzes e loop 3D comuns às duas cenas
 │       └── scroll.ts                # Estado compartilhado de scroll/impulsos

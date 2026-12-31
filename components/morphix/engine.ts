@@ -3,9 +3,11 @@
 // a review gate lets it through, and the two versions part ways. Same lighting and layout rules as
 // components/nucleo/engine.ts (stacked below aspect 0.9, wide above).
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { createFrameClock, createScrollSpring, pixelRatioFor, scrollState } from '../nucleo/scroll';
+import { studioLight } from '../nucleo/light';
+import { slab } from '../nucleo/phone';
+import { contactShadows } from '../nucleo/shadows';
 import type { SceneConfig } from '../nucleo/engine';
 
 type Mat = Partial<THREE.MeshPhysicalMaterialParameters> & { color?: string; emissive?: string };
@@ -66,7 +68,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
   scene.background = bg;
   scene.fog = new THREE.Fog(bg, 24, 60);
   const pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = pm.fromScene(studioLight(sc.rim), 0.04).texture;
   scene.environmentIntensity = sc.envIntensity;
   const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 120);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x222222, sc.hemi));
@@ -126,17 +128,26 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
   scene.add(rig);
 
   // ── Base and Head cards ─────────────────────────────────
-  const cardGeo = geo(new RoundedBoxGeometry(CW, CH, CD, seg, 0.08));
+  const cardGeo = geo(slab(CW, CH, CD, 0.2));
   const barGeo = geo(new RoundedBoxGeometry(1, 0.08, 0.03, 2, 0.015));
-  const baseBtnGeo = geo(new RoundedBoxGeometry(1.7, 0.62, 0.14, seg, 0.06));
+  const baseBtnGeo = geo(slab(1.7, 0.62, 0.14, 0.14));
   const pillGeo = geo(new THREE.CapsuleGeometry(0.31, 1.08, 8, 28));
   const labelGeo = geo(new THREE.PlaneGeometry(1.9, 0.24));
   const btnTextGeo = geo(new THREE.PlaneGeometry(1.3, 0.3));
 
+  /** Shadow a raised part casts on the face it sits on. */
+  const shadowUnder = (w: number, h: number, y: number, z: number) => {
+    const sh = contactShadows([[w, h]]);
+    disposables.push(sh);
+    sh.place(0, 0, 0, 0, 0.8);
+    sh.mesh.position.set(0, y, z);
+    return sh.mesh;
+  };
+
   function makeCard(side: 'base' | 'head') {
     const clip = side === 'base' ? basePlane : headPlane;
     const g = new THREE.Group();
-    const body = new THREE.Mesh(cardGeo, mat({ ...sc.tiles[0], color: '#14171d' }, clip));
+    const body = new THREE.Mesh(cardGeo, mat({ ...sc.tiles[2], color: '#14171d' }, clip));
     g.add(body);
     const dim = mat({ color: '#2a2f38', roughness: 0.5 }, clip);
     [[-0.95, 0.88, 1.3], [-0.95, 0.7, 0.8], [1.2, 0.88, 0.5]].forEach(([x, y, w], i) => {
@@ -152,7 +163,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
     let btn: THREE.Mesh;
     let btnZ: number;
     if (side === 'base') {
-      btn = new THREE.Mesh(baseBtnGeo, mat({ color: '#cfd3da', metalness: 1, roughness: 0.2 }, clip));
+      btn = new THREE.Mesh(baseBtnGeo, mat(sc.tiles[3], clip));
       btnZ = CD / 2 + 0.07;
     } else {
       btn = new THREE.Mesh(pillGeo, mat({ color: sc.rim, roughness: 0.25, clearcoat: 1, emissive: sc.rim, emissiveIntensity: 0.18 }, clip));
@@ -162,16 +173,18 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
     }
     btn.position.set(0, -0.05, btnZ);
     g.add(btn);
+    const shadow = shadowUnder(1.7, 0.62, -0.05, CD / 2 + 0.004);
+    g.add(shadow);
     const txt = new THREE.Mesh(btnTextGeo, label(cfg.label, 512, 118, (px) => `500 ${px}px ${fam}`, cfg.onaccent, 'center', clip));
     txt.position.set(0, -0.05, btnZ + (side === 'base' ? 0.075 : 0.135));
     g.add(txt);
     const tag = new THREE.Mesh(labelGeo, label(side === 'base' ? cfg.baseTag : cfg.headTag, 640, 80, (px) => `400 ${px * 0.74}px ${monoFam}`, side === 'base' ? cfg.muted : sc.rim, side === 'base' ? 'left' : 'right', clip));
     tag.position.set(side === 'base' ? -CW / 2 + 1.0 : CW / 2 - 1.0, CH / 2 + 0.24, 0.02);
     g.add(tag);
-    return g;
+    return { g, shadow };
   }
-  const baseCard = makeCard('base');
-  const headCard = makeCard('head');
+  const { g: baseCard, shadow: baseShadow } = makeCard('base');
+  const { g: headCard, shadow: headShadow } = makeCard('head');
   rig.add(baseCard, headCard);
 
   // ── Curtain ─────────────────────────────────────────────
@@ -186,20 +199,20 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
 
   // ── Stories: the card breaks into its variants ──────────
   const SLOTS: [number, number][] = [[-1.25, 0.52], [0, 0.52], [1.25, 0.52], [-1.25, -0.52], [0, -0.52], [1.25, -0.52]];
-  const miniCard = geo(new RoundedBoxGeometry(1.08, 0.8, 0.08, 3, 0.04));
+  const miniCard = geo(slab(1.08, 0.8, 0.08, 0.12));
   const miniPill = geo(new THREE.CapsuleGeometry(0.1, 0.38, 6, 16));
   const miniLabel = geo(new THREE.PlaneGeometry(0.98, 0.13));
   const miniMats = [
     mat({ color: sc.rim, roughness: 0.25, clearcoat: 1, emissive: sc.rim, emissiveIntensity: 0.15 }),
-    mat({ color: '#cfd3da', metalness: 1, roughness: 0.18 }),
+    mat(sc.tiles[3]),
     mat({ color: '#b83a16', roughness: 0.3, clearcoat: 1, emissive: '#b83a16', emissiveIntensity: 0.1 }),
     mat({ color: sc.rim, roughness: 0.25, clearcoat: 1, emissive: sc.rim, emissiveIntensity: 0.15 }),
     mat({ color: '#3a3f49', roughness: 0.5 }),
-    mat({ color: '#cfd3da', metalness: 1, roughness: 0.18 }),
+    mat(sc.tiles[3]),
   ];
   const railM = mat({ color: '#2a2f38' });
   const knobGeo = geo(new THREE.SphereGeometry(0.045, 14, 12));
-  const miniFace = mat({ ...sc.tiles[0], color: '#171a21' });
+  const miniFace = mat({ ...sc.tiles[2], color: '#171a21' });
   const minis = new THREE.Group();
   rig.add(minis);
   const miniItems = SLOTS.map(([x, y], i) => {
@@ -210,6 +223,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
     p.scale.z = 0.5;
     p.position.set(0, 0.04, 0.07);
     if (i === 5) p.visible = false;
+    else g.add(shadowUnder(0.58, 0.2, 0.04, 0.044));
     g.add(p);
     const l = new THREE.Mesh(miniLabel, label(cfg.stories[i] ?? '', 384, 52, (px) => `400 ${px}px ${monoFam}`, cfg.muted));
     l.position.set(0, -0.3, 0.05);
@@ -247,7 +261,7 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
   disposables.push(cellMat);
   const cells = new THREE.InstancedMesh(cellGeo, cellMat, COLS * ROWS);
   const cellInfo: { x: number; y: number; d: number; ch: boolean }[] = [];
-  const quiet = new THREE.Color('#2a2f38'), hot = new THREE.Color(sc.rim), hotDim = new THREE.Color(sc.rim).multiplyScalar(0.35);
+  const quiet = new THREE.Color(cfg.muted).multiplyScalar(0.2), hot = new THREE.Color(sc.rim), hotDim = new THREE.Color(sc.rim).multiplyScalar(0.35);
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       const i = r * COLS + c;
@@ -368,6 +382,10 @@ export function startEngine(canvas: HTMLCanvasElement, cfg: MxConfig): () => voi
     baseCard.rotation.set(0, 0.32 * sep, 0);
     headCard.rotation.set(0, -0.32 * sep, 0);
     headCard.position.z = 0.35 * sep;
+
+    // Until the curtain is gone both buttons share one spot, so only one of them casts the shadow.
+    baseShadow.visible = s < 3 || s > 3.5;
+    headShadow.visible = s >= 3;
 
     // curtain: sweeps in the first chapter, parks while the pixels light up, wipes to Head at the gate
     const sweep = Math.sin(t * 0.75 + s * 2.0) * 1.35;

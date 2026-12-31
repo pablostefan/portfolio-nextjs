@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { createFrameClock, createScrollSpring, scrollState } from '@/components/nucleo/scroll';
 import { buildPhone, layout, PD, PH, roundedRect, type PhoneMats } from '@/components/nucleo/phone';
+import { studioLight } from '@/components/nucleo/light';
 import { clamp, createStudio, follow, lerp, ss, type StudioConfig, type Studio } from '@/components/nucleo/studio';
 import { dock, slotY, turnAngle } from './dock';
 import { CARD, drawCard, drawScreen, readPalette, type Palette, type SceneState } from './cards';
@@ -119,8 +120,13 @@ function buildScreens(studio: Studio, states: SceneState[], palette: Palette, sc
 }
 
 export function startClinicsEngine(canvas: HTMLCanvasElement, cfg: ClinicsSceneConfig, states: SceneState[]) {
-  const studio = createStudio(canvas, cfg);
+  const studio = createStudio(canvas, cfg, studioLight(cfg.rim));
   const { renderer, scene, cam, mouse } = studio;
+  scene.environmentIntensity = cfg.envIntensity * 1.1;
+  // From behind and above, where the leaning blocks mirror it: this is what lights their top edge.
+  const back = new THREE.DirectionalLight(0xffffff, 5);
+  back.position.set(0, 5, -8.7);
+  scene.add(back);
   const palette = readPalette();
   const world = new THREE.Group();
   scene.add(world);
