@@ -61,7 +61,9 @@ portfolio-nextjs/
 │       ├── Sections.tsx             # Header, índice, capítulos 3D, blocos sólidos e Footer
 │       ├── Stage.tsx                # Canvas WebGL com recovery de contexto
 │       ├── Text.tsx                 # Title, Rich e Inline
-│       ├── engine.ts                # Cena Three.js e coreografia por capítulo
+│       ├── engine.ts                # Coreografia 3D da home por capítulo
+│       ├── phone.ts                 # Celular 3D e layout() por formato de tela (home e clínicas)
+│       ├── studio.ts                # Renderer, luzes e loop 3D comuns às duas cenas
 │       └── scroll.ts                # Estado compartilhado de scroll/impulsos
 ├── content/
 │   └── site.json                    # Textos PT/EN, links, paleta, materiais 3D e fontes
@@ -85,7 +87,7 @@ portfolio-nextjs/
 │   └── readme-banner.png            # Banner do README
 ├── scripts/                         # Parsers de LinkedIn/certificados e enriquecimento IA
 ├── .github/workflows/               # deploy.yml, update-profile*.yml, update-certifications.yml
-├── proxy.ts                         # Redirect / → /pt ou /en (next-intl, Next 16)
+├── proxy.ts                         # Redirect / → /pt ou /en (next-intl, Next 16); não trata api, morphix nem clinicas
 ├── i18n.ts                          # Configuração next-intl
 ├── next.config.ts                   # Headers de segurança, cache-control e assetVersion
 ├── vercel.json                      # Região gru1 e headers de API/robôs
@@ -141,3 +143,6 @@ NEXT_PUBLIC_APP_URL=https://pablostefan.com.br
 
 > **Segurança**: `LINKEDIN_ACCESS_TOKEN` e `GITHUB_TOKEN` são apenas server-side. Nunca usar prefixo `NEXT_PUBLIC_` para segredos.
 
+## Página /clinicas
+
+Página única em português para clínicas, fora do roteamento de idiomas: `proxy.ts` exclui `clinicas` do matcher e `app/clinicas/layout.tsx` reaproveita o layout de locale com `pt` fixo. Texto em `content/clinicas.json`; componentes em `components/clinicas/` (a cena 3D, com celular e mensagens por capítulo, fica em `scene/`); estilos na seção "Clinics page" de `app/globals.css`. Os depoimentos vêm de `data/profile.json` pelo nome do autor; o teste `e2e/clinicas.spec.ts` falha se um autor sumir.

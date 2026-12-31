@@ -1,0 +1,140 @@
+{
+  "$comment": "Página /clinicas: só em português, sem preço, gratuidade nem 'antes e depois' (regras do CFO). O número do botão vem de site.json → links.whatsapp. 'scene' é o texto desenhado na cena 3D: um estado por capítulo, com nomes fictícios.",
+  "meta": {
+    "title": "Sites e atendimento pelo WhatsApp para clínicas · Pablo Stefan",
+    "description": "Site, perfil no Google e atendimento e agenda pelo WhatsApp para clínicas de odontologia e estética na zona sul de São Paulo.",
+    "ogAlt": "Chamou às 21h? Respondido. Site e WhatsApp para clínicas, por Pablo Stefan."
+  },
+  "nav": {
+    "skip": "Pular para o conteúdo",
+    "label": "Navegação da página",
+    "index": "Seções da página",
+    "work": "Ver meu trabalho",
+    "whatsapp": "WhatsApp",
+    "top": "Voltar ao topo",
+    "scroll": "Role para ver"
+  },
+  "cta": {
+    "label": "Falar pelo WhatsApp",
+    "message": "Oi, Pablo. Vi a sua página para clínicas e quero conversar."
+  },
+  "chapters": [
+    {
+      "id": "atendimento",
+      "index": "Atendimento",
+      "label": "Clínicas · zona sul de São Paulo",
+      "title": ["Chamou", "às 21h?", "*Respondido.*"],
+      "body": "Faço o site da sua clínica e organizo o WhatsApp dela, para o paciente marcar, confirmar e remarcar **mesmo com a recepção ocupada ou fechada**.",
+      "note": "Conversa de 10 minutos. Você recebe um resumo por escrito, mesmo sem contratar."
+    },
+    {
+      "id": "conversa",
+      "index": "Conversa",
+      "label": "Lembrete e remarcação",
+      "title": ["Remarca", "sem *ligar*."],
+      "body": "O paciente recebe o lembrete e confirma, remarca ou cancela pelo próprio WhatsApp. **Horário, endereço e convênio têm resposta na hora.** O que foge disso vai para a recepção.",
+      "note": "Conversa de exemplo, com nomes fictícios."
+    },
+    {
+      "id": "agenda",
+      "index": "Agenda",
+      "label": "Faltas",
+      "title": ["Falta avisada", "vira *encaixe*."],
+      "body": "Quando o paciente avisa na véspera, **ainda dá tempo de oferecer o horário a outra pessoa**. Sem lembrete, você só descobre com a cadeira vazia."
+    },
+    {
+      "id": "google",
+      "index": "Google",
+      "label": "Quem procura no bairro",
+      "title": ["Procurou?", "*Apareça.*"],
+      "body": "Site que abre bem no celular, **Perfil da Empresa no Google arrumado** e um QR code para a recepção pedir avaliações."
+    },
+    {
+      "id": "conversar",
+      "index": "Conversar",
+      "label": "O primeiro passo",
+      "title": ["E a sua", "*agenda*?"],
+      "body": "São 10 minutos no WhatsApp. Você conta como a clínica cuida de faltas e remarcação e **recebe um resumo por escrito**, mesmo sem contratar nada."
+    }
+  ],
+  "steps": {
+    "index": "Como começa",
+    "title": "Como começa",
+    "items": [
+      { "title": "Conversa de 10 minutos", "text": "Você me conta como a clínica cuida de agenda, faltas e remarcação." },
+      { "title": "Resumo por escrito", "text": "Eu devolvo o que encontrei de melhoria, mesmo que você não contrate nada." },
+      { "title": "Proposta", "text": "Se fizer sentido, mando o que será feito, o prazo e o valor." }
+    ]
+  },
+  "faq": {
+    "index": "Dúvidas",
+    "title": "Antes de você perguntar",
+    "items": [
+      { "question": "Quanto custa?", "answer": "Depende do que a clínica precisa. Depois da conversa você recebe por escrito o que será feito, o prazo e o valor." },
+      { "question": "A recepção continua atendendo?", "answer": "Sim. O que foge das perguntas comuns passa para ela." },
+      { "question": "E se eu não contratar?", "answer": "Você fica com o resumo por escrito." },
+      { "question": "Você também faz aplicativo?", "answer": "Só quando a clínica precisa de um. Já publiquei aplicativos para academias, condomínios e benefícios de saúde." }
+    ]
+  },
+  "about": {
+    "index": "Quem faz",
+    "title": "Quem faz",
+    "text": "Pablo Stefan, desenvolvedor de software em São Paulo. Trabalho com aplicativos que estão nas lojas e são usados todos os dias.",
+    "quotesLabel": "De quem já trabalhou comigo",
+    "quotes": [
+      { "author": "Lucas Reis", "text": "É aquele tipo de pessoa em quem dá para confiar que vai encontrar um caminho e entregar um ótimo resultado." },
+      { "author": "Lais Barbosa", "text": "Pablo sempre demonstrou comprometimento com a qualidade e prazos dos projetos." },
+      { "author": "Maria Eduarda Watanabe Silva", "text": "Uma característica que realmente se destaca em Pablo é seu interesse genuíno em conhecer o produto." }
+    ]
+  },
+  "footer": "Pablo Stefan · São Paulo",
+  "scene": [
+    {
+      "title": "21:46",
+      "subtitle": "4 mensagens sem resposta",
+      "cards": [
+        { "meta": "Paciente · 21:03", "text": "Boa noite, tem horário essa semana?", "tone": "new" },
+        { "meta": "Paciente · 21:17", "text": "Vocês atendem meu convênio?", "tone": "new" },
+        { "meta": "Paciente · 21:31", "text": "Preciso remarcar a de amanhã", "tone": "new" },
+        { "meta": "Paciente · 21:46", "text": "Alguém consegue me responder?", "tone": "new" }
+      ]
+    },
+    {
+      "title": "Sua clínica",
+      "subtitle": "Conta comercial",
+      "cards": [
+        { "meta": "Clínica · 21:46", "text": "Marina, sua consulta é amanhã, 14h30. Confirma?", "tone": "plain", "side": -1 },
+        { "meta": "Marina · 21:47", "text": "Preciso remarcar. Tem sexta?", "tone": "accent", "side": 1 },
+        { "meta": "Clínica · 21:47", "text": "Tem: 9h ou 10h30. Qual fica melhor?", "tone": "plain", "side": -1 },
+        { "meta": "Marina · 21:48", "text": "10h30", "tone": "accent", "side": 1 }
+      ]
+    },
+    {
+      "title": "Agenda",
+      "subtitle": "Dra. Helena",
+      "cards": [
+        { "meta": "Quinta · 13h30", "text": "Consulta", "tone": "plain" },
+        { "meta": "Quinta · 14h30", "text": "Encaixe marcado ✓", "tone": "accent" },
+        { "meta": "Sexta · 9h", "text": "Livre", "tone": "free" },
+        { "meta": "Sexta · 10h30", "text": "Marina, remarcada ✓", "tone": "accent" }
+      ]
+    },
+    {
+      "title": "Google",
+      "subtitle": "dentista perto de mim",
+      "cards": [
+        { "meta": "Dentista · aberto agora", "text": "Sua clínica", "tone": "accent" },
+        { "meta": "Perfil da Empresa", "text": "Rotas · Site · WhatsApp", "tone": "plain" },
+        { "meta": "QR code na recepção", "text": "Avalie a clínica", "tone": "plain", "qr": true },
+        { "meta": "Outro resultado", "text": "Outra clínica do bairro", "tone": "free" }
+      ]
+    },
+    {
+      "title": "21:48",
+      "subtitle": "Nada pendente",
+      "cards": [
+        { "meta": "Consulta confirmada ✓", "text": "Sexta, 10h30 · Dra. Helena", "tone": "accent" }
+      ]
+    }
+  ]
+}
