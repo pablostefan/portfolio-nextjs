@@ -469,3 +469,18 @@ kbd { font: inherit; opacity: .5; margin-left: 6px }
 @keyframes vt-out { to { opacity: 0; transform: scale(1.06) } }
 @keyframes vt-in { from { opacity: 0 } }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none } }
+
+/* ─── Clinics page (/clinicas) ─────────────────────────── */
+/* Same chapters, index and solid blocks as the home; only the note and the questions are its own. */
+.cl-note { color: var(--muted); font-size: 14px; max-width: 430px; margin-top: 18px }
+.cl .links { margin-bottom: 0 }
+.cl-faq { list-style: none; margin-top: 56px; border-top: 1px solid var(--line) }
+.cl-faq li { border-bottom: 1px solid var(--line); padding: 24px 0 }
+.cl-faq summary { font-family: var(--display); font-weight: 300; font-size: 28px; line-height: 1.2; letter-spacing: -.02em }
+.cl-faq details p { color: var(--muted); margin-top: 12px; max-width: 620px }
+@media (min-aspect-ratio: 9/10) and (max-height: 520px) {
+  .cl-note { display: none }
+  .cl section.ch { --h1: 40px; padding-top: 68px; padding-bottom: 20px }
+  .cl section.ch .links { margin-top: 16px }
+}
+@media (max-width: 760px) and (max-height: 700px) { #atendimento .cl-note { display: none } }
