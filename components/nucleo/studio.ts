@@ -31,7 +31,8 @@ export function mulberry(seed: number) {
   };
 }
 
-export function createStudio(canvas: HTMLCanvasElement, cfg: StudioConfig) {
+/** `surroundings` is what metal and glass reflect. */
+export function createStudio(canvas: HTMLCanvasElement, cfg: StudioConfig, surroundings: THREE.Scene = new RoomEnvironment()) {
   const small = Math.min(innerWidth, innerHeight) < 760;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -42,7 +43,7 @@ export function createStudio(canvas: HTMLCanvasElement, cfg: StudioConfig) {
   scene.background = bg;
   scene.fog = new THREE.Fog(bg, 22, 60);
   const pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = pm.fromScene(surroundings, 0.04).texture;
   scene.environmentIntensity = cfg.envIntensity;
 
   const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 120);
