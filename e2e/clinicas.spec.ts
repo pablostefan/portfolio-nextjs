@@ -25,7 +25,8 @@ test.describe('clinicas', () => {
 
   test('a cena 3D inicia', async ({ page }) => {
     await page.goto('/clinicas');
-    await expect(page.locator('canvas.stage')).toHaveAttribute('data-ready', '1');
+    // Sem placa de vídeo, como no CI, a cena leva perto de 5 s para compilar.
+    await expect(page.locator('canvas.stage')).toHaveAttribute('data-ready', '1', { timeout: 20_000 });
   });
 
   test('botões levam ao WhatsApp com a mensagem pronta', async ({ page }) => {

@@ -16,6 +16,8 @@
 - `Stage.tsx` ganha um hook para montar qualquer motor. Sem dependência nova.
 - Regra de negócio: não há; textos em `content/clinicas.json`. Tela e WebGL são o detalhe externo.
 
+**Enquadramento no celular:** no primeiro capítulo o texto é o mais alto da página; `engine.ts` mede onde começa o rótulo e encolhe o aparelho até sobrar um respiro. Do segundo em diante ele volta ao tamanho normal.
+
 **Restrições:** paleta atual; sem preço, "grátis", "antes e depois", depoimento ou número inventado; Safari sem entrada de texto animada.
 
 **Pronto quando:** tsc, build, e2e, 8 telas sem sobreposição nem erro, portfólio igual ao de antes, revisão independente.

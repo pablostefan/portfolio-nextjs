@@ -24,6 +24,8 @@ const DOCKED = 0.85, SIDE = 0.12;
 const GLASS = PD / 2 + 0.03, RISE = 1.2;
 /** Stacked screens are small: the phone grows as the messages land, so they can be read. */
 const ZOOM = 1.28;
+/** Clear pixels between the first phone and the label under it. */
+const LABEL_GAP = 24;
 /** Phone turn in each chapter. */
 const TURN = [-0.3, -0.2, 0.22, -0.24, 0.12];
 
@@ -119,6 +121,14 @@ function buildScreens(studio: Studio, states: SceneState[], palette: Palette, sc
   };
 }
 
+/** Stacked screens: how much of its size the first phone keeps to end above the first chapter's label. */
+function fitAboveCopy(top: number, bottom: number) {
+  const label = document.querySelector('[data-chapter] .lbl');
+  if (!label) return 1;
+  const free = label.getBoundingClientRect().top + scrollY - LABEL_GAP - top;
+  return clamp(free / (bottom - top), 0.6, 1);
+}
+
 export function startClinicsEngine(canvas: HTMLCanvasElement, cfg: ClinicsSceneConfig, states: SceneState[]) {
   const studio = createStudio(canvas, cfg, studioLight(cfg.rim));
   const { renderer, scene, cam, mouse } = studio;
@@ -138,13 +148,16 @@ export function startClinicsEngine(canvas: HTMLCanvasElement, cfg: ClinicsSceneC
   const cards = buildCards(studio, states, palette, edge);
   cards.forEach((c) => world.add(c.group));
 
-  let needsDraw = true, lift = 0, L = layout(1.6, 900);
+  let needsDraw = true, lift = 0, base = 1, fit = 1, L = layout(1.6, 900);
   studio.watchSize((width, height) => {
     L = layout(width / height, height);
     // The hero copy is long: on short phones the scene shrinks and moves up to stay clear of it.
     const short = L.stacked && height < 700;
-    world.scale.setScalar(short ? 0.88 : 1);
+    base = short ? 0.88 : 1;
     lift = short ? 0.45 : 0;
+    const unit = height / (2 * L.camZ * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)));
+    const middle = height / 2 - (L.y + lift) * unit, half = (PH / 2) * base * unit;
+    fit = L.stacked ? fitAboveCopy(middle - half, middle + half) : 1;
     needsDraw = true;
   });
 
@@ -165,7 +178,10 @@ export function startClinicsEngine(canvas: HTMLCanvasElement, cfg: ClinicsSceneC
     const from = Math.min(states.length - 2, Math.floor(s)), k = ss(0.1, 0.9, s - from);
     showScreen(from, ss(0.3, 0.7, s - from));
 
-    world.position.set(L.x, L.y + lift, 0);
+    // Only the first chapter's copy is that tall: from the second on the phone has its full size.
+    const kept = lerp(fit, 1, ss(0.1, 0.8, s));
+    world.scale.setScalar(base * kept);
+    world.position.set(L.x, L.y + lift + (PH / 2) * base * (1 - kept), 0);
     phone.group.rotation.set(
       0.04 + mouse.y * 0.14,
       lerp(TURN[from], TURN[from + 1], k) + Math.sin(t * 0.3) * 0.05 + mouse.x * 0.26,
