@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import content from '@/content/clinicas.json';
 import site from '@/content/site.json';
 import { ScrollShell } from '@/components/nucleo/ScrollShell';
-import { ClAbout, ClChapter, ClFaq, ClFooter, ClHeader, ClSteps } from '@/components/clinicas/ClSections';
+import { ClAbout, ClChapter, ClFaq, ClFooter, ClHeader, ClModels, ClSteps } from '@/components/clinicas/ClSections';
 import { ClStage } from '@/components/clinicas/scene/ClStage';
 
 const { title, description } = content.meta;
@@ -29,6 +29,7 @@ function ClinicasPage() {
       <main id="content" className="cl">
         {content.chapters.slice(0, last).map((c, i) => <ClChapter key={c.id} i={i} />)}
         <div className="solid" data-solid>
+          <ClModels />
           <ClSteps />
           <ClFaq />
           <ClAbout />

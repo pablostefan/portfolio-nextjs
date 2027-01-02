@@ -1,7 +1,9 @@
 import content from '@/content/clinicas.json';
+import modelos from '@/content/modelos.json';
 import profile from '@/data/profile.json';
 import site from '@/content/site.json';
 import { Inline, Rich, Title } from '@/components/nucleo/Text';
+import { ModelFonts, ModelStrip } from './Modelos';
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const home = '/pt';
@@ -11,6 +13,7 @@ const last = chapters.length - 1;
 /** Side index in page order: 3D chapters, the solid blocks, then contact. */
 const INDEX = [
   ...chapters.slice(0, last).map(({ id, index }) => ({ id, label: index })),
+  { id: 'modelos', label: modelos.onClinics.index },
   { id: 'como-comeca', label: steps.index },
   { id: 'duvidas', label: faq.index },
   { id: 'quem-faz', label: about.index },
@@ -79,6 +82,23 @@ function Block({ id, title, children }: BlockProps) {
       <div className="lbl mono"><b>{number(id)}</b></div>
       <h2 className="sec" id={`${id}-t`}><Inline text={title} /></h2>
       {children}
+    </section>
+  );
+}
+
+/** The five site models, edge to edge, with the way into their own page. */
+export function ClModels() {
+  const { title, text, link } = modelos.onClinics;
+  return (
+    <section className="cl-models" id="modelos" aria-labelledby="modelos-t">
+      <div className="block" data-reveal>
+        <div className="lbl mono"><b>{number('modelos')}</b></div>
+        <h2 className="sec" id="modelos-t"><Inline text={title} /></h2>
+        <p className="lead">{text}</p>
+        <p className="links mono"><a href="/clinicas/modelos">{link}</a></p>
+      </div>
+      <ModelFonts />
+      <ModelStrip />
     </section>
   );
 }

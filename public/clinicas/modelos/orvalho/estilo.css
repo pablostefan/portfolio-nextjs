@@ -1,0 +1,59 @@
+:root { --bruma: #c9ced6; --tinta: #23181a; --branco: #fbfaf8; }
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--bruma); color: var(--tinta); -webkit-text-size-adjust: 100%; }
+body { font: 400 17px/1.45 'Hedvig Letters Sans', system-ui, sans-serif; overflow-x: clip; }
+h1, h2, .marca { font-family: 'Hedvig Letters Serif', Georgia, serif; font-weight: 400; letter-spacing: -.03em; }
+
+.percurso { height: 340vh; height: 340svh; }
+.palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.foto, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.foto { object-fit: cover; object-position: 30% 50%; }
+canvas { opacity: 0; transition: opacity .5s; }
+canvas.pronto { opacity: 1; }
+.marca { position: absolute; z-index: 2; left: 20px; top: 16px; font-size: 26px; transition: color .3s; }
+.clara .marca { color: var(--branco); }
+
+.camada { position: absolute; inset: 0; visibility: hidden; }
+.abertura { visibility: visible; }
+.titulo { position: absolute; left: 20px; top: 64px; width: min(62vw, 20rem); }
+h1 { font-size: clamp(50px, 15.5vw, 76px); line-height: .92; max-width: 4em; }
+.titulo p { margin-top: 14px; max-width: 13.5rem; font-size: 16px; line-height: 1.4; }
+
+/* Arrasto para os lados move a gota; para cima e para baixo a página continua rolando. */
+.gota { position: absolute; left: 0; top: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; cursor: grab; touch-action: pan-y; }
+.gota:active { cursor: grabbing; }
+.cuidado { position: absolute; left: 12px; right: 12px; bottom: 2.5svh; padding: 16px 16px 8px; background: rgb(251 250 248 / .93); border-radius: 22px; }
+.texto { min-height: 4.35em; }
+.areas { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; margin-top: 4px; }
+.areas button { min-height: 48px; padding: 0 2px; border: 0; background: none; color: #5d4e50; font: inherit; font-size: 16px; cursor: pointer; }
+.areas button[aria-pressed=true] { color: var(--tinta); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+
+.consulta, .volta { color: var(--branco); }
+.consulta h2, .volta h2 { position: absolute; left: 20px; right: 20px; font-size: clamp(44px, 12.6vw, 104px); line-height: .98; text-wrap: balance; }
+.consulta::before, .volta::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(22 20 14 / .78), rgb(22 20 14 / .1) 65%); }
+.consulta h2 { bottom: 27svh; }
+.consulta p { position: absolute; left: 20px; bottom: 9svh; max-width: 22rem; width: calc(100% - 40px); font-size: 18px; }
+.volta { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 0 20px 24px; }
+.volta > *, .volta h2 { position: relative; left: 0; right: 0; }
+.volta h2 + p { margin-top: 14px; font-size: 19px; }
+.botao { margin-top: 24px; min-height: 58px; padding: 0 30px; border: 0; border-radius: 29px 29px 29px 6px; background: var(--branco); color: var(--tinta); font: inherit; font-size: 18px; cursor: pointer; }
+.botao:active { transform: scale(.98); }
+.aviso { min-height: 25px; margin-top: 8px; }
+small { margin-top: 16px; font-size: 14px; max-width: 34rem; }
+:focus-visible { outline: 3px solid #0f6a57; outline-offset: 3px; }
+.volta :focus-visible { outline-color: var(--branco); }
+
+@media (min-aspect-ratio: 1/1) {
+  .foto { object-position: 50% 38%; }
+  .marca { left: 4vw; top: 28px; font-size: 32px; }
+  .titulo { left: 4vw; top: 17svh; width: 31vw; }
+  h1 { font-size: min(7.8vw, 19svh); }
+  .titulo p { font-size: clamp(16px, 1.3vw, 20px); max-width: 19rem; margin-top: 22px; }
+  .gota { width: 220px; height: 220px; margin: -110px 0 0 -110px; }
+  .cuidado { left: 4vw; right: auto; width: min(400px, 40vw); bottom: 6svh; }
+  .texto { min-height: 3em; }
+  .consulta h2 { left: 4vw; max-width: 9em; bottom: 22svh; }
+  .consulta p { left: 4vw; max-width: 27rem; }
+  .volta { padding: 0 4vw 32px; }
+}
+@media (max-height: 480px) { .marca { top: 12px; font-size: 25px; } .titulo { top: 62px; } .cuidado { width: 300px; } .titulo p { display: none; } .cuidado { bottom: 10px; } .consulta h2 { font-size: 40px; bottom: 36svh; } .volta h2 { font-size: 40px; } .botao { margin-top: 12px; } small { margin-top: 4px; } }

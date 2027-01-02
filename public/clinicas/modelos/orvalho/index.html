@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Orvalho, estética no Alto da Boa Vista</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Site modelo da Orvalho, clínica de estética fictícia no Alto da Boa Vista, em São Paulo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d4a2a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23c9ced6'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c9ced6">
+<link rel="stylesheet" href="fontes.css">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="capitulos.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <radialGradient id="massa" cx=".4" cy=".3" r=".78"><stop stop-color="#fffefa"/><stop offset=".5" stop-color="#f8f2e6"/><stop offset=".82" stop-color="#ddd1bc"/><stop offset="1" stop-color="#b9ab92"/></radialGradient>
+  <linearGradient id="fita" x2="1" y2=".12"><stop stop-color="#d9cdb8"/><stop offset=".3" stop-color="#fffefa"/><stop offset=".62" stop-color="#f5eee0"/><stop offset="1" stop-color="#bbad94"/></linearGradient>
+  <symbol id="creme" viewBox="0 0 60 50"><path d="M38 4C43 3 45 8 43 12C52 15 58 23 57 31C55 43 43 48 29 48C14 48 3 42 3 30C3 19 13 12 24 11C30 10 33 5 38 4Z" fill="url(#massa)"/><path d="M39 6C36 12 31 15 25 17" fill="none" stroke="#b9ab92" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/><path d="M12 27C14 21 19 18 24 18" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></symbol>
+  <symbol id="tira" viewBox="0 0 40 120" overflow="visible"><path d="M17 5C26 2 34 8 35 18C36 30 33 38 34 50C35 64 38 74 35 88C33 99 30 106 24 117C22 120 19 119 18 115C15 106 7 100 6 88C4 74 7 64 6 50C5 38 3 30 5 19C6 11 10 7 17 5Z" fill="url(#fita)"/><path d="M13 20C11 34 14 46 13 60C12 72 12 80 14 90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M27 24C25 44 29 62 26 82C25 92 23 99 21 108" fill="none" stroke="#b3a58b" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</svg>
+<main>
+  <div class="percurso">
+    <div class="palco">
+      <picture><source media="(min-aspect-ratio: 1/1)" srcset="midia/rosto.webp"><img class="foto" src="midia/rosto-m.webp" alt="Perfil de um rosto com gotas de água sobre a pele, bem de perto" fetchpriority="high"></picture>
+      <canvas aria-hidden="true"></canvas>
+      <p class="marca">Orvalho</p>
+
+      <section class="camada abertura">
+        <div class="titulo">
+          <h1>Olhe de perto</h1>
+          <p>Estética no Alto da Boa Vista. Arraste a gota pelo rosto.</p>
+        </div>
+        <div class="gota" aria-hidden="true"></div>
+        <div class="cuidado">
+          <p class="texto" aria-live="polite"></p>
+          <div class="areas" role="group" aria-label="Áreas do rosto"></div>
+        </div>
+      </section>
+
+      <section class="camada consulta">
+        <h2>Primeiro a gente olha. Agulha, só se precisar</h2>
+        <p>A consulta dura uma hora. Muita gente sai dela com uma rotina para fazer em casa e mais nada.</p>
+      </section>
+
+      <section class="camada volta">
+        <h2>Pele boa é hábito</h2>
+        <p>Comece por uma conversa.</p>
+        <button class="botao" type="button" data-demo>Falar com a Orvalho</button>
+        <p class="aviso" role="status"></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="rotina" id="rotina" data-nome="Em casa" data-hora="manha">
+    <picture class="fundo noite"><source media="(min-aspect-ratio: 1/1)" srcset="midia/noite.webp"><img src="midia/noite-m.webp" alt="" loading="lazy"></picture>
+    <picture class="fundo manha"><source media="(min-aspect-ratio: 1/1)" srcset="midia/manha.webp"><img src="midia/manha-m.webp" alt="" loading="lazy"></picture>
+    <h2>O que fazer em casa, e quanto</h2>
+    <div class="horas" role="group" aria-label="Hora do dia">
+      <button type="button" data-hora="manha" aria-pressed="true">Manhã</button>
+      <button type="button" data-hora="noite" aria-pressed="false">Noite</button>
+    </div>
+    <div class="passos">
+      <ol class="manha">
+        <li><i class="dose agua" aria-hidden="true"></i><h3>Água morna</h3><p>Só ela. O sabonete fica para a noite.</p></li>
+        <li><svg class="dose ervilha" viewBox="0 0 60 50" aria-hidden="true"><use href="#creme"/></svg><h3>Hidratante</h3><p>Uma ervilha para o rosto inteiro.</p></li>
+        <li><svg class="dose dedos" viewBox="0 0 88 124" aria-hidden="true"><use href="#tira" width="40" height="120"/><use href="#tira" width="40" height="110" x="45" y="12"/></svg><h3>Protetor solar</h3><p>Dois dedos cheios, rosto e pescoço.</p></li>
+      </ol>
+      <ol class="noite" hidden>
+        <li><i class="dose espuma" aria-hidden="true"></i><h3>Sabonete suave</h3><p>Uma moeda de espuma, sem esfregar.</p></li>
+        <li><i class="dose agua acido" aria-hidden="true"></i><h3>Ácido</h3><p>Uma ervilha, só nas noites combinadas na consulta.</p></li>
+        <li><svg class="dose ervilha" viewBox="0 0 60 50" aria-hidden="true"><use href="#creme"/></svg><h3>Hidratante</h3><p>O mesmo da manhã, com a pele seca.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cuidados" id="cuidados" data-nome="Na clínica">
+    <h2>Quando a rotina não basta</h2>
+    <article class="g1">
+      <div class="lente"><img src="midia/gota-limpeza.webp" alt="Pele com sardas vista bem de perto" width="900" height="900" loading="lazy"></div>
+      <h3>Limpeza de&nbsp;pele</h3>
+      <p>Para poro entupido e cravo. A pele fica vermelha por algumas horas, então não marque nada para a noite.</p>
+    </article>
+    <article class="g2">
+      <div class="lente"><img src="midia/gota-peeling.webp" alt="Olho fechado e cílios, de perto" width="900" height="900" loading="lazy"></div>
+      <h3>Peeling leve</h3>
+      <p>Para pele áspera e marca recente de espinha. Descama por alguns dias, e puxar a pele está proibido.</p>
+    </article>
+    <article class="g3">
+      <div class="lente"><img src="midia/gota-laser.webp" alt="Bochecha com sardas claras" width="800" height="800" loading="lazy"></div>
+      <h3>Laser</h3>
+      <p>Para vasinho e mancha que a médica já examinou. Exige semanas longe do sol, antes e depois.</p>
+    </article>
+    <article class="g4">
+      <div class="lente"><img src="midia/gota-bio.webp" alt="Olho azul e maçã do rosto com sardas" width="1000" height="1000" loading="lazy"></div>
+      <h3>Bioestimulador</h3>
+      <p>Para pele que perdeu firmeza. Incha um pouco no começo. A mudança leva meses e varia de pessoa para pessoa.</p>
+    </article>
+  </section>
+
+  <section class="esperar" id="esperar" data-nome="Esperar">
+    <picture><source media="(min-aspect-ratio: 1/1)" srcset="midia/pausa.webp"><img src="midia/pausa-m.webp" alt="Olho fechado, com fios de cabelo ruivo sobre a pele sardenta" loading="lazy"></picture>
+    <h2>Tem hora de não fazer nada</h2>
+    <dl>
+      <div><dt>Queimou de sol</dt><dd>Nem peeling nem laser até a pele voltar à cor dela.</dd></div>
+      <div><dt>Está grávida</dt><dd>Aplicações e boa parte dos ácidos esperam. O protetor continua.</dd></div>
+      <div><dt>Festa no sábado</dt><dd>Nada novo nesta semana. Pele irritada aparece mais do que poro.</dd></div>
+    </dl>
+    <p class="medica">Quem diz quando esperar é a Dra. Helena Couto, dermatologista e responsável técnica. <span>CRM-SP 000000 (exemplo)</span></p>
+  </section>
+
+  <footer class="janela" id="contato" data-nome="Contato">
+    <div class="vidro">
+      <picture><source media="(min-aspect-ratio: 1/1)" srcset="midia/janela.webp"><img src="midia/janela-m.webp" alt="Vasos de planta numa janela embaçada" loading="lazy"></picture>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="peitoril">
+      <div>
+        <h2>Venha de rosto lavado</h2>
+        <p>Sem maquiagem a gente enxerga melhor.</p>
+      </div>
+      <div class="chamar">
+        <button class="botao" type="button" data-demo2>Falar com a Orvalho</button>
+        <p class="aviso" role="status"></p>
+      </div>
+      <address>Rua da Névoa, 00<br>Alto da Boa Vista, São Paulo<br>Terça a sábado, das 9h às 18h</address>
+      <small>Clínica fictícia, criada como modelo. Fotos de banco (Pexels): não são pacientes nem resultado de tratamento. <a href="/clinicas/modelos">Ver os outros modelos</a></small>
+    </div>
+  </footer>
+</main>
+
+<div class="pingo" hidden>
+  <button type="button" aria-expanded="false" aria-controls="menu"><span class="onde">Em casa</span></button>
+  <nav id="menu" aria-label="Capítulos" hidden>
+    <a href="#rotina">Em casa</a>
+    <a href="#cuidados">Na clínica</a>
+    <a href="#esperar">Esperar</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</div>
+<script src="agua.js" defer></script>
+<script src="cena.js" defer></script>
+<script src="capitulos.js" defer></script>
+<script src="/clinicas/modelos/aviso.js" defer></script>
+</body>
+</html>

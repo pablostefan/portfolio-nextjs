@@ -148,3 +148,9 @@ NEXT_PUBLIC_APP_URL=https://pablostefan.com.br
 ## Página /clinicas
 
 Página única em português para clínicas, fora do roteamento de idiomas: `proxy.ts` exclui `clinicas` do matcher e `app/clinicas/layout.tsx` reaproveita o layout de locale com `pt` fixo. Texto em `content/clinicas.json`; componentes em `components/clinicas/` (a cena 3D, com celular e mensagens por capítulo, fica em `scene/`); estilos na seção "Clinics page" de `app/globals.css`. Os depoimentos vêm de `data/profile.json` pelo nome do autor; o teste `e2e/clinicas.spec.ts` falha se um autor sumir.
+
+### /clinicas/modelos
+
+Catálogo dos cinco modelos de site. Texto, cores e nomes em `content/modelos.json`; componentes em `components/clinicas/Modelos.tsx` (a faixa também aparece em `/clinicas`); `FilmPlayer.tsx` decide quando as prévias tocam. Teste em `e2e/modelos.spec.ts`.
+
+Cada modelo é um site estático em `public/clinicas/modelos/<id>/`, aberto em `/clinicas/modelos/<id>/site` (rewrite em `next.config.ts`). Não edite essas pastas: a fonte é `../aberturas-clinicas`, e `node scripts/importar-modelos.mjs ../aberturas-clinicas` copia, põe `noindex`, o link de volta e o aviso. `aviso.js` faz os botões de contato dos modelos avisarem que a clínica não existe e levarem ao WhatsApp do Pablo. `previas/` e `letras/` foram geradas à parte e não são refeitas pelo script; se um modelo mudar, a prévia dele fica velha. Ao regravar, role a página com `behavior: 'instant'`: a rolagem suave dos modelos faz o vídeo tremer. Depois rode `node scripts/conferir-previas.mjs` (usa o ffmpeg), que reprova prévia tremida.

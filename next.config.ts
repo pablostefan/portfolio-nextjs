@@ -21,6 +21,10 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'cdn.credly.com' },
     ],
   },
+  // Os modelos são HTML puro em public/. O "/site" no fim mantém os caminhos relativos deles funcionando.
+  async rewrites() {
+    return [{ source: '/clinicas/modelos/:modelo/site', destination: '/clinicas/modelos/:modelo/index.html' }];
+  },
   async headers() {
     const noStaleCache = [
       { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },

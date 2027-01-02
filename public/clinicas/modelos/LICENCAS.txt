@@ -1,0 +1,17 @@
+Fontes dos modelos e letras dos nomes em letras/ (recortadas: só os caracteres usados).
+Todas sob a SIL Open Font License 1.1: https://openfontlicense.org
+
+Casa Lume
+  Bodoni Moda. Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+  Hanken Grotesk. Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+Aurora
+  Sofia Sans e Sofia Sans Extra Condensed. Copyright 2019 The Sofia Sans Project Authors (https://github.com/lettersoup/Sofia-Sans)
+Prisma
+  Archivo. Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+Orvalho
+  Hedvig Letters Serif e Hedvig Letters Sans. Copyright 2023 The Hedvig Letters Project Authors (https://github.com/KanonFoundry/HedvigLetters)
+Quintal
+  Gabarito. Copyright 2023 The Gabarito Project Authors (https://github.com/naipefoundry/gabarito)
+  Bagel Fat One. Copyright 2022 The Bagel Fat Project Authors (https://github.com/JAMO-TYPEFACE/BagelFat)
+
+Fotos e vídeos: Pexels (https://www.pexels.com/license/). As pessoas retratadas não têm relação com as clínicas, que são fictícias.

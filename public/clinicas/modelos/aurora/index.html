@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Aurora, dentista para quem tem medo</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Site modelo da Aurora, clínica odontológica fictícia no Brooklin, em São Paulo, para quem tem medo de dentista.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c1422'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ffb37c'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c1422">
+<link rel="stylesheet" href="fontes.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <div class="noite">
+    <div class="palco">
+      <picture><source media="(min-aspect-ratio: 1/1)" srcset="midia/d/01.webp"><img class="ceu" src="midia/m/01.webp" alt="" fetchpriority="high"></picture>
+      <canvas class="ceu" aria-hidden="true"></canvas>
+      <div class="sombra" aria-hidden="true"></div>
+      <p class="marca">Aurora <span>Odontologia no Brooklin</span></p>
+
+      <section class="cena">
+        <div class="acima"><div class="sobe"><h1>Tudo bem ter medo de dentista</h1></div></div>
+        <p class="legenda">Metade do nosso trabalho é com boca. A outra metade é com calma.</p>
+      </section>
+      <section class="cena">
+        <div class="acima"><div class="sobe com-foto"><img src="midia/acordada.webp" alt="Mulher acordada na cama, no meio da noite" loading="lazy" width="1000" height="1500"><h2>Já desmarcou três vezes?</h2></div></div>
+        <p class="legenda">Ninguém aqui vai perguntar por que você demorou.</p>
+      </section>
+      <section class="cena">
+        <div class="acima"><div class="sobe"><h2>Na primeira visita, só conversa</h2></div></div>
+        <p class="legenda">Numa sala comum, com duas poltronas. Sem avental e sem barulho de motor.</p>
+      </section>
+      <section class="cena escura">
+        <div class="acima"><div class="sobe"><h2>Levantou a mão, a gente para</h2></div></div>
+        <p class="legenda">Combinamos o sinal antes de começar. Vale em qualquer momento, sem explicar o motivo.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="dia" id="dia">
+    <img class="riso" src="midia/janela.webp" alt="Mulher rindo ao sol, encostada em uma janela" loading="lazy" width="1000" height="1500">
+    <div class="roteiro">
+      <h2>Como vai ser o primeiro dia</h2>
+      <ol>
+        <li><b>Você chega</b> e entra direto. Ninguém espera ouvindo o atendimento dos outros.</li>
+        <li><b>A gente conversa</b> sobre o que já aconteceu e o que assusta mais.</li>
+        <li><b>Você conhece a cadeira</b> se quiser. Se não quiser, fica para a próxima.</li>
+        <li><b>Você vai embora</b> com o plano escrito, na ordem que for mais fácil para você.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="medos" id="medos">
+    <h2>Qual deles é o seu?</h2>
+    <ul>
+      <li><button type="button" aria-expanded="true"><span>Agulha</span></button><div><p>Primeiro uma pomada, depois o tempo dela fazer efeito, e só então a injeção, bem devagar. Você não vê a seringa, a não ser que peça.</p></div></li>
+      <li><button type="button" aria-expanded="false"><span>Barulho</span></button><div><p>Fone com a sua música desde o começo. Antes de ligar um aparelho, você ouve o som dele longe da boca.</p></div></li>
+      <li><button type="button" aria-expanded="false"><span>Dor</span></button><div><p>A anestesia é testada antes de começar. Sentiu alguma coisa, levantou a mão, a gente para e espera.</p></div></li>
+      <li><button type="button" aria-expanded="false"><span>Vergonha</span></button><div><p>Dente quebrado, anos sem ir, gengiva sangrando. A gente olha, explica e não dá bronca.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="combinado" id="combinado">
+    <picture><source media="(min-aspect-ratio: 1/1)" srcset="midia/sinal-d.webp"><img src="midia/sinal-m.webp" alt="Mão levantada contra o céu, com um pássaro ao fundo" loading="lazy" width="900" height="1500"></picture>
+    <div>
+      <h2>Monte o seu combinado</h2>
+      <p class="frase">Oi, Aurora. Quando eu
+        <span><button type="button" data-opcoes="levantar a mão|apertar a bolinha|disser pausa">levantar a mão</button>,</span> vocês param. Quero ouvir
+        <span><button type="button" data-opcoes="a minha música|vocês conversando|silêncio">a minha música</button></span> e descansar
+        <span><button type="button" data-opcoes="a cada etapa|quando eu pedir|o tempo todo">a cada etapa</button>.</span> Antes de mexer, me contem
+        <span><button type="button" data-opcoes="tudo|só o necessário|quase nada">tudo</button>.</span></p>
+      <p class="dica">Toque nas partes em laranja para trocar.</p>
+      <button class="botao" type="button" data-demo>Mandar este combinado</button>
+      <p class="aviso" role="status">Não precisa ligar.</p>
+    </div>
+  </section>
+
+  <section class="cuidados" id="cuidados">
+    <div>
+      <h2>Do mais leve ao mais longo</h2>
+      <p>Começamos pelo de cima. O próximo só vem quando você estiver à vontade.</p>
+    </div>
+    <ol>
+      <li><b>Limpeza</b><p>Costuma ser o primeiro. Dá para parar no meio e voltar outro dia.</p></li>
+      <li><b>Restauração</b><p>Um dente por vez, com descanso entre eles.</p></li>
+      <li><b>Canal</b><p>Mais demorado. Quando dá, dividimos em visitas.</p></li>
+      <li><b>Extração</b><p>Só quando não há como salvar o dente.</p></li>
+      <li><b>Implante</b><p>Fica para o fim, com a boca saudável.</p></li>
+    </ol>
+  </section>
+
+  <section class="sala">
+    <img src="midia/cadeira.webp" alt="Cadeira de dentista em uma sala branca, ao lado de uma janela alta" loading="lazy" width="1300" height="1600">
+    <div>
+      <h2>A janela fica ao lado da cadeira</h2>
+      <p>Os instrumentos ficam cobertos até a hora de usar, e cada um é apresentado antes.</p>
+      <p><b>Dr. Caio Menezes</b>Cirurgião-dentista e responsável técnico<br>CRO-SP 00000 (exemplo)</p>
+    </div>
+  </section>
+</main>
+
+<footer id="contato">
+  <picture><source media="(min-aspect-ratio: 1/1)" srcset="midia/d/12.webp"><img src="midia/m/12.webp" alt="" loading="lazy"></picture>
+  <div class="poente" aria-hidden="true"><p>Aurora</p></div>
+  <div class="poente espelho" aria-hidden="true"><p>Aurora</p></div>
+  <div class="dados">
+    <address>Rua do Sabiá, 00, Brooklin<br>Perto do metrô, térreo, sem escada</address>
+    <p>Segunda a sexta, 9h às 20h<br>A última hora do dia é só para primeira visita</p>
+    <small>Clínica fictícia, criada como modelo. Imagens de banco (Pexels): as pessoas não são pacientes nem profissionais da clínica. <a href="/clinicas/modelos">Ver os outros modelos</a></small>
+  </div>
+</footer>
+
+<nav class="horizonte" aria-label="Capítulos">
+  <i aria-hidden="true"></i>
+  <div><a href="#dia">Primeiro dia</a><a href="#medos">Medos</a><a href="#combinado">Combinado</a><a href="#cuidados">Cuidados</a><a href="#contato">Contato</a></div>
+</nav>
+<script src="cena.js" defer></script>
+<script src="/clinicas/modelos/aviso.js" defer></script>
+</body>
+</html>
