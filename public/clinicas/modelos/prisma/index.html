@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prisma, odontologia em Pinheiros</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Site modelo da Prisma, clínica odontológica fictícia em Pinheiros, São Paulo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f2f2f2'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090a">
+<link rel="stylesheet" href="fontes.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <div class="giro" id="giro">
+    <div class="palco">
+      <canvas aria-hidden="true"></canvas>
+      <img class="reserva" alt="" hidden>
+      <p class="marca">Prisma <span>Odontologia, Pinheiros</span></p>
+
+      <section class="face">
+        <h1>Todo sorriso tem mais de um lado</h1>
+        <p>Por isso três especialistas olham o seu caso antes de alguém propor qualquer coisa.</p>
+      </section>
+      <section class="face">
+        <h2>Alinhar</h2>
+        <p>Alinhador transparente ou aparelho fixo. Você vê o caminho simulado na tela antes de decidir.</p>
+      </section>
+      <section class="face">
+        <h2>Restaurar</h2>
+        <p>Dente quebrado, gasto ou perdido. Resina, coroa ou implante, com o valor fechado antes de começar.</p>
+      </section>
+      <section class="face">
+        <h2>Clarear</h2>
+        <p>Só depois de olhar a gengiva e fazer a limpeza. Nem todo dente precisa, e a gente avisa.</p>
+      </section>
+
+      <nav class="faces" aria-label="Faces do prisma">
+        <button type="button" data-ir="1">Alinhar</button>
+        <button type="button" data-ir="2">Restaurar</button>
+        <button type="button" data-ir="3">Clarear</button>
+      </nav>
+    </div>
+  </div>
+
+  <section class="exame" id="exame">
+    <div class="texto">
+      <h2>O que o espelho não mostra</h2>
+      <p>A avaliação começa com imagem. A luz passa pelo rosto inteiro e cada parte conta uma coisa.</p>
+    </div>
+    <div class="chapa" role="img" aria-label="Radiografia panorâmica de banco de imagem, percorrida por uma faixa de luz">
+      <div class="apagada"></div>
+      <div class="acesa"></div>
+      <i class="beira"></i><i class="beira outra"></i>
+    </div>
+    <ol class="achados">
+      <li><b>Articulação</b>Estalo e dor perto do ouvido costumam vir daqui.</li>
+      <li><b>Siso</b>Em pé ou deitado, ele muda o plano do aparelho.</li>
+      <li><b>Raízes</b>Mostram se o dente aguenta ser movido.</li>
+      <li><b>Osso</b>Diz se cabe um implante e quanto esperar.</li>
+    </ol>
+  </section>
+
+  <section class="quem" id="quem">
+    <svg class="raios" aria-hidden="true"></svg>
+    <h2>Conte o que incomoda e veja quem olha</h2>
+    <div class="queixas" role="group" aria-label="O que incomoda">
+      <button type="button" aria-pressed="true">Dente torto</button>
+      <button type="button" aria-pressed="false">Dente quebrado</button>
+      <button type="button" aria-pressed="false">Falta um dente</button>
+      <button type="button" aria-pressed="false">Dente escuro</button>
+      <button type="button" aria-pressed="false">Gengiva sangra</button>
+    </div>
+    <i class="cristal"></i>
+    <div class="olhares" aria-live="polite">
+      <article style="--cor:#e5402a"><h3>Ortodontia</h3><p class="olha"></p><p class="nome">Dra. Lia Sampaio, <span>CRO-SP 00000</span> (exemplo)</p></article>
+      <article style="--cor:#dd9300"><h3>Prótese e implante</h3><p class="olha"></p><p class="nome">Dr. Otto Reis, <span>CRO-SP 00000</span> (exemplo)</p></article>
+      <article style="--cor:#1f7fe0"><h3>Gengiva e cor</h3><p class="olha"></p><p class="nome">Dra. Nina Falcão, responsável técnica, <span>CRO-SP 00000</span> (exemplo)</p></article>
+    </div>
+  </section>
+
+  <section class="avaliacao" id="avaliacao">
+    <img src="midia/coroas.webp" srcset="midia/coroas-p.webp 800w, midia/coroas.webp 1400w" sizes="(min-aspect-ratio: 1/1) 62vw, 118vw" width="1400" height="1194" alt="Modelos de arcada com coroas de porcelana sobre fundo preto" loading="lazy">
+    <h2>Três olhares, um plano só</h2>
+    <ol>
+      <li><b>Você conta</b>O que incomoda, o que já fez e o que não quer fazer de novo.</li>
+      <li><b>A gente registra</b>Foto, scanner e radiografia. Sem massa de molde na boca.</li>
+      <li><b>Os três conversam</b>Com as imagens na tela e você na sala, ouvindo tudo.</li>
+      <li><b>Você leva o plano</b>Ordem, prazo e o que dá para deixar para depois, por escrito.</li>
+    </ol>
+  </section>
+
+  <section class="perguntas" id="perguntas">
+    <h2>O que todo mundo pergunta</h2>
+    <ul>
+      <li><b>Dói?</b><p>O alinhador aperta nos primeiros dias de cada troca. Se passar disso, ligue para a gente.</p></li>
+      <li><b>Aparece?</b><p>De perto, um pouco. Ele sai para comer e para escovar os dentes.</p></li>
+      <li><b>Entorta de novo?</b><p>Sim, se você largar a contenção. Por isso ela já entra no plano.</p></li>
+      <li><b>Mancha?</b><p>Café, vinho e tempo escurecem qualquer dente. O retorno serve para isso.</p></li>
+    </ul>
+  </section>
+
+  <section class="fim" id="contato">
+    <h2>Qual lado incomoda você?</h2>
+    <button class="botao" type="button" data-demo>Marcar avaliação</button>
+    <p class="aviso" role="status"></p>
+    <div class="onde">
+      <address>Rua do Vidro, 00<br>Pinheiros, São Paulo</address>
+      <p>Segunda a sexta, 9h às 20h<br>Sábado, 9h às 13h</p>
+      <p>Elevador até a recepção<br>Bicicletário no térreo</p>
+    </div>
+    <p class="nome-luz" aria-hidden="true"><span>Prisma</span><span>Prisma</span><span>Prisma</span></p>
+    <small>Clínica fictícia, criada como modelo. Fotos de banco (Pexels): não são pacientes, profissionais da clínica nem resultado de tratamento. <a href="/clinicas/modelos">Ver os outros modelos</a></small>
+  </section>
+</main>
+
+<nav class="leque" aria-label="Capítulos">
+  <div class="raias" id="raias">
+    <a href="#exame">O exame</a>
+    <a href="#quem">Quem olha</a>
+    <a href="#avaliacao">A avaliação</a>
+    <a href="#perguntas">Perguntas</a>
+    <a href="#contato">Marcar</a>
+  </div>
+  <button type="button" aria-expanded="false" aria-controls="raias" aria-label="Abrir capítulos"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 2 38 34H2Z"/></svg></button>
+</nav>
+<script src="vidro.js" defer></script>
+<script src="cena.js" defer></script>
+<script src="capitulos.js" defer></script>
+<script src="/clinicas/modelos/aviso.js" defer></script>
+</body>
+</html>

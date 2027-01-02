@@ -1,0 +1,69 @@
+{
+  "$comment": "Página /clinicas/modelos: os cinco modelos de site. As clínicas são inventadas e a página diz isso. Cores, letra e filmes de cada modelo ficam aqui; 'id' é a pasta em public/clinicas/modelos. Sem preço, gratuidade nem 'antes e depois' (regras do CFO).",
+  "meta": {
+    "title": "Modelos de site para clínicas · Pablo Stefan",
+    "description": "Cinco modelos de site para clínicas de odontologia e estética, prontos para abrir e navegar no celular ou no computador.",
+    "ogAlt": "Cinco clínicas que não existem. Modelos de site por Pablo Stefan."
+  },
+  "nav": { "label": "Navegação da página", "clinics": "Para clínicas", "pause": "Pausar os vídeos", "play": "Tocar os vídeos" },
+  "hero": {
+    "title": ["Cinco clínicas", "que *não existem*."],
+    "body": "Os sites existem. **Abra, role e mexa em cada um** para imaginar o da sua clínica."
+  },
+  "open": "Abrir o site",
+  "models": [
+    {
+      "id": "casa-lume",
+      "name": "Casa Lume",
+      "kind": "Estética",
+      "text": "A página acompanha uma visita que começa às 16h40. A luz da janela muda enquanto você rola.",
+      "color": "#140b05",
+      "ink": "#ffe2a3"
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "kind": "Odontologia",
+      "text": "Para quem tem medo de dentista. O site começa de madrugada e vai amanhecendo.",
+      "color": "#0c1422",
+      "ink": "#ffc9a0"
+    },
+    {
+      "id": "prisma",
+      "name": "Prisma",
+      "kind": "Odontologia",
+      "text": "Um prisma de vidro em 3D gira com a rolagem e mostra um tratamento em cada face.",
+      "color": "#08090a",
+      "ink": "#f2f3f1"
+    },
+    {
+      "id": "orvalho",
+      "name": "Orvalho",
+      "kind": "Estética",
+      "text": "Arraste a gota de água pelo rosto para ver o cuidado de cada área.",
+      "color": "#c9ced6",
+      "ink": "#2b2022"
+    },
+    {
+      "id": "quintal",
+      "name": "Quintal",
+      "kind": "Odontologia da família",
+      "text": "Cada tratamento começa pela comida que a pessoa parou de comer.",
+      "color": "#ffc93c",
+      "ink": "#143d2b"
+    }
+  ],
+  "cta": {
+    "title": "Agora, o *seu*.",
+    "text": "O site da sua clínica leva o nome, as fotos e o jeito dela. Me diga qual modelo chamou a sua atenção e o que você mudaria.",
+    "label": "Falar pelo WhatsApp",
+    "message": "Oi, Pablo. Vi os modelos de site e quero conversar sobre um para a minha clínica.",
+    "more": "Ver o que faço para clínicas"
+  },
+  "onClinics": {
+    "index": "Modelos",
+    "title": "Cinco modelos para *abrir*",
+    "text": "As clínicas são inventadas. Os sites funcionam: toque em um e navegue.",
+    "link": "Ver os cinco modelos"
+  }
+}

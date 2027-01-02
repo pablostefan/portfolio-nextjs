@@ -1,0 +1,154 @@
+h3 { font: 400 1em/1 'Hedvig Letters Serif', Georgia, serif; letter-spacing: -.03em; }
+.rotina h2, .cuidados h2, .esperar h2 { font-size: clamp(44px, 12.6vw, 104px); line-height: .98; text-wrap: balance; }
+
+/* Em casa: manhã e noite, com a quantidade desenhada */
+.rotina { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100svh; padding: 84px 20px 40px; overflow: hidden; background: #e9ebe2; transition: color .4s; }
+.rotina[data-hora=noite] { color: var(--branco); }
+.fundo { position: absolute; inset: 0; z-index: -1; }
+.fundo img { width: 100%; height: 100%; object-fit: cover; }
+.fundo.manha { transition: opacity .6s; }
+.fundo.manha::after { content: ''; position: absolute; inset: 0; background: rgb(244 245 236 / .5); }
+.fundo.noite::after { content: ''; position: absolute; inset: 0; background: rgb(8 24 20 / .5); }
+[data-hora=noite] > .fundo.manha { opacity: 0; }
+.horas { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 232px; margin-top: 26px; border-radius: 29px; background: rgb(251 250 248 / .94); color: var(--tinta); }
+.horas::before { content: ''; position: absolute; left: 5px; top: 5px; width: 108px; height: 48px; border-radius: 24px 24px 24px 6px; background: #2d4a2a; transition: transform .4s cubic-bezier(.3, .9, .3, 1), border-radius .4s; }
+[data-hora=noite] > .horas::before { transform: translateX(114px); border-radius: 24px 24px 6px 24px; }
+.horas button { position: relative; min-height: 58px; border: 0; background: none; color: inherit; font: inherit; font-size: 18px; cursor: pointer; transition: color .3s; }
+.horas button[aria-pressed=true] { color: var(--branco); }
+.passos { margin-top: auto; padding-top: 32px; }
+.passos ol { display: grid; gap: 22px; padding: 0; list-style: none; }
+.passos ol[hidden] { display: none; }
+.passos li { display: grid; grid-template-columns: 104px 1fr; column-gap: 18px; align-items: center; min-height: 96px; }
+.passos h3 { align-self: end; font-size: 29px; }
+.passos p { align-self: start; margin-top: 5px; max-width: 18rem; }
+.dose { grid-row: span 2; justify-self: center; display: block; animation: cair .45s cubic-bezier(.2, 1.1, .4, 1) backwards; }
+.passos li:nth-child(2) .dose { animation-delay: .07s; }
+.passos li:nth-child(3) .dose { animation-delay: .14s; }
+@keyframes cair { from { transform: scale(.3); opacity: 0; } }
+.ervilha, .dedos { overflow: visible; filter: drop-shadow(0 8px 7px rgb(40 34 22 / .4)); }
+.ervilha { width: 54px; height: 50px; }
+.dedos { width: 78px; height: 110px; transform: rotate(7deg); }
+.agua { width: 76px; height: 80px; border-radius: 48% 52% 55% 45% / 58% 54% 46% 42%; background: radial-gradient(circle at 30% 24%, #fff 0 6%, transparent 13%), radial-gradient(circle at 68% 80%, rgb(255 255 255 / .85), transparent 42%), linear-gradient(145deg, rgb(70 96 74 / .5), rgb(200 216 198 / .2) 62%); box-shadow: inset 0 0 12px rgb(44 70 48 / .5), 0 12px 16px -6px rgb(44 60 40 / .5); }
+.agua.acido { width: 50px; height: 52px; background: radial-gradient(circle at 30% 24%, #fff 0 6%, transparent 13%), radial-gradient(circle at 68% 80%, rgb(255 236 180 / .95), transparent 46%), linear-gradient(145deg, #a8741d, #e7b24e 62%); box-shadow: inset 0 0 10px rgb(90 56 8 / .6), 0 10px 14px -5px rgb(0 0 0 / .6); }
+.espuma { width: 84px; height: 84px; border-radius: 50%; background:
+  radial-gradient(circle at 30% 32%, #fff 0 9%, rgb(255 255 255 / .35) 10% 18%, #fff 19% 20%, transparent 21%),
+  radial-gradient(circle at 64% 26%, rgb(255 255 255 / .3) 0 11%, #fff 12% 13%, transparent 14%),
+  radial-gradient(circle at 70% 60%, #fff 0 6%, rgb(255 255 255 / .32) 7% 20%, #fff 21% 22%, transparent 23%),
+  radial-gradient(circle at 36% 70%, rgb(255 255 255 / .35) 0 15%, #fff 16% 17%, transparent 18%),
+  radial-gradient(circle at 40% 35%, #f2f6f4, #b9cbc4 75%, #94aca3); box-shadow: 0 10px 16px -4px rgb(0 0 0 / .5); }
+
+/* Na clínica: cada tratamento dentro de uma gota */
+.cuidados { position: relative; padding: 96px 20px 110px; background: linear-gradient(#d9dfd3, var(--bruma) 45%, #d8cfc9); overflow: hidden; }
+.cuidados article { position: relative; margin-top: 64px; }
+.lente { position: relative; aspect-ratio: 1; overflow: hidden; box-shadow: 0 34px 44px -22px rgb(42 40 36 / .5), 0 6px 10px rgb(42 40 36 / .16); }
+.lente img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
+.lente::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(ellipse 15% 7% at 27% 15%, rgb(255 255 255 / .95), rgb(255 255 255 / 0)), radial-gradient(ellipse 60% 30% at 66% 97%, rgb(255 255 255 / .55), rgb(255 255 255 / 0)); box-shadow: inset 12px 16px 34px rgb(48 36 30 / .5), inset -6px -10px 26px rgb(255 255 255 / .75), inset 0 0 3px rgb(40 30 26 / .55); }
+.cuidados h3 { position: relative; font-size: clamp(50px, 14.4vw, 128px); line-height: .9; margin-top: -.52em; }
+.cuidados article p { margin-top: 16px; max-width: 21rem; font-size: 18px; }
+.g1 .lente { width: 88%; margin-left: -9%; border-radius: 47% 53% 56% 44% / 54% 46% 54% 46%; }
+.g2 .lente { width: 74%; margin-left: 34%; border-radius: 55% 45% 43% 57% / 47% 56% 44% 53%; }
+.g3 .lente { width: 62%; margin-left: 4%; border-radius: 50% 50% 46% 54% / 60% 58% 42% 40%; }
+.g4 .lente { width: 100%; margin-left: 10%; border-radius: 44% 56% 52% 48% / 52% 44% 56% 48%; }
+.g2 h3, .g2 p { margin-left: 8%; }
+.cuidados .g4 h3 { font-size: clamp(46px, 13.4vw, 128px); }
+
+/* Esperar */
+.esperar { position: relative; isolation: isolate; padding: 60svh 20px 72px; background: #1f100d; color: var(--branco); }
+.esperar picture { position: absolute; z-index: -1; inset: 0 0 auto; height: 88svh; }
+.esperar img { width: 100%; height: 100%; object-fit: cover; }
+.esperar picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #1f100d 2%, rgb(31 16 13 / .8) 26%, rgb(31 16 13 / 0) 52%); }
+.esperar dl { margin-top: 44px; }
+.esperar dl div + div { margin-top: 26px; }
+.esperar dt { font: 400 30px/1.05 'Hedvig Letters Serif', Georgia, serif; letter-spacing: -.03em; }
+.esperar dd { margin: 6px 0 0; max-width: 22rem; color: #e6d8d1; }
+.medica { margin-top: 52px; max-width: 24rem; font-size: 19px; }
+.medica span { white-space: nowrap; color: #d9c6bd; }
+
+/* Contato: janela embaçada que a mão limpa */
+.janela { background: #14181a; color: var(--branco); }
+.vidro { position: relative; height: 64svh; overflow: hidden; }
+.vidro img, .vidro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vidro img { object-fit: cover; object-position: 50% 100%; }
+.vidro canvas { opacity: 1; touch-action: pan-y; cursor: grab; }
+.peitoril { display: grid; gap: 30px; padding: 40px 20px 32px; }
+.peitoril h2 { font-size: clamp(42px, 11.6vw, 76px); line-height: .98; text-wrap: balance; }
+.peitoril h2 + p { margin-top: 12px; font-size: 18px; }
+.peitoril .botao { margin-top: 0; }
+.peitoril address { font-style: normal; font-size: 18px; line-height: 1.55; }
+.peitoril small { margin: 0; color: #b9c0c1; }
+
+/* Menu: um pingo que abre */
+.pingo { position: fixed; z-index: 5; right: 14px; top: 14px; color: var(--tinta); }
+.pingo[hidden] { display: none; }
+.pingo > button { position: relative; z-index: 1; display: block; margin-left: auto; min-height: 48px; padding: 0 20px; border: 0; border-radius: 24px 6px 24px 24px; background: var(--branco); color: inherit; font: inherit; box-shadow: 0 6px 18px rgb(30 24 20 / .22); cursor: pointer; }
+.pingo nav { position: absolute; right: 0; top: 0; width: min(290px, calc(100vw - 28px)); padding: 62px 24px 20px; border-radius: 48px 6px 48px 48px; background: var(--branco); box-shadow: 0 18px 50px rgb(30 24 20 / .35); transform-origin: 100% 0; animation: abrir .28s cubic-bezier(.2, .9, .3, 1); }
+.pingo nav[hidden] { display: none; }
+.pingo [aria-expanded=true] { box-shadow: none; }
+@keyframes abrir { from { transform: scale(.35); opacity: 0; } }
+.pingo a { display: block; padding: 9px 0; color: inherit; font: 400 34px/1.1 'Hedvig Letters Serif', Georgia, serif; letter-spacing: -.03em; text-decoration: none; }
+.pingo a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.esperar :focus-visible, .janela :focus-visible { outline-color: var(--branco); }
+
+@media (hover: hover) { .pingo a:hover { color: #0f6a57; } .botao:hover { background: #e7ece4; } }
+
+@media (min-aspect-ratio: 1/1) {
+  .rotina { padding: 15svh 4vw 7svh; }
+  .rotina h2 { max-width: 8.2em; font-size: min(7vw, 15svh); }
+  .passos ol { grid-template-columns: 1fr 1fr 1.25fr; gap: 3vw; align-items: end; }
+  .passos li { display: block; }
+  .dose { zoom: 1.45; justify-self: start; margin-bottom: 16px; }
+  .passos h3 { font-size: clamp(28px, 3vw, 46px); }
+  .passos p { margin-top: 10px; max-width: 23rem; font-size: 18px; text-wrap: balance; }
+
+  .cuidados { padding: 15vh 4vw 16vh; }
+  .cuidados h2 { max-width: 6em; font-size: 7vw; }
+  .cuidados article { margin-top: 0; }
+  .cuidados h3, .cuidados .g4 h3 { font-size: 8.4vw; }
+  .cuidados article p { font-size: clamp(17px, 1.35vw, 22px); }
+  .g1 { width: 46vw; margin-left: 46vw; }
+  .cuidados .g1 { margin-top: -11vw; }
+  .g1 .lente { width: 40vw; margin-left: 4vw; }
+  .g1 h3 { margin-left: -9vw; }
+  .g1 p { margin-left: 8vw; }
+  .cuidados .g2 { margin-top: -6vw; }
+  .g2 .lente { width: 31vw; margin-left: 2vw; }
+  .g2 h3, .g2 p { margin-left: 7vw; }
+  .cuidados .g3 { margin: -3vw 0 0 54vw; }
+  .g3 .lente { width: 25vw; margin-left: 5vw; }
+  .cuidados .g4 { margin-top: 2vw; }
+  .g4 .lente { width: 47vw; margin-left: -8vw; }
+  .g4 h3 { margin: -4.6em 0 0 27vw; }
+  .g4 p { margin-left: 44vw; }
+  .g4 { min-height: 50vw; }
+
+  .esperar { padding: 16svh 4vw 12svh; min-height: 130svh; }
+  .esperar picture { height: 120svh; }
+  .esperar img { object-position: 60% 40%; }
+  .esperar picture::after { background: linear-gradient(0deg, #1f100d 1%, rgb(31 16 13 / 0) 45%), linear-gradient(90deg, rgb(31 16 13 / .86), rgb(31 16 13 / .55) 34%, rgb(31 16 13 / 0) 62%); }
+  .esperar h2 { max-width: 5em; font-size: min(7.6vw, 16svh); }
+  .esperar dl { margin-top: 7svh; max-width: 30vw; }
+  .esperar dt { font-size: clamp(28px, 2.7vw, 42px); }
+  .medica { margin: 0 0 0 auto; font-size: clamp(18px, 1.5vw, 24px); max-width: 30vw; }
+
+  .vidro { height: 82svh; }
+  .peitoril { grid-template-columns: 1.3fr 1fr auto; gap: 32px 5vw; padding: 52px 4vw 32px; align-items: start; }
+  .peitoril h2 { font-size: clamp(44px, 4.8vw, 84px); }
+  .peitoril small { grid-column: 1 / -1; max-width: none; }
+  .pingo { right: 4vw; top: 24px; }
+}
+@media (max-height: 480px) {
+  .rotina { padding-top: 58px; }
+  .rotina h2 { font-size: 40px; max-width: none; }
+  .horas { margin-top: 12px; }
+  .passos { padding-top: 22px; }
+  .dose { zoom: .6; margin-bottom: 12px; }
+  .passos h3 { font-size: 24px; }
+  .passos p { font-size: 16px; }
+  .esperar dl, .medica { max-width: 44vw; }
+  .pingo { top: 10px; }
+  .pingo nav { padding: 52px 24px 10px; }
+  .pingo a { font-size: 27px; padding: 6px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .dose, .pingo nav { animation: none; } .horas::before, .fundo.manha { transition: none; } }
+
+.peitoril [data-demo2] { white-space: nowrap; }
